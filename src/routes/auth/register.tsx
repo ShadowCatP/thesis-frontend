@@ -44,7 +44,7 @@ function RouteComponent() {
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
               />
-              {field.state.meta.errors.length > 0 && (
+              {!field.state.meta.isValid && (
                 <span>
                   {field.state.meta.errors
                     .map((err) => err?.message)
@@ -68,7 +68,7 @@ function RouteComponent() {
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
               />
-              {field.state.meta.errors.length > 0 && (
+              {!field.state.meta.isValid && (
                 <span>
                   {field.state.meta.errors
                     .map((err) => err?.message)
