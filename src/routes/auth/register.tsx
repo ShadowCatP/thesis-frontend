@@ -32,39 +32,41 @@ function RouteComponent() {
   })
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        form.handleSubmit()
-      }}
-    >
-      <div>
-        <form.Field name="email">
-          {(field) => <TextField field={field} type="email" label="Email" />}
-        </form.Field>
-      </div>
-
-      <div>
-        <form.Field name="password">
-          {(field) => (
-            <TextField field={field} type="password" label="Password" />
-          )}
-        </form.Field>
-      </div>
-
-      <form.Subscribe
-        selector={(state) => [state.canSubmit, state.isSubmitting]}
+    <main className="flex min-h-screen items-center justify-center">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          form.handleSubmit()
+        }}
       >
-        {([canSubmit, isSubmitting]) => (
-          <button
-            type="submit"
-            disabled={!canSubmit}
-            className="cursor-pointer border-2 border-black disabled:cursor-default disabled:bg-gray-600 disabled:text-white"
-          >
-            {isSubmitting ? 'Submitting...' : 'Register'}
-          </button>
-        )}
-      </form.Subscribe>
-    </form>
+        <div>
+          <form.Field name="email">
+            {(field) => <TextField field={field} type="email" label="Email" />}
+          </form.Field>
+        </div>
+
+        <div>
+          <form.Field name="password">
+            {(field) => (
+              <TextField field={field} type="password" label="Password" />
+            )}
+          </form.Field>
+        </div>
+
+        <form.Subscribe
+          selector={(state) => [state.canSubmit, state.isSubmitting]}
+        >
+          {([canSubmit, isSubmitting]) => (
+            <button
+              type="submit"
+              disabled={!canSubmit}
+              className="cursor-pointer border-2 border-black disabled:cursor-default disabled:bg-gray-600 disabled:text-white"
+            >
+              {isSubmitting ? 'Submitting...' : 'Register'}
+            </button>
+          )}
+        </form.Subscribe>
+      </form>
+    </main>
   )
 }
