@@ -1,3 +1,4 @@
+import { TextField } from '#/components/TextField'
 import { useForm } from '@tanstack/react-form'
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
@@ -26,73 +27,42 @@ function RouteComponent() {
   })
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        form.handleSubmit()
-      }}
-    >
-      <div>
-        <form.Field name="email">
-          {(field) => (
-            <div>
-              <label htmlFor={field.name}>Email</label>
-              <input
-                id={field.name}
-                name={field.name}
-                type="email"
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-              />
-              {!field.state.meta.isValid && (
-                <span>
-                  {field.state.meta.errors
-                    .map((err) => err?.message)
-                    .join(', ')}
-                </span>
-              )}
-            </div>
-          )}
-        </form.Field>
-      </div>
-
-      <div>
-        <form.Field name="password">
-          {(field) => (
-            <div>
-              <label htmlFor={field.name}>Password</label>
-              <input
-                id={field.name}
-                name={field.name}
-                type="password"
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-              />
-              {!field.state.meta.isValid && (
-                <span>
-                  {field.state.meta.errors
-                    .map((err) => err?.message)
-                    .join(', ')}
-                </span>
-              )}
-            </div>
-          )}
-        </form.Field>
-      </div>
-
-      <form.Subscribe
-        selector={(state) => [state.canSubmit, state.isSubmitting]}
+    <main className="flex min-h-screen items-center justify-center">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          form.handleSubmit()
+        }}
+        className="flex w-full max-w-sm flex-col gap-4 border-2 border-black p-6"
       >
-        {([canSubmit, isSubmitting]) => (
-          <button
-            type="submit"
-            disabled={!canSubmit}
-            className="cursor-pointer border-2 border-black disabled:bg-gray-600 disabled:text-white"
-          >
-            {isSubmitting ? 'Submitting...' : 'Login'}
-          </button>
-        )}
-      </form.Subscribe>
-    </form>
+        <div>
+          <form.Field name="email">
+            {(field) => <TextField field={field} type="email" label="Email" />}
+          </form.Field>
+        </div>
+
+        <div>
+          <form.Field name="password">
+            {(field) => (
+              <TextField field={field} type="password" label="Password" />
+            )}
+          </form.Field>
+        </div>
+
+        <form.Subscribe
+          selector={(state) => [state.canSubmit, state.isSubmitting]}
+        >
+          {([canSubmit, isSubmitting]) => (
+            <button
+              type="submit"
+              disabled={!canSubmit}
+              className="cursor-pointer border-2 border-black disabled:bg-gray-600 disabled:text-white"
+            >
+              {isSubmitting ? 'Submitting...' : 'Login'}
+            </button>
+          )}
+        </form.Subscribe>
+      </form>
+    </main>
   )
 }

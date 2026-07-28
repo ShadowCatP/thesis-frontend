@@ -12,7 +12,7 @@ export const FieldInfo = ({ field }: FieldInfoProps) => {
       {!isValid && isTouched && (
         <span>
           {errors.map((error, i) => (
-            <span key={i}>
+            <span key={i} className="text-sm text-red-400">
               {typeof error === 'string' ? error : error?.message}
             </span>
           ))}
