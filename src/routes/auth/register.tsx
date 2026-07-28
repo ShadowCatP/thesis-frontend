@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 import { useForm } from '@tanstack/react-form'
+import { TextField } from '#/components/TextField'
 
 const registerSchema = z.object({
   email: z.email('Please enter a valid email'),
@@ -18,7 +19,12 @@ function RouteComponent() {
       password: '',
     },
     validators: {
-      onChange: registerSchema,
+      onSubmit: ({ formApi }) =>
+        formApi.state.submissionAttempts === 0 &&
+        formApi.parseValuesWithSchema(registerSchema),
+      onChange: ({ formApi }) =>
+        formApi.state.submissionAttempts > 0 &&
+        formApi.parseValuesWithSchema(registerSchema),
     },
     onSubmit: async ({ value }) => {
       alert(`submitted: ${value.email} ${value.password}`)
@@ -34,48 +40,14 @@ function RouteComponent() {
     >
       <div>
         <form.Field name="email">
-          {(field) => (
-            <div>
-              <label htmlFor={field.name}>Email</label>
-              <input
-                id={field.name}
-                name={field.name}
-                type="email"
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-              />
-              {!field.state.meta.isValid && (
-                <span>
-                  {field.state.meta.errors
-                    .map((err) => err?.message)
-                    .join(', ')}
-                </span>
-              )}
-            </div>
-          )}
+          {(field) => <TextField field={field} type="email" label="Email" />}
         </form.Field>
       </div>
 
       <div>
         <form.Field name="password">
           {(field) => (
-            <div>
-              <label htmlFor={field.name}>Password</label>
-              <input
-                id={field.name}
-                name={field.name}
-                type="password"
-                value={field.state.value}
-                onChange={(e) => field.handleChange(e.target.value)}
-              />
-              {!field.state.meta.isValid && (
-                <span>
-                  {field.state.meta.errors
-                    .map((err) => err?.message)
-                    .join(', ')}
-                </span>
-              )}
-            </div>
+            <TextField field={field} type="password" label="Password" />
           )}
         </form.Field>
       </div>
@@ -87,7 +59,7 @@ function RouteComponent() {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="border-2 border-black disabled:bg-gray-600 disabled:text-white cursor-pointer"
+            className="cursor-pointer border-2 border-black disabled:cursor-default disabled:bg-gray-600 disabled:text-white"
           >
             {isSubmitting ? 'Submitting...' : 'Register'}
           </button>

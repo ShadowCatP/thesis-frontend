@@ -87,7 +87,7 @@ function RouteComponent() {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="border-2 border-black disabled:bg-gray-600 disabled:text-white cursor-pointer"
+            className="cursor-pointer border-2 border-black disabled:bg-gray-600 disabled:text-white"
           >
             {isSubmitting ? 'Submitting...' : 'Login'}
           </button>
