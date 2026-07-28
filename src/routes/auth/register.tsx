@@ -38,6 +38,7 @@ function RouteComponent() {
           e.preventDefault()
           form.handleSubmit()
         }}
+        className="flex w-full max-w-sm flex-col gap-4 border-2 border-black p-6"
       >
         <div>
           <form.Field name="email">
