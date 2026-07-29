@@ -1,4 +1,4 @@
-import { useLogin } from '#/api/auth'
+import { redirectIfAuthenticated, useLogin } from '#/api/auth'
 import { TextField } from '#/components/TextField'
 import { STORAGE_KEYS } from '#/lib/storage-keys'
 import { useForm } from '@tanstack/react-form'
@@ -11,6 +11,7 @@ const loginSchema = z.object({
 })
 
 export const Route = createFileRoute('/auth/login')({
+  beforeLoad: redirectIfAuthenticated,
   component: RouteComponent,
 })
 

@@ -1,5 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { apiFetch } from './client'
+import { STORAGE_KEYS } from '#/lib/storage-keys'
+import { redirect } from '@tanstack/react-router'
 
 export type LoginPayload = {
   email: string
@@ -36,4 +38,14 @@ export const useLogin = () => {
 
 export const useRegister = () => {
   return useMutation({ mutationFn: register })
+}
+
+export const isAuthenticated = () => {
+  return Boolean(localStorage.getItem(STORAGE_KEYS.accessToken))
+}
+
+export const redirectIfAuthenticated = () => {
+  if (isAuthenticated()) {
+    throw redirect({ to: '/' })
+  }
 }

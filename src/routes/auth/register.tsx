@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { useForm } from '@tanstack/react-form'
 import { TextField } from '#/components/TextField'
-import { useRegister } from '#/api/auth'
+import { redirectIfAuthenticated, useRegister } from '#/api/auth'
 import { STORAGE_KEYS } from '#/lib/storage-keys'
 
 const registerSchema = z.object({
@@ -11,6 +11,7 @@ const registerSchema = z.object({
 })
 
 export const Route = createFileRoute('/auth/register')({
+  beforeLoad: redirectIfAuthenticated,
   component: RouteComponent,
 })
 
