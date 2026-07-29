@@ -1,7 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { useForm } from '@tanstack/react-form'
 import { TextField } from '#/components/TextField'
+import { useRegister } from '#/api/auth'
 
 const registerSchema = z.object({
   email: z.email('Please enter a valid email'),
@@ -13,6 +14,9 @@ export const Route = createFileRoute('/auth/register')({
 })
 
 function RouteComponent() {
+  const navigate = useNavigate()
+  const registerMutation = useRegister()
+
   const form = useForm({
     defaultValues: {
       email: '',
@@ -27,7 +31,11 @@ function RouteComponent() {
         formApi.parseValuesWithSchema(registerSchema),
     },
     onSubmit: async ({ value }) => {
-      alert(`submitted: ${value.email} ${value.password}`)
+      try {
+        const res = await registerMutation.mutateAsync(value)
+        localStorage.setItem('accessToken', res.accessToken)
+        navigate({ to: '/' })
+      } catch {}
     },
   })
 
@@ -53,6 +61,12 @@ function RouteComponent() {
             )}
           </form.Field>
         </div>
+
+        {registerMutation.isError && (
+          <p className="text-sm text-red-400">
+            {registerMutation.error.message}
+          </p>
+        )}
 
         <form.Subscribe
           selector={(state) => [state.canSubmit, state.isSubmitting]}

@@ -6,6 +6,11 @@ export type LoginPayload = {
   password: string
 }
 
+export type RegisterPayload = {
+  email: string
+  password: string
+}
+
 export type AuthResponse = {
   accessToken: string
   refreshToken: string
@@ -18,6 +23,17 @@ export const login = (payload: LoginPayload) => {
   })
 }
 
+export const register = (payload: RegisterPayload) => {
+  return apiFetch<AuthResponse>('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
 export const useLogin = () => {
   return useMutation({ mutationFn: login })
+}
+
+export const useRegister = () => {
+  return useMutation({ mutationFn: register })
 }
