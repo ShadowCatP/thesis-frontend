@@ -1,6 +1,7 @@
+import { useLogin } from '#/api/auth'
 import { TextField } from '#/components/TextField'
 import { useForm } from '@tanstack/react-form'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 
 const loginSchema = z.object({
@@ -13,16 +14,28 @@ export const Route = createFileRoute('/auth/login')({
 })
 
 function RouteComponent() {
+  const navigate = useNavigate()
+  const loginMutation = useLogin()
+
   const form = useForm({
     defaultValues: {
       email: '',
       password: '',
     },
     validators: {
-      onChange: loginSchema,
+      onSubmit: ({ formApi }) =>
+        formApi.state.submissionAttempts === 0 &&
+        formApi.parseValuesWithSchema(loginSchema),
+      onChange: ({ formApi }) =>
+        formApi.state.submissionAttempts > 0 &&
+        formApi.parseValuesWithSchema(loginSchema),
     },
     onSubmit: async ({ value }) => {
-      alert(`submitted: ${value.email} ${value.password}`)
+      try {
+        const res = await loginMutation.mutateAsync(value)
+        localStorage.setItem('accessToken', res.accessToken)
+        navigate({ to: '/' })
+      } catch {}
     },
   })
 
@@ -48,6 +61,10 @@ function RouteComponent() {
             )}
           </form.Field>
         </div>
+
+        {loginMutation.isError && (
+          <p className="text-sm text-red-400">{loginMutation.error.message}</p>
+        )}
 
         <form.Subscribe
           selector={(state) => [state.canSubmit, state.isSubmitting]}
