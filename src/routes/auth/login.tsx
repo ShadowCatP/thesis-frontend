@@ -1,5 +1,6 @@
 import { useLogin } from '#/api/auth'
 import { TextField } from '#/components/TextField'
+import { STORAGE_KEYS } from '#/lib/storage-keys'
 import { useForm } from '@tanstack/react-form'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
@@ -33,7 +34,7 @@ function RouteComponent() {
     onSubmit: async ({ value }) => {
       try {
         const res = await loginMutation.mutateAsync(value)
-        localStorage.setItem('accessToken', res.accessToken)
+        localStorage.setItem(STORAGE_KEYS.accessToken, res.accessToken)
         navigate({ to: '/' })
       } catch {}
     },
