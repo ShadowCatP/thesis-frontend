@@ -1,23 +1,24 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { z } from 'zod'
-import { useForm } from '@tanstack/react-form'
-import { TextField } from '#/components/TextField'
-import { redirectIfAuthenticated, useRegister } from '#/api/auth'
-import { STORAGE_KEYS } from '#/lib/storage-keys'
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { z } from 'zod';
+import { useForm } from '@tanstack/react-form';
+import { TextField } from '#/components/TextField';
+import { useRegister } from '#/api/auth';
+import { STORAGE_KEYS } from '#/lib/storage-keys';
+import { redirectIfAuthenticated } from '#/lib/auth';
 
 const registerSchema = z.object({
   email: z.email('Please enter a valid email'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
-})
+});
 
 export const Route = createFileRoute('/auth/register')({
   beforeLoad: redirectIfAuthenticated,
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  const navigate = useNavigate()
-  const registerMutation = useRegister()
+  const navigate = useNavigate();
+  const registerMutation = useRegister();
 
   const form = useForm({
     defaultValues: {
@@ -34,19 +35,19 @@ function RouteComponent() {
     },
     onSubmit: async ({ value }) => {
       try {
-        const res = await registerMutation.mutateAsync(value)
-        localStorage.setItem(STORAGE_KEYS.accessToken, res.accessToken)
-        navigate({ to: '/' })
+        const res = await registerMutation.mutateAsync(value);
+        localStorage.setItem(STORAGE_KEYS.accessToken, res.accessToken);
+        navigate({ to: '/' });
       } catch {}
     },
-  })
+  });
 
   return (
     <main className="flex min-h-screen items-center justify-center">
       <form
         onSubmit={(e) => {
-          e.preventDefault()
-          form.handleSubmit()
+          e.preventDefault();
+          form.handleSubmit();
         }}
         className="flex w-full max-w-sm flex-col gap-4 border-2 border-black p-6"
       >
@@ -85,5 +86,5 @@ function RouteComponent() {
         </form.Subscribe>
       </form>
     </main>
-  )
+  );
 }

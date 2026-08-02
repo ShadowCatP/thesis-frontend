@@ -1,11 +1,11 @@
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { AnyFieldApi } from '@tanstack/react-form';
 
 interface FieldInfoProps {
-  field: AnyFieldApi
+  field: AnyFieldApi;
 }
 
 export const FieldInfo = ({ field }: FieldInfoProps) => {
-  const { isValid, isTouched, errors } = field.state.meta
+  const { isValid, isTouched, errors } = field.state.meta;
 
   return (
     <>
@@ -19,5 +19,5 @@ export const FieldInfo = ({ field }: FieldInfoProps) => {
         </span>
       )}
     </>
-  )
-}
+  );
+};

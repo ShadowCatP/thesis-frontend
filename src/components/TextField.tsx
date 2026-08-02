@@ -1,11 +1,11 @@
-import type { AnyFieldApi } from '@tanstack/react-form'
-import { FieldInfo } from './FieldInfo'
-import type { HTMLInputTypeAttribute } from 'react'
+import type { AnyFieldApi } from '@tanstack/react-form';
+import { FieldInfo } from './FieldInfo';
+import type { HTMLInputTypeAttribute } from 'react';
 
 interface TextFieldProps {
-  field: AnyFieldApi
-  label?: string
-  type?: HTMLInputTypeAttribute
+  field: AnyFieldApi;
+  label?: string;
+  type?: HTMLInputTypeAttribute;
 }
 
 export const TextField = ({ field, label, type = 'text' }: TextFieldProps) => {
@@ -32,5 +32,5 @@ export const TextField = ({ field, label, type = 'text' }: TextFieldProps) => {
 
       <FieldInfo field={field} />
     </div>
-  )
-}
+  );
+};

@@ -1,3 +1,4 @@
 export const STORAGE_KEYS = {
   accessToken: 'accessToken',
-} as const
+  refreshToken: 'refreshToken',
+} as const;

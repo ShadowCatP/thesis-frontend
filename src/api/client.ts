@@ -1,8 +1,8 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 const buildUrl = (path: string) => {
-  return `${API_BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`
-}
+  return `${API_BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
+};
 
 export async function apiFetch<T>(
   path: string,
@@ -14,15 +14,15 @@ export async function apiFetch<T>(
       'Content-Type': 'application/json',
       ...options?.headers,
     },
-  })
+  });
 
   if (!res.ok) {
-    const errorData = await res.json().catch(() => null)
-    throw new Error(errorData?.message || `Api error, status: ${res.status}`)
+    const errorData = await res.json().catch(() => null);
+    throw new Error(errorData?.message || `Api error, status: ${res.status}`);
   }
 
   if (res.status === 204 || res.headers.get('content-length') === '0')
-    return undefined as T
+    return undefined as T;
 
-  return res.json() as Promise<T>
+  return res.json() as Promise<T>;
 }
