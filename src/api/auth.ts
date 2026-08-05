@@ -13,7 +13,6 @@ export type RegisterPayload = {
 
 export type AuthResponse = {
   accessToken: string;
-  refreshToken: string;
 };
 
 export const login = (payload: LoginPayload) => {
@@ -30,10 +29,20 @@ export const register = (payload: RegisterPayload) => {
   });
 };
 
+export const logout = () => {
+  return apiFetch<{ success: boolean }>('/auth/logout', {
+    method: 'POST',
+  });
+};
+
 export const useLogin = () => {
   return useMutation({ mutationFn: login });
 };
 
 export const useRegister = () => {
   return useMutation({ mutationFn: register });
+};
+
+export const useLogout = () => {
+  return useMutation({ mutationFn: logout });
 };

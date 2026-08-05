@@ -1,3 +1,4 @@
+import { refreshAccessToken } from '#/api/client';
 import { STORAGE_KEYS } from '#/lib/storage-keys';
 import { redirect } from '@tanstack/react-router';
 import { jwtDecode } from 'jwt-decode';
@@ -26,8 +27,12 @@ export const redirectIfAuthenticated = () => {
   }
 };
 
-export const requireAuth = () => {
-  if (!isAuthenticated()) {
+export const requireAuth = async () => {
+  if (isAuthenticated()) return;
+
+  try {
+    await refreshAccessToken();
+  } catch {
     throw redirect({ to: '/auth/login' });
   }
 };
