@@ -1,12 +1,10 @@
-import { STORAGE_KEYS } from '#/lib/storage-keys';
-
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 const buildUrl = (path: string) => {
   return `${API_BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
 };
 
-let refreshPromise: Promise<string> | null = null;
+let refreshPromise: Promise<void> | null = null;
 
 export function refreshAccessToken() {
   if (!refreshPromise) {
@@ -16,9 +14,6 @@ export function refreshAccessToken() {
     })
       .then(async (res) => {
         if (!res.ok) throw new Error('Token refresh failed');
-        const data = await res.json();
-        localStorage.setItem(STORAGE_KEYS.accessToken, data.accessToken);
-        return data.accessToken as string;
       })
       .finally(() => {
         refreshPromise = null;
@@ -28,32 +23,28 @@ export function refreshAccessToken() {
   return refreshPromise;
 }
 
-function fetchWithToken(path: string, options?: RequestInit) {
-  const token = localStorage.getItem(STORAGE_KEYS.accessToken);
-
+function rawFetch(path: string, options?: RequestInit) {
   return fetch(buildUrl(path), {
     ...options,
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options?.headers,
     },
   });
 }
 
-export async function apiFetch<T>(
+export async function apiFetch<T = void>(
   path: string,
   options?: RequestInit,
 ): Promise<T> {
-  let res = await fetchWithToken(path, options);
+  let res = await rawFetch(path, options);
 
   if (res.status === 401 && path !== '/auth/refresh') {
     try {
       await refreshAccessToken();
-      res = await fetchWithToken(path, options);
+      res = await rawFetch(path, options);
     } catch {
-      localStorage.removeItem(STORAGE_KEYS.accessToken);
       throw new Error('Session Expired');
     }
   }

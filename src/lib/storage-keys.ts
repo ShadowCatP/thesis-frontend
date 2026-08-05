@@ -1,3 +1,1 @@
-export const STORAGE_KEYS = {
-  accessToken: 'accessToken',
-} as const;
+export const STORAGE_KEYS = {} as const;

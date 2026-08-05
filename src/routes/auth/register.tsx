@@ -1,10 +1,9 @@
+import { useRegister } from '#/api/auth';
+import { TextField } from '#/components/TextField';
+import { redirectIfAuthenticated } from '#/lib/auth';
+import { useForm } from '@tanstack/react-form';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { z } from 'zod';
-import { useForm } from '@tanstack/react-form';
-import { TextField } from '#/components/TextField';
-import { useRegister } from '#/api/auth';
-import { STORAGE_KEYS } from '#/lib/storage-keys';
-import { redirectIfAuthenticated } from '#/lib/auth';
 
 const registerSchema = z.object({
   email: z.email('Please enter a valid email'),
@@ -35,8 +34,7 @@ function RouteComponent() {
     },
     onSubmit: async ({ value }) => {
       try {
-        const res = await registerMutation.mutateAsync(value);
-        localStorage.setItem(STORAGE_KEYS.accessToken, res.accessToken);
+        await registerMutation.mutateAsync(value);
         navigate({ to: '/' });
       } catch {}
     },

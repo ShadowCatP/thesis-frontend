@@ -11,38 +11,27 @@ export type RegisterPayload = {
   password: string;
 };
 
-export type AuthResponse = {
-  accessToken: string;
-};
+export type CurrentUser = { id: string; email: string };
 
-export const login = (payload: LoginPayload) => {
-  return apiFetch<AuthResponse>('/auth/login', {
+export const login = (payload: LoginPayload) =>
+  apiFetch('/auth/login', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
-};
 
-export const register = (payload: RegisterPayload) => {
-  return apiFetch<AuthResponse>('/auth/register', {
+export const register = (payload: RegisterPayload) =>
+  apiFetch('/auth/register', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
-};
 
-export const logout = () => {
-  return apiFetch<{ success: boolean }>('/auth/logout', {
+export const logout = () =>
+  apiFetch('/auth/logout', {
     method: 'POST',
   });
-};
 
-export const useLogin = () => {
-  return useMutation({ mutationFn: login });
-};
+export const getCurrentUser = () => apiFetch<CurrentUser>('/users/me');
 
-export const useRegister = () => {
-  return useMutation({ mutationFn: register });
-};
-
-export const useLogout = () => {
-  return useMutation({ mutationFn: logout });
-};
+export const useLogin = () => useMutation({ mutationFn: login });
+export const useRegister = () => useMutation({ mutationFn: register });
+export const useLogout = () => useMutation({ mutationFn: logout });
