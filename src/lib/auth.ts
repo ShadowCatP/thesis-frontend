@@ -3,8 +3,8 @@ import { redirect } from '@tanstack/react-router';
 
 export const isAuthenticated = async () => {
   try {
-    await getCurrentUser();
-    return true;
+    const user = await getCurrentUser();
+    return !!user;
   } catch {
     return false;
   }
