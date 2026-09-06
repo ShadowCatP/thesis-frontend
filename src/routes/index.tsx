@@ -1,9 +1,6 @@
-import { useMyStream } from '#/api/streams';
-import { VideoPlayer } from '#/components/streams/VideoPlayer';
+import { useMyStream, useStreams } from '#/api/streams';
 import { requireAuth } from '#/lib/auth';
-import { createFileRoute } from '@tanstack/react-router';
-
-const HLS_BASE_URL = import.meta.env.VITE_HLS_BASE_URL;
+import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/')({
   beforeLoad: requireAuth,
@@ -11,26 +8,34 @@ export const Route = createFileRoute('/')({
 });
 
 function Home() {
-  const { data: stream, isLoading, error } = useMyStream();
-
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Failed to load stream info {error.message}</p>;
-  if (!stream) return null;
-
-  const hlsUrl = `${HLS_BASE_URL}/${stream.streamKey}/index.m3u8`;
+  const { data: myStream } = useMyStream();
+  const { data: streams, isLoading } = useStreams();
 
   return (
     <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
+      <h1 className="text-4xl font-bold">Streams</h1>
+
+      {myStream && (
+        <div className="mt-6">
+          <p>RTMP URL: rtmp://localhost:1935</p>
+          <p>
+            Stream key: {myStream.id}?token={myStream.streamKey}
+          </p>
+        </div>
+      )}
 
       <div className="mt-8">
-        <p>
-          <strong>Stream Key:</strong> {stream.streamKey}
-        </p>
-      </div>
-
-      <div className="mt-8">
-        <VideoPlayer src={hlsUrl} />
+        <h2 className="text-xl font-bold">Available streams</h2>
+        {isLoading && <p>Loading...</p>}
+        <ul className="mt-2">
+          {streams?.map((s) => (
+            <li key={s.id}>
+              <Link to="/$streamId" params={{ streamId: s.id }}>
+                {s.title ?? s.id} {s.isLive ? '(live)' : ''}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
