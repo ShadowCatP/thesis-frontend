@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from './client';
 
 export type Stream = {
@@ -17,10 +17,26 @@ export type PublicStream = {
   isLive: boolean;
 };
 
+export type UpdateStreamDto = {
+  title?: string;
+};
+
 export const getMyStream = () => apiFetch<Stream>('/streams/me');
 export const getPublicStreams = () => apiFetch<PublicStream[]>('/streams');
 export const getPublicStreamById = (id: string) =>
   apiFetch<PublicStream>(`/streams/${id}`);
+export const updateStream = ({
+  id,
+  data,
+}: {
+  id: string;
+  data: UpdateStreamDto;
+}) => {
+  return apiFetch<Stream>(`/streams/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+};
 
 export const useMyStream = () => {
   return useQuery({
@@ -37,5 +53,17 @@ export const useStream = (id: string) => {
   return useQuery({
     queryKey: ['streams', id],
     queryFn: () => getPublicStreamById(id),
+  });
+};
+
+export const useUpdateStream = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateStream,
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['streams', id] });
+      queryClient.invalidateQueries({ queryKey: ['streams', 'me'] });
+    },
   });
 };
