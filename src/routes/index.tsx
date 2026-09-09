@@ -1,9 +1,7 @@
 import { useMyStream, useStreams } from '#/api/streams';
-import { requireAuth } from '#/lib/auth';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/')({
-  beforeLoad: requireAuth,
   component: Home,
 });
 

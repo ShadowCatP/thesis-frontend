@@ -1,6 +1,7 @@
-import { useStream } from '#/api/streams';
+import { useStream, useUpdateStream } from '#/api/streams';
 import { VideoPlayer } from '#/components/streams/VideoPlayer';
 import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
 
 export const Route = createFileRoute('/$streamId/')({
   component: RouteComponent,
@@ -11,6 +12,10 @@ const HLS_BASE_URL = import.meta.env.VITE_HLS_BASE_URL;
 function RouteComponent() {
   const { streamId } = Route.useParams();
   const { data: stream, isLoading, error } = useStream(streamId);
+  const updateStream = useUpdateStream();
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [title, setTitle] = useState('');
 
   if (isLoading) return <p>Loading...</p>;
   if (error || !stream) return <p>Stream not found</p>;
@@ -19,9 +24,46 @@ function RouteComponent() {
 
   return (
     <div className="p-8">
-      <h1 className="text-2xl font-bold">
-        {stream.title ?? 'Untitled stream'}
-      </h1>
+      {isEditing ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            updateStream.mutate(
+              { id: stream.id, data: { title } },
+              { onSuccess: () => setIsEditing(false) },
+            );
+          }}
+        >
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="border-2 border-black p-1"
+          />
+          <button type="submit" disabled={updateStream.isPending}>
+            Save
+          </button>
+          <button type="button" onClick={() => setIsEditing(false)}>
+            Cancel
+          </button>
+        </form>
+      ) : (
+        <div className="flex items-center gap-4">
+          <h1 className="text-2xl font-bold">
+            {stream.title ?? 'Untitled stream'}
+          </h1>
+          {stream.isOwner && (
+            <button
+              onClick={() => {
+                setTitle(stream.title ?? '');
+                setIsEditing(true);
+              }}
+            >
+              Edit
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="mt-4">
         <VideoPlayer src={hlsUrl} />
       </div>
