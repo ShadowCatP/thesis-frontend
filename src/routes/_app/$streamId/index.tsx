@@ -3,7 +3,7 @@ import { VideoPlayer } from '#/components/streams/VideoPlayer';
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 
-export const Route = createFileRoute('/$streamId/')({
+export const Route = createFileRoute('/_app/$streamId/')({
   component: RouteComponent,
 });
 

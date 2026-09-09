@@ -1,7 +1,7 @@
 import { useMyStream, useStreams } from '#/api/streams';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute('/_app/')({
   component: Home,
 });
 
