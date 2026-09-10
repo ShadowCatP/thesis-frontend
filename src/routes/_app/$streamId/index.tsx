@@ -7,7 +7,7 @@ export const Route = createFileRoute('/_app/$streamId/')({
   component: RouteComponent,
 });
 
-const HLS_BASE_URL = import.meta.env.VITE_HLS_BASE_URL;
+const HLS_URL = import.meta.env.VITE_HLS_URL;
 
 function RouteComponent() {
   const { streamId } = Route.useParams();
@@ -20,7 +20,7 @@ function RouteComponent() {
   if (isLoading) return <p>Loading...</p>;
   if (error || !stream) return <p>Stream not found</p>;
 
-  const hlsUrl = `${HLS_BASE_URL}/${stream.id}/index.m3u8`;
+  const hlsUrl = `${HLS_URL}/${stream.id}/index.m3u8`;
 
   return (
     <div className="p-8">
