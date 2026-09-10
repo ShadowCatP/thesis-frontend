@@ -1,4 +1,5 @@
 import { useStream, useUpdateStream } from '#/api/streams';
+import { ChatWindow } from '#/components/streams/ChatWindow';
 import { VideoPlayer } from '#/components/streams/VideoPlayer';
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -64,8 +65,9 @@ function RouteComponent() {
         </div>
       )}
 
-      <div className="mt-4">
+      <div className="mt-4 flex gap-20">
         <VideoPlayer src={hlsUrl} />
+        <ChatWindow streamId={streamId} />
       </div>
     </div>
   );
