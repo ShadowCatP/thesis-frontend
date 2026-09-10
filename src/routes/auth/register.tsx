@@ -2,7 +2,7 @@ import { useRegister } from '#/api/auth';
 import { TextField } from '#/components/TextField';
 import { redirectIfAuthenticated } from '#/lib/auth';
 import { useForm } from '@tanstack/react-form';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { z } from 'zod';
 
 const registerSchema = z.object({
@@ -97,6 +97,12 @@ function RouteComponent() {
             </button>
           )}
         </form.Subscribe>
+
+        <span>
+          <p>
+            Already have an account? <Link to="/auth/login">Login</Link>
+          </p>
+        </span>
       </form>
     </main>
   );
