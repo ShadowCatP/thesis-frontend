@@ -29,7 +29,7 @@ function Home() {
           {streams?.map((s) => (
             <li key={s.id}>
               <Link to="/$streamId" params={{ streamId: s.id }}>
-                {s.title ?? s.id} {s.isLive ? '(live)' : ''}
+                {s.user.username} {s.isLive ? '(live)' : ''}
               </Link>
             </li>
           ))}

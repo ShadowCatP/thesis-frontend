@@ -16,6 +16,9 @@ export type PublicStream = {
   title: string | null;
   isLive: boolean;
   isOwner: boolean;
+  user: {
+    username: string;
+  };
 };
 
 export type UpdateStreamDto = {
