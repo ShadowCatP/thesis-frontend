@@ -11,7 +11,7 @@ export type RegisterPayload = {
   password: string;
 };
 
-export type CurrentUser = { id: string; email: string };
+export type CurrentUser = { id: string; email: string; username: string };
 
 export const login = (payload: LoginPayload) =>
   apiFetch('/auth/login', {
