@@ -2,7 +2,7 @@ import { useLogin } from '#/api/auth';
 import { TextField } from '#/components/TextField';
 import { redirectIfAuthenticated } from '#/lib/auth';
 import { useForm } from '@tanstack/react-form';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { z } from 'zod';
 
 const loginSchema = z.object({
@@ -80,6 +80,12 @@ function RouteComponent() {
             </button>
           )}
         </form.Subscribe>
+
+        <span>
+          <p>
+            Don't have an account? <Link to="/auth/register">Create one</Link>
+          </p>
+        </span>
       </form>
     </main>
   );

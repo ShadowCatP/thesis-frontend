@@ -2,10 +2,16 @@ import { useRegister } from '#/api/auth';
 import { TextField } from '#/components/TextField';
 import { redirectIfAuthenticated } from '#/lib/auth';
 import { useForm } from '@tanstack/react-form';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { z } from 'zod';
 
 const registerSchema = z.object({
+  username: z
+    .string()
+    .regex(
+      /^[a-zA-Z0-9_]+$/,
+      'Username can only contain letters, number and underscores',
+    ),
   email: z.email('Please enter a valid email'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
 });
@@ -21,6 +27,7 @@ function RouteComponent() {
 
   const form = useForm({
     defaultValues: {
+      username: '',
       email: '',
       password: '',
     },
@@ -49,6 +56,14 @@ function RouteComponent() {
         }}
         className="flex w-full max-w-sm flex-col gap-4 border-2 border-black p-6"
       >
+        <div>
+          <form.Field name="username">
+            {(field) => (
+              <TextField field={field} type="text" label="Username" />
+            )}
+          </form.Field>
+        </div>
+
         <div>
           <form.Field name="email">
             {(field) => <TextField field={field} type="email" label="Email" />}
@@ -82,6 +97,12 @@ function RouteComponent() {
             </button>
           )}
         </form.Subscribe>
+
+        <span>
+          <p>
+            Already have an account? <Link to="/auth/login">Login</Link>
+          </p>
+        </span>
       </form>
     </main>
   );

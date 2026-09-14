@@ -14,7 +14,7 @@ export const Header = () => {
 
       {user ? (
         <div className="flex items-center gap-4">
-          <span>{user.email}</span>
+          <span>{user.username}</span>
           <button
             onClick={() => {
               logout.mutate(undefined, {
