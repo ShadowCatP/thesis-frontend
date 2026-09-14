@@ -24,7 +24,7 @@ function RouteComponent() {
   const hlsUrl = `${HLS_URL}/${stream.id}/index.m3u8`;
 
   return (
-    <div className="p-8">
+    <div className="mx-auto w-full max-w-5xl py-8">
       {isEditing ? (
         <form
           onSubmit={(e) => {
@@ -34,6 +34,7 @@ function RouteComponent() {
               { onSuccess: () => setIsEditing(false) },
             );
           }}
+          className="flex flex-wrap items-center gap-3"
         >
           <input
             value={title}

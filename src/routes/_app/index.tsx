@@ -10,31 +10,45 @@ function Home() {
   const { data: streams, isLoading } = useStreams();
 
   return (
-    <div className="p-8">
-      <h1 className="text-4xl font-bold">Streams</h1>
+    <div className="mx-auto w-full max-w-5xl py-8">
+      <h1 className="text-3xl font-bold tracking-wide">Streams</h1>
 
       {myStream && (
-        <div className="mt-6">
-          <p>RTMP URL: rtmp://localhost:1935</p>
-          <p>
-            Stream key: {myStream.id}?token={myStream.streamKey}
-          </p>
-        </div>
+        <section className="mt-8 border border-black p-4">
+          <dl>
+            <div>
+              <dt>Server</dt>
+              <dd>rtmp://localhost:1935</dd>
+            </div>
+            <div>
+              <dt>Stream key</dt>
+              <dd>
+                {myStream.id}?token={myStream.streamKey}
+              </dd>
+            </div>
+          </dl>
+        </section>
       )}
 
-      <div className="mt-8">
+      <section className="mt-8">
         <h2 className="text-xl font-bold">Available streams</h2>
         {isLoading && <p>Loading...</p>}
+        {streams?.length === 0 && <p>No streams available</p>}
         <ul className="mt-2">
           {streams?.map((s) => (
             <li key={s.id}>
-              <Link to="/$streamId" params={{ streamId: s.id }}>
-                {s.user.username} {s.isLive ? '(live)' : ''}
+              <Link
+                to="/$streamId"
+                params={{ streamId: s.id }}
+                className="flex items-center justify-between hover:underline"
+              >
+                <span>{s.user.username}</span>
+                {s.isLive && <span>Live</span>}
               </Link>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     </div>
   );
 }
