@@ -22,6 +22,11 @@ export const VideoPlayer = ({ src }: VideoPlayerProps) => {
   }, [src]);
 
   return (
-    <video ref={videoRef} controls autoPlay className="w-full max-w-160" />
+    <video
+      ref={videoRef}
+      controls
+      autoPlay
+      className="h-full w-full object-contain"
+    />
   );
 };

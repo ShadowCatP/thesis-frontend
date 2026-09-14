@@ -1,18 +1,22 @@
 import { useCurrentUser } from '#/api/auth';
 import { useChat } from '#/hooks/useChat';
+import { cn } from '#/lib/utils';
 import { useState } from 'react';
 
 interface ChatWindowProps {
   streamId: string;
+  className?: string;
 }
 
-export const ChatWindow = ({ streamId }: ChatWindowProps) => {
+export const ChatWindow = ({ streamId, className = '' }: ChatWindowProps) => {
   const { data: user } = useCurrentUser();
   const { messages, sendMessage } = useChat(streamId);
   const [draft, setDraft] = useState('');
 
   return (
-    <div className="flex h-96 w-80 flex-col border-2 border-black">
+    <div
+      className={cn('flex h-96 w-80 flex-col border-2 border-black', className)}
+    >
       <div className="flex-1 overflow-y-auto p-2">
         {messages.map((m, i) => (
           <div key={i}>

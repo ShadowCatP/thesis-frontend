@@ -40,10 +40,12 @@ function Home() {
               <Link
                 to="/$streamId"
                 params={{ streamId: s.id }}
-                className="flex items-center justify-between hover:underline"
+                className="hover:underline"
               >
-                <span>{s.user.username}</span>
-                {s.isLive && <span>Live</span>}
+                <span>
+                  {s.user.username}
+                  {s.isLive && ' (Live)'}
+                </span>
               </Link>
             </li>
           ))}
