@@ -1,18 +1,25 @@
+import { useVideoControls } from '#/hooks/useVideoControls';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import Hls from 'hls.js';
 import { useEffect, useRef, useState } from 'react';
 
 interface VideoPlayerProps {
   src: string;
+  isInitialMuted?: boolean;
 }
 
-const LIVE_EDGE_THRESHOLD_SECONDS = 3;
-
-export const VideoPlayer = ({ src }: VideoPlayerProps) => {
+export const VideoPlayer = ({ src, isInitialMuted }: VideoPlayerProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isHovering, setIsHovering] = useState(false);
 
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(false);
-  const [isAtLiveEdge, setIsAtLiveEdge] = useState(true);
+  const {
+    isPlaying,
+    isMuted,
+    isAtLiveEdge,
+    togglePlay,
+    toggleMute,
+    goToLiveEdge,
+  } = useVideoControls(videoRef, isInitialMuted);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -31,67 +38,33 @@ export const VideoPlayer = ({ src }: VideoPlayerProps) => {
     }
   }, [src]);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    function handleTimeUpdate() {
-      const seekable = video!.seekable;
-      if (seekable.length === 0) return;
-
-      const liveEdge = seekable.end(seekable.length - 1);
-      const behind = liveEdge - video!.currentTime;
-      setIsAtLiveEdge(behind <= LIVE_EDGE_THRESHOLD_SECONDS);
-    }
-
-    video.addEventListener('timeupdate', handleTimeUpdate);
-    return () => video.removeEventListener('timeupdate', handleTimeUpdate);
-  }, []);
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.paused) {
-      video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
-  const goToLiveEdge = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const seekable = video.seekable;
-    if (seekable.length === 0) return;
-
-    video.currentTime = seekable.end(seekable.length - 1);
-    video.play();
-    setIsPlaying(true);
-  };
-
   return (
-    <div className="relative h-full w-full bg-black">
-      <video ref={videoRef} autoPlay className="h-full w-full object-contain" />
+    <div
+      className="relative h-full w-full bg-black"
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
+      <video
+        ref={videoRef}
+        autoPlay
+        muted={isMuted}
+        onClick={togglePlay}
+        className="h-full w-full object-contain"
+      />
 
-      <div className="absolute right-0 bottom-0 left-0 flex items-center gap-3 bg-black/60 p-2 text-white">
-        <button onClick={togglePlay}>{isPlaying ? 'Pause' : 'Play'}</button>
-        <button onClick={toggleMute}>{isMuted ? 'Unmute' : 'Mute'}</button>
+      <div
+        className={`absolute right-0 bottom-0 left-0 flex items-center gap-3 bg-black/60 p-2 text-white transition-opacity ${isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+      >
+        <button onClick={togglePlay} aria-label={isPlaying ? 'Pause' : 'Play'}>
+          {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+        </button>
+        <button onClick={toggleMute} aria-label={isMuted ? 'Unmute' : 'Mute'}>
+          {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+        </button>
 
         <button
           onClick={goToLiveEdge}
-          className={`ml-auto flex items-center gap-1 px-2 py-1 ${isAtLiveEdge ? '' : 'border border-white'}`}
+          className="ml-auto flex items-center gap-1 px-2 py-1"
         >
           <span
             className={`inline-block h-2 w-2 rounded-full ${isAtLiveEdge ? 'bg-red-500' : 'bg-gray-400'}`}

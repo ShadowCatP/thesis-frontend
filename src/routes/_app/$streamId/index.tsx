@@ -24,7 +24,7 @@ function RouteComponent() {
       <div className="flex gap-6">
         <div className="relative aspect-video flex-1 overflow-hidden bg-black">
           {stream.isLive ? (
-            <VideoPlayer src={hlsUrl} />
+            <VideoPlayer src={hlsUrl} isInitialMuted={stream.isOwner} />
           ) : (
             <div className="flex h-full w-full items-center justify-center font-medium text-white">
               <span>{stream.user.username} is currently offline</span>
