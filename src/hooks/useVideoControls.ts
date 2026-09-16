@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import type { RefObject } from 'react';
+import Hls from 'hls.js';
+import { useEffect, useRef, useState } from 'react';
 
 const LIVE_EDGE_THRESHOLD_SECONDS = 3;
 
-export const useVideoControls = (
-  videoRef: RefObject<HTMLVideoElement | null>,
-  isInitialMuted = false,
-) => {
+export const useVideoControls = (src: string, isInitialMuted = false) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hlsRef = useRef<Hls | null>(null);
+
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(isInitialMuted);
   const [isAtLiveEdge, setIsAtLiveEdge] = useState(true);
@@ -21,18 +21,36 @@ export const useVideoControls = (
     const video = videoRef.current;
     if (!video) return;
 
-    function handleTimeUpdate() {
-      const seekable = video!.seekable;
-      if (seekable.length === 0) return;
+    const checkLiveEdge = () => {
+      const hls = hlsRef.current;
+      const target = hls?.liveSyncPosition;
+      if (target == null) return;
 
-      const liveEdge = seekable.end(seekable.length - 1);
-      const behind = liveEdge - video!.currentTime;
+      const behind = target - video.currentTime;
       setIsAtLiveEdge(behind <= LIVE_EDGE_THRESHOLD_SECONDS);
+    };
+
+    if (Hls.isSupported()) {
+      const hls = new Hls();
+      hlsRef.current = hls;
+
+      hls.loadSource(src);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.LEVELS_UPDATED, checkLiveEdge);
+
+      return () => {
+        hls.off(Hls.Events.LEVELS_UPDATED, checkLiveEdge);
+        hls.destroy();
+        hlsRef.current = null;
+      };
     }
 
-    video.addEventListener('timeupdate', handleTimeUpdate);
-    return () => video.removeEventListener('timeupdate', handleTimeUpdate);
-  }, []);
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = src;
+      video.addEventListener('durationchange', checkLiveEdge);
+      return () => video.removeEventListener('durationchange', checkLiveEdge);
+    }
+  }, [src]);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -57,17 +75,16 @@ export const useVideoControls = (
 
   const goToLiveEdge = () => {
     const video = videoRef.current;
-    if (!video) return;
+    const target = hlsRef.current?.liveSyncPosition;
+    if (!video || target == null) return;
 
-    const seekable = video.seekable;
-    if (seekable.length === 0) return;
-
-    video.currentTime = seekable.end(seekable.length - 1);
+    video.currentTime = target;
     video.play();
     setIsPlaying(true);
   };
 
   return {
+    videoRef,
     isPlaying,
     isMuted,
     isAtLiveEdge,

@@ -1,7 +1,6 @@
 import { useVideoControls } from '#/hooks/useVideoControls';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import Hls from 'hls.js';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 interface VideoPlayerProps {
   src: string;
@@ -9,34 +8,17 @@ interface VideoPlayerProps {
 }
 
 export const VideoPlayer = ({ src, isInitialMuted }: VideoPlayerProps) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [isHovering, setIsHovering] = useState(false);
 
   const {
+    videoRef,
     isPlaying,
     isMuted,
     isAtLiveEdge,
     togglePlay,
     toggleMute,
     goToLiveEdge,
-  } = useVideoControls(videoRef, isInitialMuted);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (Hls.isSupported()) {
-      const hls = new Hls();
-      hls.loadSource(src);
-      hls.attachMedia(video);
-
-      return () => hls.destroy();
-    }
-
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = src;
-    }
-  }, [src]);
+  } = useVideoControls(src, isInitialMuted);
 
   return (
     <div
