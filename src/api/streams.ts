@@ -30,6 +30,15 @@ export type UpdateStreamDto = {
   title?: string;
 };
 
+export const streamKeys = {
+  all: ['streams'] as const,
+  lists: () => [...streamKeys.all, 'list'] as const,
+  list: () => [...streamKeys.lists()] as const,
+  details: () => [...streamKeys.all, 'detail'] as const,
+  detail: (id: string) => [...streamKeys.details(), id] as const,
+  mine: () => [...streamKeys.all, 'me'] as const,
+};
+
 export const getMyStream = () => apiFetch<Stream>('/streams/me');
 export const getPublicStreams = () => apiFetch<PublicStream[]>('/streams');
 export const getPublicStreamById = (id: string) =>
@@ -49,26 +58,26 @@ export const updateStream = ({
 export const rotateStreamKey = () =>
   apiFetch<Stream>('/streams/key/rotate', { method: 'POST' });
 
-export const useMyStream = () => {
-  return useQuery({
-    queryKey: ['streams', 'me'],
-    queryFn: getMyStream,
-  });
-};
+export const getMyStreamOptions = () =>
+  queryOptions({ queryKey: streamKeys.mine(), queryFn: getMyStream });
 
 export const getPublicStreamsOptions = () =>
-  queryOptions({ queryKey: ['streams'], queryFn: getPublicStreams });
+  queryOptions({ queryKey: streamKeys.list(), queryFn: getPublicStreams });
+
+export const getPublicStreamByIdOptions = (id: string) =>
+  queryOptions({
+    queryKey: streamKeys.detail(id),
+    queryFn: () => getPublicStreamById(id),
+  });
+
+export const useMyStream = () => useQuery(getMyStreamOptions());
 
 export const useStreams = () => {
   return useQuery(getPublicStreamsOptions());
 };
 
-export const useStream = (id: string) => {
-  return useQuery({
-    queryKey: ['streams', id],
-    queryFn: () => getPublicStreamById(id),
-  });
-};
+export const useStream = (id: string) =>
+  useQuery(getPublicStreamByIdOptions(id));
 
 export const useUpdateStream = () => {
   const queryClient = useQueryClient();
@@ -76,8 +85,8 @@ export const useUpdateStream = () => {
   return useMutation({
     mutationFn: updateStream,
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: ['streams', id] });
-      queryClient.invalidateQueries({ queryKey: ['streams', 'me'] });
+      queryClient.invalidateQueries({ queryKey: streamKeys.detail(id) });
+      queryClient.invalidateQueries({ queryKey: streamKeys.mine() });
     },
   });
 };
@@ -87,6 +96,6 @@ export const useRotateStreamKey = () => {
   return useMutation({
     mutationFn: rotateStreamKey,
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['streams', 'me'] }),
+      queryClient.invalidateQueries({ queryKey: streamKeys.mine() }),
   });
 };

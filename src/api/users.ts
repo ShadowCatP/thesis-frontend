@@ -1,6 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from './client';
 
+export const userKeys = {
+  all: ['users'] as const,
+  current: () => [...userKeys.all, 'me'] as const,
+};
+
 export type UpdateUserDto = { username?: string };
 export type User = { id: string; email: string; username: string };
 
@@ -12,6 +17,6 @@ export const useUpdateUser = () => {
   return useMutation({
     mutationFn: updateUser,
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ['auth', 'me'] }),
+      queryClient.invalidateQueries({ queryKey: userKeys.current() }),
   });
 };
