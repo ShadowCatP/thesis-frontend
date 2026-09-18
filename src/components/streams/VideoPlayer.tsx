@@ -1,6 +1,7 @@
 import { useVideoControls } from '#/hooks/useVideoControls';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '../ui/button';
 
 interface VideoPlayerProps {
   src: string;
@@ -35,24 +36,37 @@ export const VideoPlayer = ({ src, isInitialMuted }: VideoPlayerProps) => {
       />
 
       <div
-        className={`absolute right-0 bottom-0 left-0 flex items-center gap-3 bg-black/60 p-2 text-white transition-opacity ${isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`absolute right-0 bottom-0 left-0 flex items-center gap-1 bg-black/60 p-2 text-white transition-opacity ${isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       >
-        <button onClick={togglePlay} aria-label={isPlaying ? 'Pause' : 'Play'}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={togglePlay}
+          aria-label={isPlaying ? 'Pause' : 'Play'}
+          className="text-white hover:bg-white/20 hover:text-white"
+        >
           {isPlaying ? <Pause size={20} /> : <Play size={20} />}
-        </button>
-        <button onClick={toggleMute} aria-label={isMuted ? 'Unmute' : 'Mute'}>
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleMute}
+          aria-label={isMuted ? 'Unmute' : 'Mute'}
+          className="text-white hover:bg-white/20 hover:text-white"
+        >
           {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-        </button>
+        </Button>
 
-        <button
+        <Button
+          variant="ghost"
           onClick={goToLiveEdge}
-          className="ml-auto flex items-center gap-1 px-2 py-1"
+          className="ml-auto flex items-center gap-1 px-2 py-1 text-white hover:bg-white/20 hover:text-white"
         >
           <span
             className={`inline-block h-2 w-2 rounded-full ${isAtLiveEdge ? 'bg-red-500' : 'bg-gray-400'}`}
           />
           LIVE
-        </button>
+        </Button>
       </div>
     </div>
   );

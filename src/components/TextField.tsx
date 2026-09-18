@@ -1,6 +1,7 @@
 import type { AnyFieldApi } from '@tanstack/react-form';
-import { FieldInfo } from './FieldInfo';
 import type { HTMLInputTypeAttribute } from 'react';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
 
 interface TextFieldProps {
   field: AnyFieldApi;
@@ -9,28 +10,19 @@ interface TextFieldProps {
 }
 
 export const TextField = ({ field, label, type = 'text' }: TextFieldProps) => {
+  const error = field.state.meta.errors[0];
+
   return (
     <div className="flex flex-col gap-1">
-      {label && (
-        <label
-          htmlFor={field.name}
-          className="text-sm font-medium text-gray-700"
-        >
-          {label}
-        </label>
-      )}
-
-      <input
+      <Label htmlFor={field.name}>{label}</Label>
+      <Input
         id={field.name}
-        name={field.name}
         type={type}
         value={field.state.value}
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
-        className="rounded-md border-2 px-2 py-1 text-sm text-gray-900 transition-colors focus:ring-2 focus:outline-none"
       />
-
-      <FieldInfo field={field} />
+      {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );
 };
