@@ -1,5 +1,6 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiFetch } from './client';
+import { useNavigate } from '@tanstack/react-router';
 
 export type LoginPayload = {
   email: string;
@@ -34,7 +35,17 @@ export const getCurrentUser = () => apiFetch<CurrentUser>('/users/me');
 
 export const useLogin = () => useMutation({ mutationFn: login });
 export const useRegister = () => useMutation({ mutationFn: register });
-export const useLogout = () => useMutation({ mutationFn: logout });
+export const useLogout = () => {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  return useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      queryClient.clear();
+      navigate({ to: '/auth/login' });
+    },
+  });
+};
 export const useCurrentUser = () =>
   useQuery({
     queryKey: ['users', 'me'],

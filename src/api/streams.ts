@@ -41,6 +41,8 @@ export const updateStream = ({
     body: JSON.stringify(data),
   });
 };
+export const rotateStreamKey = () =>
+  apiFetch<Stream>('/streams/key/rotate', { method: 'POST' });
 
 export const useMyStream = () => {
   return useQuery({
@@ -69,5 +71,14 @@ export const useUpdateStream = () => {
       queryClient.invalidateQueries({ queryKey: ['streams', id] });
       queryClient.invalidateQueries({ queryKey: ['streams', 'me'] });
     },
+  });
+};
+
+export const useRotateStreamKey = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: rotateStreamKey,
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ['streams', 'me'] }),
   });
 };
