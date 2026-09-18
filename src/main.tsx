@@ -3,6 +3,7 @@ import { RouterProvider, createRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DefaultSkeleton } from './components/skeletons/DefaultSkeleton';
+import { DefaultError } from './components/errors/DefaultError';
 
 const queryClient = new QueryClient();
 
@@ -10,8 +11,9 @@ const router = createRouter({
   routeTree,
   defaultPreload: 'intent',
   defaultPendingComponent: DefaultSkeleton,
+  defaultErrorComponent: DefaultError,
   defaultPendingMs: 150,
-  defaultPendingMinMs: 150,
+  defaultPendingMinMs: 250,
   scrollRestoration: true,
   context: {
     queryClient,
