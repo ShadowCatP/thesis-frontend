@@ -1,7 +1,9 @@
-import { useStreams } from '#/api/streams';
+import { getPublicStreamsOptions, useStreams } from '#/api/streams';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/')({
+  loader: ({ context: { queryClient } }) =>
+    queryClient.ensureQueryData(getPublicStreamsOptions()),
   component: Home,
 });
 

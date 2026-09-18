@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { apiFetch } from './client';
 
 export type Stream = {
@@ -51,8 +56,11 @@ export const useMyStream = () => {
   });
 };
 
+export const getPublicStreamsOptions = () =>
+  queryOptions({ queryKey: ['streams'], queryFn: getPublicStreams });
+
 export const useStreams = () => {
-  return useQuery({ queryKey: ['streams'], queryFn: getPublicStreams });
+  return useQuery(getPublicStreamsOptions());
 };
 
 export const useStream = (id: string) => {
