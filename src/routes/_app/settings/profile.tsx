@@ -1,4 +1,4 @@
-import { useCurrentUser } from '#/api/auth';
+import { getCurrentUserOptions } from '#/api/auth';
 import { useUpdateUser } from '#/api/users';
 import { TextField } from '#/components/TextField';
 import { Button } from '#/components/ui/button';
@@ -17,16 +17,18 @@ const profileSchema = z.object({
 });
 
 export const Route = createFileRoute('/_app/settings/profile')({
+  loader: ({ context: { queryClient } }) =>
+    queryClient.ensureQueryData(getCurrentUserOptions()),
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const { data: user, isPending, isError } = useCurrentUser();
+  const user = Route.useLoaderData();
   const updateUser = useUpdateUser();
 
   const form = useForm({
     defaultValues: {
-      username: user?.username ?? '',
+      username: user.username,
     },
     validators: {
       onSubmit: profileSchema,
@@ -44,9 +46,6 @@ function RouteComponent() {
       }
     },
   });
-
-  if (isPending) return <p>Loading...</p>;
-  if (isError) return <p>An error occurred</p>;
 
   return (
     <main className="flex p-8">

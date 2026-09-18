@@ -15,6 +15,7 @@ import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AppStreamIdIndexRouteImport } from './routes/_app/$streamId/index'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
+import { Route as AppSettingsChannelRouteImport } from './routes/_app/settings/channel'
 import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings/profile'
 
 const AppRoute = AppRouteImport.update({
@@ -46,6 +47,11 @@ const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   path: '/settings/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSettingsChannelRoute = AppSettingsChannelRouteImport.update({
+  id: '/settings/channel',
+  path: '/settings/channel',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsProfileRoute = AppSettingsProfileRouteImport.update({
   id: '/settings/profile',
   path: '/settings/profile',
@@ -56,6 +62,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/settings/channel': typeof AppSettingsChannelRoute
   '/settings/profile': typeof AppSettingsProfileRoute
   '/$streamId/': typeof AppStreamIdIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/': typeof AppIndexRoute
+  '/settings/channel': typeof AppSettingsChannelRoute
   '/settings/profile': typeof AppSettingsProfileRoute
   '/$streamId': typeof AppStreamIdIndexRoute
   '/settings': typeof AppSettingsIndexRoute
@@ -74,6 +82,7 @@ export interface FileRoutesById {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/settings/channel': typeof AppSettingsChannelRoute
   '/_app/settings/profile': typeof AppSettingsProfileRoute
   '/_app/$streamId/': typeof AppStreamIdIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
@@ -84,6 +93,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth/login'
     | '/auth/register'
+    | '/settings/channel'
     | '/settings/profile'
     | '/$streamId/'
     | '/settings/'
@@ -92,6 +102,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/'
+    | '/settings/channel'
     | '/settings/profile'
     | '/$streamId'
     | '/settings'
@@ -101,6 +112,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/_app/'
+    | '/_app/settings/channel'
     | '/_app/settings/profile'
     | '/_app/$streamId/'
     | '/_app/settings/'
@@ -156,6 +168,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/settings/channel': {
+      id: '/_app/settings/channel'
+      path: '/settings/channel'
+      fullPath: '/settings/channel'
+      preLoaderRoute: typeof AppSettingsChannelRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings/profile': {
       id: '/_app/settings/profile'
       path: '/settings/profile'
@@ -168,6 +187,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppSettingsChannelRoute: typeof AppSettingsChannelRoute
   AppSettingsProfileRoute: typeof AppSettingsProfileRoute
   AppStreamIdIndexRoute: typeof AppStreamIdIndexRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
@@ -175,6 +195,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppSettingsChannelRoute: AppSettingsChannelRoute,
   AppSettingsProfileRoute: AppSettingsProfileRoute,
   AppStreamIdIndexRoute: AppStreamIdIndexRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
