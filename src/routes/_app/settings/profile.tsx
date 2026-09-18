@@ -49,7 +49,7 @@ function RouteComponent() {
   if (isError) return <p>An error occurred</p>;
 
   return (
-    <main className="flex min-h-screen p-8">
+    <main className="flex p-8">
       <form
         onSubmit={(e) => {
           e.preventDefault();
