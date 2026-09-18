@@ -21,10 +21,6 @@ export const UserMenu = ({ username }: UserMenuProps) => {
       <DropdownMenuTrigger render={<Button />}>{username}</DropdownMenuTrigger>
 
       <DropdownMenuContent align="end">
-        <DropdownMenuItem render={<Link to="/dashboard" />}>
-          Stream Key
-        </DropdownMenuItem>
-
         <DropdownMenuItem render={<Link to="/settings" />}>
           Settings
         </DropdownMenuItem>

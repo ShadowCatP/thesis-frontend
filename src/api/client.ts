@@ -1,5 +1,16 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+    public readonly details?: unknown,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
 const buildUrl = (path: string) => {
   return `${API_BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
 };
@@ -13,7 +24,7 @@ export function refreshAccessToken() {
       credentials: 'include',
     })
       .then(async (res) => {
-        if (!res.ok) throw new Error('Token refresh failed');
+        if (!res.ok) throw new ApiError('Token refresh failed', res.status);
       })
       .finally(() => {
         refreshPromise = null;
@@ -51,7 +62,14 @@ export async function apiFetch<T = void>(
 
   if (!res.ok) {
     const errorData = await res.json().catch(() => null);
-    throw new Error(errorData?.message || `Api error, status: ${res.status}`);
+    const message = errorData?.message;
+    const normalizedMessage = Array.isArray(message)
+      ? message.join(', ')
+      : typeof message === 'string'
+        ? message
+        : `Api error, status: ${res.status}`;
+
+    throw new ApiError(normalizedMessage, res.status, errorData);
   }
 
   if (res.status === 204 || res.headers.get('content-length') === '0')

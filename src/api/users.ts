@@ -1,11 +1,10 @@
-import type { Update } from 'vite';
-import { apiFetch } from './client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiFetch } from './client';
 
 export type UpdateUserDto = { username?: string };
 export type User = { id: string; email: string; username: string };
 
-export const updateUser = (data: Update) =>
+export const updateUser = (data: UpdateUserDto) =>
   apiFetch<User>('/users/me', { method: 'PATCH', body: JSON.stringify(data) });
 
 export const useUpdateUser = () => {

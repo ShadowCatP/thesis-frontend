@@ -13,7 +13,7 @@ export const TextField = ({ field, label, type = 'text' }: TextFieldProps) => {
   const error = field.state.meta.errors[0];
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-2">
       <Label htmlFor={field.name}>{label}</Label>
       <Input
         id={field.name}
