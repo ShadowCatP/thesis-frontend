@@ -13,7 +13,7 @@ function RouteComponent() {
   const fullStreamKey = `${myStream.id}?token=${myStream.streamKey}`;
 
   return (
-    <main className="flex p-8">
+    <main className="flex">
       <section className="w-full max-w-xl border border-black p-4">
         <dl>
           <div>

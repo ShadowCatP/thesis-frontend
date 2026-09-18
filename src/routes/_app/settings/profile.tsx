@@ -48,7 +48,7 @@ function RouteComponent() {
   });
 
   return (
-    <main className="flex p-8">
+    <main className="flex">
       <form
         onSubmit={(e) => {
           e.preventDefault();
