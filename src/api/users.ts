@@ -1,0 +1,18 @@
+import type { Update } from 'vite';
+import { apiFetch } from './client';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+export type UpdateUserDto = { username?: string };
+export type User = { id: string; email: string; username: string };
+
+export const updateUser = (data: Update) =>
+  apiFetch<User>('/users/me', { method: 'PATCH', body: JSON.stringify(data) });
+
+export const useUpdateUser = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: updateUser,
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ['auth', 'me'] }),
+  });
+};
