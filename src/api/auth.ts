@@ -4,9 +4,10 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { apiFetch } from './client';
 import { userKeys } from './users';
-import { useNavigate } from '@tanstack/react-router';
+import type { User } from './users';
 
 export type LoginPayload = {
   email: string;
@@ -17,8 +18,6 @@ export type RegisterPayload = {
   email: string;
   password: string;
 };
-
-export type CurrentUser = { id: string; email: string; username: string };
 
 export const login = (payload: LoginPayload) =>
   apiFetch('/auth/login', {
@@ -37,7 +36,7 @@ export const logout = () =>
     method: 'POST',
   });
 
-export const getCurrentUser = () => apiFetch<CurrentUser>('/users/me');
+export const getCurrentUser = () => apiFetch<User>('/users/me');
 
 export const getCurrentUserOptions = () =>
   queryOptions({

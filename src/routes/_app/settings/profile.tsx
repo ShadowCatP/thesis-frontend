@@ -1,5 +1,6 @@
 import { getCurrentUserOptions } from '#/api/auth';
 import { useUpdateUser } from '#/api/users';
+import { AvatarField } from '#/components/AvatarField';
 import { TextField } from '#/components/TextField';
 import { Button } from '#/components/ui/button';
 import { getErrorMessage } from '#/lib/errors';
@@ -14,6 +15,11 @@ const profileSchema = z.object({
       /^[a-zA-Z0-9_]+$/,
       'Username can only contain letters, number and underscores',
     ),
+  avatar: z
+    .file()
+    .max(5 * 1024 * 1024, 'Max size is 5MB')
+    .mime(['image/jpeg', 'image/png', 'image/webp'], 'Invalid file format')
+    .or(z.undefined()),
 });
 
 export const Route = createFileRoute('/_app/settings/profile')({
@@ -29,6 +35,7 @@ function RouteComponent() {
   const form = useForm({
     defaultValues: {
       username: user.username,
+      avatar: undefined as File | undefined,
     },
     validators: {
       onSubmit: profileSchema,
@@ -36,6 +43,7 @@ function RouteComponent() {
     onSubmit: async ({ value, formApi }) => {
       try {
         await updateUser.mutateAsync(value);
+        formApi.reset();
       } catch (err) {
         formApi.setErrorMap({
           onSubmit: {
@@ -56,6 +64,19 @@ function RouteComponent() {
         }}
         className="flex w-full max-w-xl flex-col gap-4"
       >
+        <form.Field
+          name="avatar"
+          validators={{ onChange: profileSchema.shape.avatar }}
+        >
+          {(field) => (
+            <AvatarField
+              field={field}
+              username={user.username}
+              currentAvatarUrl={user.avatarUrl}
+            />
+          )}
+        </form.Field>
+
         <div>
           <form.Field name="username">
             {(field) => (

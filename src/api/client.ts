@@ -35,11 +35,13 @@ export function refreshAccessToken() {
 }
 
 function rawFetch(path: string, options?: RequestInit) {
+  const isFormData = options?.body instanceof FormData;
+
   return fetch(buildUrl(path), {
     ...options,
     credentials: 'include',
     headers: {
-      'Content-Type': 'application/json',
+      ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
       ...options?.headers,
     },
   });
