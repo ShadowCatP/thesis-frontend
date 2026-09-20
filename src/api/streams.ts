@@ -20,6 +20,9 @@ export type PublicStream = {
   id: string;
   title: string | null;
   isLive: boolean;
+  ownerId: string;
+  isFollowing: boolean;
+  followerCount: number;
   isOwner: boolean;
   user: {
     username: string;

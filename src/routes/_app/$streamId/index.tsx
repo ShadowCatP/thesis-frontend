@@ -22,14 +22,18 @@ function RouteComponent() {
   return (
     <div className="mx-auto w-full py-8 pl-8">
       <div className="flex gap-6">
-        <div className="relative aspect-video flex-1 overflow-hidden bg-black">
-          {stream.isLive ? (
-            <VideoPlayer src={hlsUrl} isInitialMuted={stream.isOwner} />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center font-medium text-white">
-              <span>{stream.user.username} is currently offline</span>
-            </div>
-          )}
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <div className="relative aspect-video w-full overflow-hidden bg-black">
+            {stream.isLive ? (
+              <VideoPlayer src={hlsUrl} isInitialMuted={stream.isOwner} />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center font-medium text-white">
+                <span>{stream.user.username} is currently offline</span>
+              </div>
+            )}
+          </div>
+
+          <StreamControls stream={stream} />
         </div>
 
         <ChatWindow
@@ -37,8 +41,6 @@ function RouteComponent() {
           streamId={streamId}
         />
       </div>
-
-      <StreamControls stream={stream} />
     </div>
   );
 }
