@@ -1,5 +1,6 @@
 import { useRegister } from '#/api/auth';
 import { TextField } from '#/components/TextField';
+import { Button } from '#/components/ui/button';
 import { redirectIfAuthenticated } from '#/lib/auth';
 import { useForm } from '@tanstack/react-form';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
@@ -88,13 +89,13 @@ function RouteComponent() {
           selector={(state) => [state.canSubmit, state.isSubmitting]}
         >
           {([canSubmit, isSubmitting]) => (
-            <button
+            <Button
               type="submit"
               disabled={!canSubmit}
               className="cursor-pointer border-2 border-black disabled:cursor-default disabled:bg-gray-600 disabled:text-white"
             >
               {isSubmitting ? 'Submitting...' : 'Register'}
-            </button>
+            </Button>
           )}
         </form.Subscribe>
 

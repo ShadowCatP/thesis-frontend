@@ -4,6 +4,7 @@ import { useForm } from '@tanstack/react-form';
 import { useState } from 'react';
 import { z } from 'zod';
 import { TextField } from '../TextField';
+import { Button } from '../ui/button';
 
 const updateStreamSchema = z.object({
   title: z
@@ -53,13 +54,13 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
 
         <form.Subscribe selector={(state) => [state.isSubmitting]}>
           {([isSubmitting]) => (
-            <button type="submit" disabled={isSubmitting}>
+            <Button type="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Saving...' : 'Save'}
-            </button>
+            </Button>
           )}
         </form.Subscribe>
 
-        <button
+        <Button
           type="button"
           onClick={() => {
             form.reset();
@@ -67,7 +68,7 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
           }}
         >
           Cancel
-        </button>
+        </Button>
       </form>
     );
   }
@@ -76,7 +77,7 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
     <div className="flex items-center gap-4">
       <h1 className="text-xl font-bold">{stream.title ?? 'Untitled stream'}</h1>
       {stream.isOwner && (
-        <button onClick={() => setIsEditing(true)}>Edit</button>
+        <Button onClick={() => setIsEditing(true)}>Edit</Button>
       )}
     </div>
   );

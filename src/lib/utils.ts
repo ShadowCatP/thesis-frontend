@@ -1,7 +1,12 @@
-import { clsx } from 'clsx';
-import type { ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+export { cn } from 'cn';
 
-export const cn = (...inputs: ClassValue[]) => {
-  return twMerge(clsx(inputs));
-};
+export function toFormData(data: object): FormData {
+  const formData = new FormData();
+
+  for (const [key, value] of Object.entries(data)) {
+    if (value === undefined || value === null) continue;
+    formData.append(key, value instanceof Blob ? value : String(value));
+  }
+
+  return formData;
+}

@@ -2,6 +2,7 @@ import { useCurrentUser } from '#/api/auth';
 import { useChat } from '#/hooks/useChat';
 import { cn } from '#/lib/utils';
 import { useState } from 'react';
+import { Button } from '../ui/button';
 
 interface ChatWindowProps {
   streamId: string;
@@ -34,7 +35,7 @@ export const ChatWindow = ({ streamId, className = '' }: ChatWindowProps) => {
             sendMessage(draft.trim());
             setDraft('');
           }}
-          className="flex border-t-2 border-black"
+          className="flex items-center border-t-2 border-black pr-1"
         >
           <input
             value={draft}
@@ -42,9 +43,9 @@ export const ChatWindow = ({ streamId, className = '' }: ChatWindowProps) => {
             className="flex-1 p-2"
             placeholder="Send a message"
           />
-          <button type="submit" className="px-4">
+          <Button type="submit" className="px-4">
             Send
-          </button>
+          </Button>
         </form>
       ) : (
         <p className="border-t-2 border-black p-2 text-sm">Log in to chat</p>
