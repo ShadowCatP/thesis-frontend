@@ -2,6 +2,7 @@ import { useStream } from '#/api/streams';
 import { ChatWindow } from '#/components/streams/ChatWindow';
 import { StreamControls } from '#/components/streams/StreamControls';
 import { VideoPlayer } from '#/components/streams/VideoPlayer';
+import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/$streamId/')({
@@ -13,6 +14,7 @@ const HLS_URL = import.meta.env.VITE_HLS_URL;
 function RouteComponent() {
   const { streamId } = Route.useParams();
   const { data: stream, isLoading, error } = useStream(streamId);
+  useViewerHeartbeat(streamId);
 
   if (isLoading) return <p>Loading...</p>;
   if (error || !stream) return <p>Stream not found</p>;

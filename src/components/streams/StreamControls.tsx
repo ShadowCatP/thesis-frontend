@@ -98,6 +98,7 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
         <span>
           {stream.followerCount} {followerLabel}
         </span>
+        <span>{stream.viewerCount} viewers</span>
       </div>
     </div>
   );

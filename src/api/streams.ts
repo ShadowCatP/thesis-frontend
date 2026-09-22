@@ -23,6 +23,7 @@ export type PublicStream = {
   ownerId: string;
   isFollowing: boolean;
   followerCount: number;
+  viewerCount: number;
   isOwner: boolean;
   user: {
     username: string;
@@ -90,12 +91,14 @@ export const getFollowedStreamsOptions = (enabled: boolean) =>
     queryKey: streamKeys.followed(),
     queryFn: getFollowedStreams,
     enabled,
+    refetchInterval: 15_000,
   });
 
 export const getPublicStreamByIdOptions = (id: string) =>
   queryOptions({
     queryKey: streamKeys.detail(id),
     queryFn: () => getPublicStreamById(id),
+    refetchInterval: 15_000,
   });
 
 export const useMyStream = () => useQuery(getMyStreamOptions());
