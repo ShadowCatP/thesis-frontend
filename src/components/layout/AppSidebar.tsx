@@ -2,6 +2,10 @@ import { useCurrentUser } from '#/api/auth';
 import { useFollowedStreams } from '#/api/streams';
 import { Link } from '@tanstack/react-router';
 
+import { getUsernameFallbackText } from '#/lib/utils';
+import { cn } from 'cn';
+import { Heart } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import {
   Sidebar,
   SidebarContent,
@@ -14,10 +18,6 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
 } from '../ui/sidebar';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { Users } from 'lucide-react';
-import { cn } from 'cn';
-import { getUsernameFallbackText } from '#/lib/utils';
 
 interface AppSidebarProps {
   className?: string;
@@ -35,8 +35,8 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:opacity-100">
-            <Users className="hidden size-4 group-data-[collapsible=icon]:block" />
+          <SidebarGroupLabel className="mb-2 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:opacity-100">
+            <Heart className="hidden size-4 group-data-[collapsible=icon]:block" />
             <span className="group-data-[collapsible=icon]:hidden">
               Following
             </span>
