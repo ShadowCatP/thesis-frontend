@@ -66,15 +66,23 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
                       <Link
                         to="/$streamId"
                         params={{ streamId: s.id }}
-                        className="flex items-center gap-2"
+                        className="flex items-center justify-between gap-2"
                       >
-                        <Avatar className={cn(!s.isLive && 'grayscale')}>
-                          <AvatarImage src={s.user.avatarUrl} />
-                          <AvatarFallback>
-                            {getUsernameFallbackText(s.user.username)}
-                          </AvatarFallback>
-                        </Avatar>
-                        <span>{s.user.username}</span>
+                        <div className="flex items-center gap-2">
+                          <Avatar className={cn(!s.isLive && 'grayscale')}>
+                            <AvatarImage src={s.user.avatarUrl} />
+                            <AvatarFallback>
+                              {getUsernameFallbackText(s.user.username)}
+                            </AvatarFallback>
+                          </Avatar>
+                          <span>{s.user.username}</span>
+                        </div>
+                        {s.isLive && (
+                          <div className="flex items-center gap-2">
+                            <div className="aspect-square w-2 rounded-full bg-red-500" />
+                            <span>{s.viewerCount}</span>
+                          </div>
+                        )}
                       </Link>
                     }
                     tooltip={s.user.username}

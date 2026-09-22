@@ -14,7 +14,7 @@ const updateStreamSchema = z.object({
     .max(100, 'Title is too long'),
 });
 
-const followerPluralRules = new Intl.PluralRules('en');
+const pluralRules = new Intl.PluralRules('en');
 
 interface StreamControlsProps {
   stream: PublicStream;
@@ -24,9 +24,11 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
   const updateStream = useUpdateStream();
   const [isEditing, setIsEditing] = useState(false);
   const followerLabel =
-    followerPluralRules.select(stream.followerCount) === 'one'
+    pluralRules.select(stream.followerCount) === 'one'
       ? 'follower'
       : 'followers';
+  const viewerLabel =
+    pluralRules.select(stream.viewerCount) === 'one' ? 'viewer' : 'viewers';
 
   const form = useForm({
     defaultValues: {
@@ -98,7 +100,9 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
         <span>
           {stream.followerCount} {followerLabel}
         </span>
-        <span>{stream.viewerCount} viewers</span>
+        <span>
+          {stream.viewerCount} {viewerLabel}
+        </span>
       </div>
     </div>
   );

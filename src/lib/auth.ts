@@ -24,11 +24,13 @@ export const requireAuth = async () => {
   }
 };
 
-export const getSessionsId = () => {
-  let id = sessionStorage.getItem(SESSION_KEY);
+const getSessionId = () => {
+  let id = localStorage.getItem(SESSION_KEY);
   if (!id) {
     id = crypto.randomUUID();
-    sessionStorage.setItem(SESSION_KEY, id);
+    localStorage.setItem(SESSION_KEY, id);
   }
   return id;
 };
+
+export const viewerSessionId = getSessionId();
