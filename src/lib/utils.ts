@@ -10,3 +10,7 @@ export function toFormData(data: object): FormData {
 
   return formData;
 }
+
+export function getUsernameFallbackText(username?: string) {
+  return username ? username.slice(0, 2).toUpperCase() : 'USER';
+}

@@ -1,6 +1,7 @@
 // src/components/AvatarField.tsx
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
 import { Input } from '#/components/ui/input';
+import { getUsernameFallbackText } from '#/lib/utils';
 import type { AnyFieldApi } from '@tanstack/react-form';
 import { useEffect, useRef, useState } from 'react';
 
@@ -36,9 +37,7 @@ export function AvatarField({
     <div className="flex items-center gap-4">
       <Avatar className="h-16 w-16">
         <AvatarImage src={previewUrl ?? currentAvatarUrl ?? undefined} />
-        <AvatarFallback>
-          {username ? username.slice(0, 2).toUpperCase() : 'USER'}
-        </AvatarFallback>
+        <AvatarFallback>{getUsernameFallbackText(username)}</AvatarFallback>
       </Avatar>
 
       <div className="flex flex-col gap-1">

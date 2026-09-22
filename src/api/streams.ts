@@ -29,6 +29,16 @@ export type PublicStream = {
   };
 };
 
+export type FollowedStream = {
+  id: string;
+  isLive: boolean;
+  user: {
+    id: string;
+    username: string;
+    avatarUrl: string;
+  };
+};
+
 export type UpdateStreamDto = {
   title?: string;
 };
@@ -40,12 +50,16 @@ export const streamKeys = {
   details: () => [...streamKeys.all, 'detail'] as const,
   detail: (id: string) => [...streamKeys.details(), id] as const,
   mine: () => [...streamKeys.all, 'me'] as const,
+  followed: () => [...streamKeys.list(), 'followed'] as const,
 };
 
 export const getMyStream = () => apiFetch<Stream>('/streams/me');
+
 export const getPublicStreams = () => apiFetch<PublicStream[]>('/streams');
+
 export const getPublicStreamById = (id: string) =>
   apiFetch<PublicStream>(`/streams/${id}`);
+
 export const updateStream = ({
   id,
   data,
@@ -58,6 +72,10 @@ export const updateStream = ({
     body: JSON.stringify(data),
   });
 };
+
+export const getFollowedStreams = () =>
+  apiFetch<FollowedStream[]>('/users/me/following');
+
 export const rotateStreamKey = () =>
   apiFetch<Stream>('/streams/key/rotate', { method: 'POST' });
 
@@ -66,6 +84,13 @@ export const getMyStreamOptions = () =>
 
 export const getPublicStreamsOptions = () =>
   queryOptions({ queryKey: streamKeys.list(), queryFn: getPublicStreams });
+
+export const getFollowedStreamsOptions = (enabled: boolean) =>
+  queryOptions({
+    queryKey: streamKeys.followed(),
+    queryFn: getFollowedStreams,
+    enabled,
+  });
 
 export const getPublicStreamByIdOptions = (id: string) =>
   queryOptions({
@@ -81,6 +106,9 @@ export const useStreams = () => {
 
 export const useStream = (id: string) =>
   useQuery(getPublicStreamByIdOptions(id));
+
+export const useFollowedStreams = (enabled = true) =>
+  useQuery(getFollowedStreamsOptions(enabled));
 
 export const useUpdateStream = () => {
   const queryClient = useQueryClient();

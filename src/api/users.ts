@@ -11,7 +11,6 @@ export const userKeys = {
 export type UpdateUserDto = { username?: string; avatar?: File };
 export type User = {
   id: string;
-  email: string;
   username: string;
   avatarUrl: string | null;
 };

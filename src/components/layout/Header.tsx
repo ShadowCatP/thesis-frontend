@@ -1,12 +1,21 @@
 import { useCurrentUser } from '#/api/auth';
 import { Link } from '@tanstack/react-router';
-import { UserMenu } from './UserMenu';
+import { UserMenu } from '../UserMenu';
+import { cn } from 'cn';
 
-export const Header = () => {
+interface HeaderProps {
+  className?: string;
+}
+export const Header = ({ className }: HeaderProps) => {
   const { data: user } = useCurrentUser();
 
   return (
-    <header className="flex items-center justify-between border-b-2 border-black p-4">
+    <header
+      className={cn(
+        'flex items-center justify-between border-b-2 border-black p-4',
+        className,
+      )}
+    >
       <Link to="/">Home</Link>
 
       {user ? (

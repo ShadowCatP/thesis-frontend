@@ -1,0 +1,90 @@
+import { useCurrentUser } from '#/api/auth';
+import { useFollowedStreams } from '#/api/streams';
+import { Link } from '@tanstack/react-router';
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarTrigger,
+} from '../ui/sidebar';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { Users } from 'lucide-react';
+import { cn } from 'cn';
+import { getUsernameFallbackText } from '#/lib/utils';
+
+interface AppSidebarProps {
+  className?: string;
+}
+
+export const AppSidebar = ({ className }: AppSidebarProps) => {
+  const { data: user } = useCurrentUser();
+  const { data: streams, isPending } = useFollowedStreams(!!user);
+
+  return (
+    <Sidebar collapsible="icon" className={className}>
+      <SidebarHeader className="items-end pr-2.75">
+        <SidebarTrigger />
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel className="group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:opacity-100">
+            <Users className="hidden size-4 group-data-[collapsible=icon]:block" />
+            <span className="group-data-[collapsible=icon]:hidden">
+              Following
+            </span>
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            {!user && (
+              <p className="px-2 text-sm text-gray-500">
+                Log in to follow streamers
+              </p>
+            )}
+            {user && isPending && (
+              <p className="px-2 text-sm text-gray-500">Loading...</p>
+            )}
+            {user && streams?.length === 0 && (
+              <p className="px-2 text-sm text-gray-500">
+                Not following anyone yet
+              </p>
+            )}
+
+            <SidebarMenu>
+              {streams?.map((s) => (
+                <SidebarMenuItem key={s.id}>
+                  <SidebarMenuButton
+                    size="default"
+                    className="group-data-[collapsible=icon]:p-0!"
+                    render={
+                      <Link
+                        to="/$streamId"
+                        params={{ streamId: s.id }}
+                        className="flex items-center gap-2"
+                      >
+                        <Avatar className={cn(!s.isLive && 'grayscale')}>
+                          <AvatarImage src={s.user.avatarUrl} />
+                          <AvatarFallback>
+                            {getUsernameFallbackText(s.user.username)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <span>{s.user.username}</span>
+                      </Link>
+                    }
+                    tooltip={s.user.username}
+                  />
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+  );
+};
