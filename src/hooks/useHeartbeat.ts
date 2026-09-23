@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 const HEARTBEAT_INTERVAL_MS = 20_000;
 
-export const useViewerHeartbeat = (streamId: string) => {
+export const useViewerHeartbeat = (streamId?: string) => {
   useEffect(() => {
     const sendHeartbeat = () => {
       apiFetch(`/streams/${streamId}/heartbeat`, {

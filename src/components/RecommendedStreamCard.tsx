@@ -4,20 +4,22 @@ import { Card, CardContent } from './ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { getUsernameFallbackText } from '#/lib/utils';
 import { VideoPlayer } from './streams/VideoPlayer';
+import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
 
 export const RecommendedStreamCard = () => {
   const { data: stream, isPending } = useRecommendedStream();
+  useViewerHeartbeat(stream?.id);
 
   if (isPending || !stream) return null;
 
   return (
-    <Link to="/$streamId" params={{ streamId: stream.id }}>
-      <Card className="p-0 pr-8">
-        <CardContent className="flex p-0">
-          <div className="relative aspect-video flex-1 overflow-hidden bg-black">
-            <VideoPlayer streamId={stream.id} />
-          </div>
+    <Card className="p-0 pr-8">
+      <CardContent className="flex p-0">
+        <div className="relative aspect-video flex-1 overflow-hidden bg-black">
+          <VideoPlayer streamId={stream.id} />
+        </div>
 
+        <Link to="/$streamId" params={{ streamId: stream.id }}>
           <div className="grid shrink-0 grid-cols-[auto_1fr] items-center gap-2 self-start p-3">
             <Avatar size="lg">
               <AvatarImage src={stream.user.avatarUrl ?? undefined} />
@@ -30,8 +32,8 @@ export const RecommendedStreamCard = () => {
               <span>{stream.viewerCount}</span>
             </div>
           </div>
-        </CardContent>
-      </Card>
-    </Link>
+        </Link>
+      </CardContent>
+    </Card>
   );
 };

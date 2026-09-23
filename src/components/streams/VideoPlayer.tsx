@@ -41,6 +41,7 @@ export const VideoPlayer = ({ streamId, isInitialMuted }: VideoPlayerProps) => {
 
       <div
         className={`absolute right-0 bottom-0 left-0 flex items-center gap-1 bg-black/60 p-2 text-white transition-opacity ${isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        onClick={(event) => event.stopPropagation()}
       >
         <Button
           variant="ghost"
