@@ -16,6 +16,12 @@ export type Stream = {
   updatedAt: string;
 };
 
+export type StreamUser = {
+  id: string;
+  username: string;
+  avatarUrl: string | null;
+};
+
 export type PublicStream = {
   id: string;
   title: string | null;
@@ -25,20 +31,21 @@ export type PublicStream = {
   followerCount: number;
   viewerCount: number;
   isOwner: boolean;
-  user: {
-    username: string;
-  };
+  user: StreamUser;
 };
 
 export type FollowedStream = {
   id: string;
   isLive: boolean;
   viewerCount: number;
-  user: {
-    id: string;
-    username: string;
-    avatarUrl: string;
-  };
+  user: StreamUser;
+};
+
+export type RecommendedStream = {
+  id: string;
+  title: string | null;
+  viewerCount: number;
+  user: StreamUser;
 };
 
 export type UpdateStreamDto = {
@@ -53,6 +60,7 @@ export const streamKeys = {
   detail: (id: string) => [...streamKeys.details(), id] as const,
   mine: () => [...streamKeys.all, 'me'] as const,
   followed: () => [...streamKeys.list(), 'followed'] as const,
+  recommended: () => [...streamKeys.all, 'recommended'] as const,
 };
 
 export const getMyStream = () => apiFetch<Stream>('/streams/me');
@@ -78,6 +86,9 @@ export const updateStream = ({
 export const getFollowedStreams = () =>
   apiFetch<FollowedStream[]>('/users/me/following');
 
+export const getRecommendedStream = () =>
+  apiFetch<RecommendedStream | null>('/streams/recommended');
+
 export const rotateStreamKey = () =>
   apiFetch<Stream>('/streams/key/rotate', { method: 'POST' });
 
@@ -92,6 +103,13 @@ export const getFollowedStreamsOptions = (enabled: boolean) =>
     queryKey: streamKeys.followed(),
     queryFn: getFollowedStreams,
     enabled,
+    refetchInterval: 10_000,
+  });
+
+export const getRecommendedStreamOptions = () =>
+  queryOptions({
+    queryKey: streamKeys.recommended(),
+    queryFn: getRecommendedStream,
     refetchInterval: 10_000,
   });
 
@@ -113,6 +131,9 @@ export const useStream = (id: string) =>
 
 export const useFollowedStreams = (enabled = true) =>
   useQuery(getFollowedStreamsOptions(enabled));
+
+export const useRecommendedStream = () =>
+  useQuery(getRecommendedStreamOptions());
 
 export const useUpdateStream = () => {
   const queryClient = useQueryClient();

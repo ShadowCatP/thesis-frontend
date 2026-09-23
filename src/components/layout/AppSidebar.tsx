@@ -70,7 +70,7 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
                       >
                         <div className="flex items-center gap-2">
                           <Avatar className={cn(!s.isLive && 'grayscale')}>
-                            <AvatarImage src={s.user.avatarUrl} />
+                            <AvatarImage src={s.user.avatarUrl ?? undefined} />
                             <AvatarFallback>
                               {getUsernameFallbackText(s.user.username)}
                             </AvatarFallback>
