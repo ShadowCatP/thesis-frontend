@@ -7,10 +7,10 @@ import { VideoPlayer } from './streams/VideoPlayer';
 import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
 
 export const RecommendedStreamCard = () => {
-  const { data: stream, isPending } = useRecommendedStream();
-  useViewerHeartbeat(stream?.id);
+  const { data: stream, isPending, isError } = useRecommendedStream();
+  useViewerHeartbeat(isError ? undefined : stream?.id);
 
-  if (isPending || !stream) return null;
+  if (isPending || isError || !stream) return null;
 
   return (
     <Card className="p-0 pr-8">
