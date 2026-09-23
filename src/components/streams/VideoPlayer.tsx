@@ -1,5 +1,5 @@
 import { useVideoControls } from '#/hooks/useVideoControls';
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { LoaderCircle, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../ui/button';
 
@@ -20,6 +20,8 @@ export const VideoPlayer = ({ streamId, isInitialMuted }: VideoPlayerProps) => {
     isPlaying,
     isMuted,
     isAtLiveEdge,
+    isReady,
+    isBuffering,
     togglePlay,
     toggleMute,
     goToLiveEdge,
@@ -38,6 +40,15 @@ export const VideoPlayer = ({ streamId, isInitialMuted }: VideoPlayerProps) => {
         onClick={togglePlay}
         className="h-full w-full object-cover"
       />
+
+      {(!isReady || isBuffering) && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black">
+          <LoaderCircle
+            className="animate-spin text-white"
+            aria-label="Loading stream"
+          />
+        </div>
+      )}
 
       <div
         className={`absolute right-0 bottom-0 left-0 flex items-center gap-1 bg-black/60 p-2 text-white transition-opacity ${isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
