@@ -3,13 +3,17 @@ import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../ui/button';
 
+const HLS_URL = import.meta.env.VITE_HLS_URL;
+
 interface VideoPlayerProps {
-  src: string;
+  streamId: string;
   isInitialMuted?: boolean;
 }
 
-export const VideoPlayer = ({ src, isInitialMuted }: VideoPlayerProps) => {
+export const VideoPlayer = ({ streamId, isInitialMuted }: VideoPlayerProps) => {
   const [isHovering, setIsHovering] = useState(false);
+
+  const hlsUrl = `${HLS_URL}/${streamId}/index.m3u8`;
 
   const {
     videoRef,
@@ -19,7 +23,7 @@ export const VideoPlayer = ({ src, isInitialMuted }: VideoPlayerProps) => {
     togglePlay,
     toggleMute,
     goToLiveEdge,
-  } = useVideoControls(src, isInitialMuted);
+  } = useVideoControls(hlsUrl, isInitialMuted);
 
   return (
     <div
@@ -32,7 +36,7 @@ export const VideoPlayer = ({ src, isInitialMuted }: VideoPlayerProps) => {
         autoPlay
         muted={isMuted}
         onClick={togglePlay}
-        className="h-full w-full object-contain"
+        className="h-full w-full object-cover"
       />
 
       <div

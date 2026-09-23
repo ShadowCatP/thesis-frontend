@@ -1,4 +1,5 @@
 import { getPublicStreamsOptions, useStreams } from '#/api/streams';
+import { RecommendedStreamCard } from '#/components/RecommendedStreamCard';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/')({
@@ -13,6 +14,7 @@ function Home() {
   return (
     <div className="mx-auto w-full max-w-5xl">
       <section className="mt-8">
+        <RecommendedStreamCard />
         <h2 className="text-xl font-bold">Available streams</h2>
         {isLoading && <p>Loading...</p>}
         {streams?.length === 0 && <p>No streams available</p>}
