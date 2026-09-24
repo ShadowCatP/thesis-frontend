@@ -16,7 +16,11 @@ export const RecommendedStreamCard = () => {
     <Card className="p-0 pr-8">
       <CardContent className="flex p-0">
         <div className="relative aspect-video flex-1 overflow-hidden bg-black">
-          <VideoPlayer isLive={true} streamId={stream.id} isInitialMuted />
+          <VideoPlayer
+            isLive={stream.isLive}
+            streamId={stream.id}
+            isInitialMuted
+          />
         </div>
 
         <Link to="/$streamId" params={{ streamId: stream.id }}>

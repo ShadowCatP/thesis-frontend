@@ -44,6 +44,7 @@ export type FollowedStream = {
 export type RecommendedStream = {
   id: string;
   title: string | null;
+  isLive: boolean;
   viewerCount: number;
   user: StreamUser;
 };
