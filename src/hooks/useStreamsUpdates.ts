@@ -1,5 +1,9 @@
 import { streamKeys } from '#/api/streams';
-import type { FollowedStream, PublicStream } from '#/api/streams';
+import type {
+  FollowedStream,
+  PublicStream,
+  RecommendedStream,
+} from '#/api/streams';
 import { streamsSocket } from '#/lib/socket';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
@@ -22,6 +26,10 @@ export const useStreamsUpdates = () => {
         queryClient.setQueryData<FollowedStream[]>(
           streamKeys.followed(),
           (old) => old?.map((s) => (s.id === streamId ? { ...s, isLive } : s)),
+        );
+        queryClient.setQueryData<RecommendedStream>(
+          streamKeys.recommended(),
+          (old) => (old && old.id === streamId ? { ...old, isLive } : old),
         );
       }
       queryClient.invalidateQueries({ queryKey: streamKeys.recommended() });
