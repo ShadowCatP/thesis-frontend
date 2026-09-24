@@ -1,4 +1,4 @@
-import { socket } from '#/lib/socket';
+import { chatSocket } from '#/lib/socket';
 import { useEffect, useState } from 'react';
 
 export type ChatMessage = {
@@ -15,31 +15,31 @@ export const useChat = (streamId: string) => {
     setMessages([]);
 
     const joinRoom = () => {
-      socket.emit('joinRoom', { streamId });
+      chatSocket.emit('joinRoom', { streamId });
     };
 
     const handleMessage = (message: ChatMessage) => {
       setMessages((prev) => [...prev, message]);
     };
 
-    socket.on('connect', joinRoom);
-    socket.on('message', handleMessage);
+    chatSocket.on('connect', joinRoom);
+    chatSocket.on('message', handleMessage);
 
-    if (socket.connected) {
+    if (chatSocket.connected) {
       joinRoom();
     } else {
-      socket.connect();
+      chatSocket.connect();
     }
 
     return () => {
-      socket.emit('leaveRoom', { streamId });
-      socket.off('connect', joinRoom);
-      socket.off('message', handleMessage);
+      chatSocket.emit('leaveRoom', { streamId });
+      chatSocket.off('connect', joinRoom);
+      chatSocket.off('message', handleMessage);
     };
   }, [streamId]);
 
   const sendMessage = (content: string) => {
-    socket.emit('sendMessage', { streamId, content });
+    chatSocket.emit('sendMessage', { streamId, content });
   };
 
   return { messages, sendMessage };
