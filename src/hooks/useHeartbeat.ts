@@ -6,6 +6,8 @@ const HEARTBEAT_INTERVAL_MS = 20_000;
 
 export const useViewerHeartbeat = (streamId?: string) => {
   useEffect(() => {
+    if (!streamId) return;
+
     const sendHeartbeat = () => {
       apiFetch(`/streams/${streamId}/heartbeat`, {
         method: 'POST',

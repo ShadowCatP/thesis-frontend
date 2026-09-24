@@ -7,10 +7,15 @@ const HLS_URL = import.meta.env.VITE_HLS_URL;
 
 interface VideoPlayerProps {
   streamId: string;
+  isLive: boolean;
   isInitialMuted?: boolean;
 }
 
-export const VideoPlayer = ({ streamId, isInitialMuted }: VideoPlayerProps) => {
+export const VideoPlayer = ({
+  streamId,
+  isLive,
+  isInitialMuted,
+}: VideoPlayerProps) => {
   const [isHovering, setIsHovering] = useState(false);
 
   const hlsUrl = `${HLS_URL}/${streamId}/index.m3u8`;
@@ -22,10 +27,11 @@ export const VideoPlayer = ({ streamId, isInitialMuted }: VideoPlayerProps) => {
     isAtLiveEdge,
     isReady,
     isBuffering,
+    isError,
     togglePlay,
     toggleMute,
     goToLiveEdge,
-  } = useVideoControls(hlsUrl, isInitialMuted);
+  } = useVideoControls(hlsUrl, isLive, isInitialMuted);
 
   return (
     <div
@@ -41,7 +47,19 @@ export const VideoPlayer = ({ streamId, isInitialMuted }: VideoPlayerProps) => {
         className="h-full w-full object-cover"
       />
 
-      {(!isReady || isBuffering) && (
+      {!isLive && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black text-white">
+          <p>Stream is offline</p>
+        </div>
+      )}
+
+      {isLive && isError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black text-white">
+          <p>Video player error</p>
+        </div>
+      )}
+
+      {isLive && !isError && (!isReady || isBuffering) && (
         <div className="absolute inset-0 flex items-center justify-center bg-black">
           <LoaderCircle
             className="animate-spin text-white"

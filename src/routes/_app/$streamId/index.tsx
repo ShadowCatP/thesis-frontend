@@ -22,16 +22,11 @@ function RouteComponent() {
       <div className="flex gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <div className="relative aspect-video w-full overflow-hidden bg-black">
-            {stream.isLive ? (
-              <VideoPlayer
-                streamId={stream.id}
-                isInitialMuted={stream.isOwner}
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center font-medium text-white">
-                <span>{stream.user.username} is currently offline</span>
-              </div>
-            )}
+            <VideoPlayer
+              streamId={stream.id}
+              isLive={stream.isLive}
+              isInitialMuted={stream.isOwner}
+            />
           </div>
 
           <StreamControls stream={stream} />

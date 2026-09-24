@@ -1,6 +1,7 @@
 import { AppSidebar } from '#/components/layout/AppSidebar';
 import { Header } from '#/components/layout/Header';
 import { SidebarProvider } from '#/components/ui/sidebar';
+import { useStreamsUpdates } from '#/hooks/useStreamsUpdates';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app')({
@@ -8,6 +9,8 @@ export const Route = createFileRoute('/_app')({
 });
 
 function AppLayout() {
+  useStreamsUpdates();
+
   return (
     <div className="[--header-height:3.5rem]">
       <Header className="fixed inset-x-0 top-0 z-50 h-(--header-height)" />

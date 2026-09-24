@@ -96,28 +96,28 @@ export const getMyStreamOptions = () =>
   queryOptions({ queryKey: streamKeys.mine(), queryFn: getMyStream });
 
 export const getPublicStreamsOptions = () =>
-  queryOptions({ queryKey: streamKeys.list(), queryFn: getPublicStreams });
+  queryOptions({
+    queryKey: streamKeys.list(),
+    queryFn: getPublicStreams,
+  });
 
 export const getFollowedStreamsOptions = (enabled: boolean) =>
   queryOptions({
     queryKey: streamKeys.followed(),
     queryFn: getFollowedStreams,
     enabled,
-    refetchInterval: 10_000,
   });
 
 export const getRecommendedStreamOptions = () =>
   queryOptions({
     queryKey: streamKeys.recommended(),
     queryFn: getRecommendedStream,
-    refetchInterval: 10_000,
   });
 
 export const getPublicStreamByIdOptions = (id: string) =>
   queryOptions({
     queryKey: streamKeys.detail(id),
     queryFn: () => getPublicStreamById(id),
-    refetchInterval: 10_000,
   });
 
 export const useMyStream = () => useQuery(getMyStreamOptions());

@@ -8,5 +8,5 @@ const socketOptions = {
   autoConnect: false,
 };
 
-export const chatSocket: Socket = io(`${WS_URL}/streams`, socketOptions);
+export const chatSocket: Socket = io(`${WS_URL}/chat`, socketOptions);
 export const streamsSocket: Socket = io(`${WS_URL}/streams`, socketOptions);
