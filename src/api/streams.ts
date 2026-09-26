@@ -22,6 +22,12 @@ export type StreamUser = {
   avatarUrl: string | null;
 };
 
+export type StreamCategory = {
+  id: string;
+  slug: string;
+  name: string;
+};
+
 export type PublicStream = {
   id: string;
   title: string | null;
@@ -31,6 +37,7 @@ export type PublicStream = {
   followerCount: number;
   viewerCount: number;
   isOwner: boolean;
+  category: StreamCategory | null;
   user: StreamUser;
 };
 
@@ -46,6 +53,7 @@ export type RecommendedStream = {
   title: string | null;
   isLive: boolean;
   viewerCount: number;
+  category: StreamCategory | null;
   user: StreamUser;
 };
 
