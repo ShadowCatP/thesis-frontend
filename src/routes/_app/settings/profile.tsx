@@ -1,12 +1,13 @@
 import { getCurrentUserOptions } from '#/api/auth';
 import { useUpdateUser } from '#/api/users';
-import { AvatarField } from '#/components/AvatarField';
-import { TextField } from '#/components/TextField';
+import { AvatarField } from '#/components/user/AvatarField';
+
 import { Button } from '#/components/ui/button';
 import { getErrorMessage } from '#/lib/errors';
 import { useForm } from '@tanstack/react-form';
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
+import { TextField } from '#/components/forms/TextField';
 
 const profileSchema = z.object({
   username: z

@@ -1,8 +1,8 @@
 import type { AnyFieldApi } from '@tanstack/react-form';
 import type { HTMLInputTypeAttribute } from 'react';
 import { getErrorMessage } from '#/lib/utils';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
+import { Input } from '../ui/input';
+import { Label } from '../ui/label';
 
 interface TextFieldProps {
   field: AnyFieldApi;

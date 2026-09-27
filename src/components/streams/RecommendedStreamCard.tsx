@@ -1,11 +1,11 @@
 import { useRecommendedStream } from '#/api/streams';
 import { Link } from '@tanstack/react-router';
-import { Card, CardContent } from './ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { Card, CardContent } from '../ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { getUsernameFallbackText } from '#/lib/utils';
-import { VideoPlayer } from './streams/VideoPlayer';
+import { VideoPlayer } from './VideoPlayer';
 import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
-import { Badge } from './ui/badge';
+import { Badge } from '../ui/badge';
 
 export const RecommendedStreamCard = () => {
   const { data: stream, isPending, isError } = useRecommendedStream();

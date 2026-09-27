@@ -1,7 +1,7 @@
 import { getCategoriesOptions, useCategories } from '#/api/categories';
 import { getPublicStreamsOptions, useStreams } from '#/api/streams';
-import { CategoryCard } from '#/components/CategoryCard';
-import { RecommendedStreamCard } from '#/components/RecommendedStreamCard';
+import { CategoryCard } from '#/components/categories/CategoryCard';
+import { RecommendedStreamCard } from '#/components/streams/RecommendedStreamCard';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/')({

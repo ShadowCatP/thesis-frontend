@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from '../ui/dialog';
 
-import { TextField } from '../TextField';
+import { TextField } from '../forms/TextField';
 import { Button } from '../ui/button';
 import { useCategories } from '#/api/categories';
 import { CategoryPicker } from './CategoryPicker';

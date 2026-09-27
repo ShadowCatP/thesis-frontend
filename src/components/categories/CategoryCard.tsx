@@ -1,6 +1,6 @@
 import type { StreamCategory } from '#/api/categories';
 import { Link } from '@tanstack/react-router';
-import { Card, CardContent } from './ui/card';
+import { Card, CardContent } from '../ui/card';
 
 interface CategoryCardProps {
   category: StreamCategory;
