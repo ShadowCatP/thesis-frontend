@@ -12,7 +12,16 @@ export const CategoryCard = ({ category }: CategoryCardProps) => {
       to={'/categories/$categorySlug'}
       params={{ categorySlug: category.slug }}
     >
-      <Card className="hover:bg-accent transition-colors">
+      <Card className="hover:bg-accent pt-0 transition-colors">
+        <div className="bg-muted aspect-3/4">
+          {category.imageUrl && (
+            <img
+              src={category.imageUrl}
+              alt={category.name}
+              className="h-full w-full object-cover"
+            />
+          )}
+        </div>
         <CardContent>
           <span>{category.name}</span>
         </CardContent>

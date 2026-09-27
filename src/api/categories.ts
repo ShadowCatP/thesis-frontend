@@ -5,6 +5,7 @@ export type StreamCategory = {
   id: string;
   slug: string;
   name: string;
+  imageUrl: string | null;
 };
 
 export const categoriesKeys = {

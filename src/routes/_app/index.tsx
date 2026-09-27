@@ -24,16 +24,6 @@ function Home() {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-xl font-bold">Categories</h2>
-        {isLoadingCategories && <p>Loading...</p>}
-        <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {categories?.map((category) => (
-            <CategoryCard key={category.id} category={category} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-8">
         <h2 className="text-xl font-bold">Available streams</h2>
         {isLoading && <p>Loading...</p>}
         {streams?.length === 0 && <p>No streams available</p>}
@@ -53,6 +43,16 @@ function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-xl font-bold">Categories</h2>
+        {isLoadingCategories && <p>Loading...</p>}
+        <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {categories?.map((category) => (
+            <CategoryCard key={category.id} category={category} />
+          ))}
+        </div>
       </section>
     </div>
   );
