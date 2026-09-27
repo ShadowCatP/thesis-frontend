@@ -5,6 +5,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import { apiFetch } from './client';
+import type { StreamCategory } from './categories';
 
 export type Stream = {
   id: string;
@@ -20,12 +21,6 @@ export type StreamUser = {
   id: string;
   username: string;
   avatarUrl: string | null;
-};
-
-export type StreamCategory = {
-  id: string;
-  slug: string;
-  name: string;
 };
 
 export type PublicStream = {
