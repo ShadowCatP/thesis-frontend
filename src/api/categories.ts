@@ -9,11 +9,12 @@ export type StreamCategory = {
 
 export const categoriesKeys = {
   all: ['categories'],
+  list: () => [...categoriesKeys.all, 'list'],
 };
 
 export const getCategories = () => apiFetch<StreamCategory[]>('/categories');
 
 export const getCategoriesOptions = () =>
-  queryOptions({ queryKey: categoriesKeys.all, queryFn: getCategories });
+  queryOptions({ queryKey: categoriesKeys.list(), queryFn: getCategories });
 
 export const useCategories = () => useQuery(getCategoriesOptions());
