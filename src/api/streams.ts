@@ -54,6 +54,7 @@ export type RecommendedStream = {
 
 export type UpdateStreamDto = {
   title?: string;
+  categoryId?: string | null;
 };
 
 export const streamKeys = {
