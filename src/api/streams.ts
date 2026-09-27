@@ -53,7 +53,7 @@ export type RecommendedStream = {
 };
 
 export type UpdateStreamDto = {
-  title?: string;
+  title?: string | null;
   categoryId?: string | null;
 };
 

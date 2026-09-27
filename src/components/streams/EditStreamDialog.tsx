@@ -18,10 +18,7 @@ import { CategoryPicker } from './CategoryPicker';
 import { Label } from '../ui/label';
 
 const updateStreamSchema = z.object({
-  title: z
-    .string()
-    .min(1, 'Title cannot be empty')
-    .max(100, 'Title is too long'),
+  title: z.string().max(100, 'Title is too long'),
   categoryId: z.string().nullable(),
 });
 
@@ -49,7 +46,13 @@ export const EditStreamDialog = ({
     },
     onSubmit: async ({ value }) => {
       await updateStream.mutateAsync(
-        { id: stream.id, data: value },
+        {
+          id: stream.id,
+          data: {
+            ...value,
+            title: value.title.trim() || null,
+          },
+        },
         {
           onSuccess: () => onOpenChange(false),
         },
