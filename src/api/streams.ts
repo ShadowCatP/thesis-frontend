@@ -26,6 +26,7 @@ export type StreamUser = {
 export type PublicStream = {
   id: string;
   title: string | null;
+  thumbnailUrl: string | null;
   isLive: boolean;
   ownerId: string;
   isFollowing: boolean;
@@ -60,7 +61,8 @@ export type UpdateStreamDto = {
 export const streamKeys = {
   all: ['streams'] as const,
   lists: () => [...streamKeys.all, 'list'] as const,
-  list: () => [...streamKeys.lists()] as const,
+  list: (categorySlug?: string) =>
+    [...streamKeys.lists(), { category: categorySlug }] as const,
   details: () => [...streamKeys.all, 'detail'] as const,
   detail: (id: string) => [...streamKeys.details(), id] as const,
   mine: () => [...streamKeys.all, 'me'] as const,
@@ -70,7 +72,11 @@ export const streamKeys = {
 
 export const getMyStream = () => apiFetch<Stream>('/streams/me');
 
-export const getPublicStreams = () => apiFetch<PublicStream[]>('/streams');
+export const getPublicStreams = (categorySlug?: string) => {
+  return apiFetch<PublicStream[]>('/streams', {
+    params: { category: categorySlug },
+  });
+};
 
 export const getPublicStreamById = (id: string) =>
   apiFetch<PublicStream>(`/streams/${id}`);
@@ -100,10 +106,10 @@ export const rotateStreamKey = () =>
 export const getMyStreamOptions = () =>
   queryOptions({ queryKey: streamKeys.mine(), queryFn: getMyStream });
 
-export const getPublicStreamsOptions = () =>
+export const getPublicStreamsOptions = (categorySlug?: string) =>
   queryOptions({
-    queryKey: streamKeys.list(),
-    queryFn: getPublicStreams,
+    queryKey: streamKeys.list(categorySlug),
+    queryFn: () => getPublicStreams(categorySlug),
   });
 
 export const getFollowedStreamsOptions = (enabled: boolean) =>
@@ -127,9 +133,8 @@ export const getPublicStreamByIdOptions = (id: string) =>
 
 export const useMyStream = () => useQuery(getMyStreamOptions());
 
-export const useStreams = () => {
-  return useQuery(getPublicStreamsOptions());
-};
+export const useStreams = (categorySlug?: string) =>
+  useQuery(getPublicStreamsOptions(categorySlug));
 
 export const useStream = (id: string) =>
   useQuery(getPublicStreamByIdOptions(id));

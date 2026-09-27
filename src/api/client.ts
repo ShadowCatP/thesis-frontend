@@ -1,5 +1,9 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 
+type QueryParams = Record<string, string | number | boolean | null | undefined>;
+
+type ApiFetchOptions = RequestInit & { params?: QueryParams };
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -11,8 +15,21 @@ export class ApiError extends Error {
   }
 }
 
-const buildUrl = (path: string) => {
-  return `${API_BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
+const buildUrl = (path: string, params?: QueryParams) => {
+  const url = new URL(
+    path.replace(/^\/+/, ''),
+    `${API_BASE_URL.replace(/\/+$/, '')}/`,
+  );
+
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        url.searchParams.set(key, String(value));
+      }
+    });
+  }
+
+  return url.toString();
 };
 
 let refreshPromise: Promise<void> | null = null;
@@ -34,10 +51,10 @@ export function refreshAccessToken() {
   return refreshPromise;
 }
 
-function rawFetch(path: string, options?: RequestInit) {
+function rawFetch(path: string, options?: RequestInit, params?: QueryParams) {
   const isFormData = options?.body instanceof FormData;
 
-  return fetch(buildUrl(path), {
+  return fetch(buildUrl(path, params), {
     ...options,
     credentials: 'include',
     headers: {
@@ -49,14 +66,14 @@ function rawFetch(path: string, options?: RequestInit) {
 
 export async function apiFetch<T = void>(
   path: string,
-  options?: RequestInit,
+  options?: ApiFetchOptions,
 ): Promise<T> {
-  let res = await rawFetch(path, options);
+  let res = await rawFetch(path, options, options?.params);
 
   if (res.status === 401 && path !== '/auth/refresh') {
     try {
       await refreshAccessToken();
-      res = await rawFetch(path, options);
+      res = await rawFetch(path, options, options?.params);
     } catch {
       throw new Error('Session Expired');
     }
