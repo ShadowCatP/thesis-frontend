@@ -3,7 +3,7 @@ import { ChatWindow } from '#/components/streams/ChatWindow';
 import { StreamControls } from '#/components/streams/StreamControls';
 import { VideoPlayer } from '#/components/streams/VideoPlayer';
 import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/$streamId/')({
   component: RouteComponent,
@@ -20,8 +20,8 @@ function RouteComponent() {
   return (
     <div className="mx-auto w-full py-8 pl-8">
       <div className="flex gap-6">
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <div className="relative aspect-video w-full overflow-hidden bg-black">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="relative mb-2 aspect-video w-full overflow-hidden bg-black">
             <VideoPlayer
               streamId={stream.id}
               isLive={stream.isLive}
@@ -30,6 +30,16 @@ function RouteComponent() {
           </div>
 
           <StreamControls stream={stream} />
+
+          {stream.category && (
+            <Link
+              to="/categories/$categorySlug"
+              params={{ categorySlug: stream.category.slug }}
+              className="hover:underline"
+            >
+              {stream.category.name}
+            </Link>
+          )}
         </div>
 
         <ChatWindow
