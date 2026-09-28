@@ -1,7 +1,7 @@
 import { useCurrentUser } from '#/api/auth';
 import { Link } from '@tanstack/react-router';
-import { UserMenu } from '../UserMenu';
 import { cn } from 'cn';
+import { UserMenu } from '../user/UserMenu';
 
 interface HeaderProps {
   className?: string;

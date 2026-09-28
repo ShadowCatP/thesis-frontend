@@ -38,6 +38,7 @@
     "@tanstack/react-router-devtools": "latest",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
     "cn": "^0.3.0",
     "hls.js": "^1.7.1",
     "jwt-decode": "^4.0.0",

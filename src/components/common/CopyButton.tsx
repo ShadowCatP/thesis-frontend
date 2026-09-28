@@ -1,7 +1,7 @@
 import { Check, Copy } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
-import { Button } from './ui/button';
+import { Button } from '../ui/button';
 
 interface CopyButtonProps extends ComponentProps<typeof Button> {
   value: string;

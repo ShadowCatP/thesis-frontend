@@ -1,5 +1,5 @@
 import { getMyStreamOptions } from '#/api/streams';
-import { CopyButton } from '#/components/CopyButton';
+import { CopyButton } from '#/components/common/CopyButton';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/settings/channel')({

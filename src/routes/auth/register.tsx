@@ -1,5 +1,5 @@
 import { useRegister } from '#/api/auth';
-import { TextField } from '#/components/TextField';
+import { TextField } from '#/components/forms/TextField';
 import { Button } from '#/components/ui/button';
 import { redirectIfAuthenticated } from '#/lib/auth';
 import { useForm } from '@tanstack/react-form';

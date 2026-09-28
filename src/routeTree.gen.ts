@@ -15,6 +15,7 @@ import { Route as AppSettingsRouteRouteImport } from './routes/_app/settings/rou
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AppStreamIdIndexRouteImport } from './routes/_app/$streamId/index'
+import { Route as AppCategoriesCategorySlugRouteImport } from './routes/_app/categories/$categorySlug'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as AppSettingsChannelRouteImport } from './routes/_app/settings/channel'
 import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings/profile'
@@ -48,6 +49,12 @@ const AppStreamIdIndexRoute = AppStreamIdIndexRouteImport.update({
   path: '/$streamId/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCategoriesCategorySlugRoute =
+  AppCategoriesCategorySlugRouteImport.update({
+    id: '/categories/$categorySlug',
+    path: '/categories/$categorySlug',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -69,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AppSettingsRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute
   '/settings/channel': typeof AppSettingsChannelRoute
   '/settings/profile': typeof AppSettingsProfileRoute
   '/$streamId/': typeof AppStreamIdIndexRoute
@@ -78,6 +86,7 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/': typeof AppIndexRoute
+  '/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute
   '/settings/channel': typeof AppSettingsChannelRoute
   '/settings/profile': typeof AppSettingsProfileRoute
   '/$streamId': typeof AppStreamIdIndexRoute
@@ -90,6 +99,7 @@ export interface FileRoutesById {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute
   '/_app/settings/channel': typeof AppSettingsChannelRoute
   '/_app/settings/profile': typeof AppSettingsProfileRoute
   '/_app/$streamId/': typeof AppStreamIdIndexRoute
@@ -102,6 +112,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/auth/login'
     | '/auth/register'
+    | '/categories/$categorySlug'
     | '/settings/channel'
     | '/settings/profile'
     | '/$streamId/'
@@ -111,6 +122,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/'
+    | '/categories/$categorySlug'
     | '/settings/channel'
     | '/settings/profile'
     | '/$streamId'
@@ -122,6 +134,7 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/_app/'
+    | '/_app/categories/$categorySlug'
     | '/_app/settings/channel'
     | '/_app/settings/profile'
     | '/_app/$streamId/'
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppStreamIdIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/categories/$categorySlug': {
+      id: '/_app/categories/$categorySlug'
+      path: '/categories/$categorySlug'
+      fullPath: '/categories/$categorySlug'
+      preLoaderRoute: typeof AppCategoriesCategorySlugRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings/': {
       id: '/_app/settings/'
       path: '/'
@@ -220,12 +240,14 @@ const AppSettingsRouteRouteWithChildren =
 interface AppRouteChildren {
   AppSettingsRouteRoute: typeof AppSettingsRouteRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
+  AppCategoriesCategorySlugRoute: typeof AppCategoriesCategorySlugRoute
   AppStreamIdIndexRoute: typeof AppStreamIdIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppSettingsRouteRoute: AppSettingsRouteRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
+  AppCategoriesCategorySlugRoute: AppCategoriesCategorySlugRoute,
   AppStreamIdIndexRoute: AppStreamIdIndexRoute,
 }
 
