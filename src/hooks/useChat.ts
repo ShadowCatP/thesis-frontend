@@ -65,7 +65,19 @@ export const useChat = (streamId: string) => {
   };
 
   const deleteMessage = (messageId: string) => {
-    chatSocket.emit('deleteMessage', { streamId, messageId });
+    chatSocket.emit(
+      'deleteMessage',
+      { streamId, messageId },
+      ({ deletedBy }: { deletedBy: 'moderator' | 'owner' }) => {
+        setMessages((prev) =>
+          prev.map((message) =>
+            message.id === messageId
+              ? { ...message, isDeleted: true, deletedBy }
+              : message,
+          ),
+        );
+      },
+    );
   };
 
   return { messages, sendMessage, deleteMessage };

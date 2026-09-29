@@ -38,7 +38,7 @@ export const ChatWindow = ({
             {canModerate && !m.isDeleted && (
               <button
                 type="button"
-                className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                className="shrink-0 cursor-pointer opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
                 onClick={() => deleteMessage(m.id)}
                 aria-label="Delete message"
                 title="Delete message"
