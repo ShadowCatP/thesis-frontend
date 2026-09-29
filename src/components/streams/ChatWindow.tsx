@@ -1,17 +1,23 @@
 import { useCurrentUser } from '#/api/auth';
 import { useChat } from '#/hooks/useChat';
 import { cn } from '#/lib/utils';
+import { X } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../ui/button';
 
 interface ChatWindowProps {
   streamId: string;
+  canModerate?: boolean;
   className?: string;
 }
 
-export const ChatWindow = ({ streamId, className = '' }: ChatWindowProps) => {
+export const ChatWindow = ({
+  streamId,
+  canModerate = false,
+  className = '',
+}: ChatWindowProps) => {
   const { data: user } = useCurrentUser();
-  const { messages, sendMessage } = useChat(streamId);
+  const { messages, sendMessage, deleteMessage } = useChat(streamId);
   const [draft, setDraft] = useState('');
 
   return (
@@ -19,10 +25,27 @@ export const ChatWindow = ({ streamId, className = '' }: ChatWindowProps) => {
       className={cn('flex h-96 w-80 flex-col border-2 border-black', className)}
     >
       <div className="flex-1 overflow-y-auto p-2">
-        {messages.map((m, i) => (
-          <div key={i}>
-            <strong>{m.username}: </strong>
-            {m.content}
+        {messages.map((m) => (
+          <div key={m.id} className="group flex items-center gap-2">
+            {m.isDeleted ? (
+              <em>This message was deleted by {m.deletedBy}.</em>
+            ) : (
+              <span className="min-w-0 flex-1">
+                <strong>{m.username}: </strong>
+                {m.content}
+              </span>
+            )}
+            {canModerate && !m.isDeleted && (
+              <button
+                type="button"
+                className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                onClick={() => deleteMessage(m.id)}
+                aria-label="Delete message"
+                title="Delete message"
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            )}
           </div>
         ))}
       </div>

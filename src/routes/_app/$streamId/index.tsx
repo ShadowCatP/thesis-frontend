@@ -44,6 +44,7 @@ function RouteComponent() {
 
         <ChatWindow
           className="h-auto w-80 shrink-0 border-r-0"
+          canModerate={stream.isOwner || stream.isModerator}
           streamId={streamId}
         />
       </div>

@@ -33,6 +33,7 @@ export type PublicStream = {
   followerCount: number;
   viewerCount: number;
   isOwner: boolean;
+  isModerator: boolean;
   category: StreamCategory | null;
   user: StreamUser;
 };

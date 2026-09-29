@@ -2,10 +2,14 @@ import { chatSocket } from '#/lib/socket';
 import { useEffect, useState } from 'react';
 
 export type ChatMessage = {
+  id: string;
   userId: string;
   username: string;
+  role: 'viewer' | 'moderator' | 'owner';
   content: string;
   sentAt: string;
+  isDeleted?: boolean;
+  deletedBy?: 'moderator' | 'owner';
 };
 
 export const useChat = (streamId: string) => {
@@ -22,8 +26,25 @@ export const useChat = (streamId: string) => {
       setMessages((prev) => [...prev, message]);
     };
 
+    const handleMessageDeleted = ({
+      messageId,
+      deletedBy,
+    }: {
+      messageId: string;
+      deletedBy: 'moderator' | 'owner';
+    }) => {
+      setMessages((prev) =>
+        prev.map((message) =>
+          message.id === messageId
+            ? { ...message, isDeleted: true, deletedBy }
+            : message,
+        ),
+      );
+    };
+
     chatSocket.on('connect', joinRoom);
     chatSocket.on('message', handleMessage);
+    chatSocket.on('messageDeleted', handleMessageDeleted);
 
     if (chatSocket.connected) {
       joinRoom();
@@ -35,6 +56,7 @@ export const useChat = (streamId: string) => {
       chatSocket.emit('leaveRoom', { streamId });
       chatSocket.off('connect', joinRoom);
       chatSocket.off('message', handleMessage);
+      chatSocket.off('messageDeleted', handleMessageDeleted);
     };
   }, [streamId]);
 
@@ -42,5 +64,9 @@ export const useChat = (streamId: string) => {
     chatSocket.emit('sendMessage', { streamId, content });
   };
 
-  return { messages, sendMessage };
+  const deleteMessage = (messageId: string) => {
+    chatSocket.emit('deleteMessage', { streamId, messageId });
+  };
+
+  return { messages, sendMessage, deleteMessage };
 };
