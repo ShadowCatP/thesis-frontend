@@ -3,7 +3,7 @@ import { useUpdateUser } from '#/api/users';
 import { AvatarField } from '#/components/user/AvatarField';
 
 import { Button } from '#/components/ui/button';
-import { getErrorMessage } from '#/lib/errors';
+import { getErrorMessage } from '#/lib/utils';
 import { useForm } from '@tanstack/react-form';
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';

@@ -1,7 +1,5 @@
 import type { PublicStream } from '#/api/streams';
-import { useState } from 'react';
-import { Button } from '../ui/button';
-import { EditStreamDialog } from './EditStreamDialog';
+import { Link } from '@tanstack/react-router';
 import { FollowButton } from './FollowButton';
 
 const pluralRules = new Intl.PluralRules('en');
@@ -11,7 +9,6 @@ interface StreamControlsProps {
 }
 
 export const StreamControls = ({ stream }: StreamControlsProps) => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const followerLabel =
     pluralRules.select(stream.followerCount) === 'one'
       ? 'follower'
@@ -26,7 +23,9 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
           {stream.title ?? 'Untitled stream'}
         </h1>
         {stream.isOwner && (
-          <Button onClick={() => setIsDialogOpen(true)}>Edit</Button>
+          <Link to={'/settings/stream'} className="hover:underline">
+            Edit
+          </Link>
         )}
       </div>
       <div className="flex items-center gap-2">
@@ -41,14 +40,6 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
           {stream.viewerCount} {viewerLabel}
         </span>
       </div>
-
-      {stream.isOwner && (
-        <EditStreamDialog
-          stream={stream}
-          open={isDialogOpen}
-          onOpenChange={setIsDialogOpen}
-        />
-      )}
     </div>
   );
 };

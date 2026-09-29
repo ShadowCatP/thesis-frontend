@@ -1,6 +1,9 @@
 export { cn } from 'cn';
 
-export function getErrorMessage(error: unknown): string | null {
+export function getErrorMessage(
+  error: unknown,
+  fallback = 'Something went wrong',
+): string | null {
   if (error == null) return null;
   if (typeof error === 'string') return error;
 
@@ -8,7 +11,7 @@ export function getErrorMessage(error: unknown): string | null {
     return String(error.message);
   }
 
-  return String(error);
+  return fallback;
 }
 
 export function toFormData(data: object): FormData {

@@ -7,6 +7,7 @@ export const Route = createFileRoute('/_app/settings')({
 const navItems = [
   { label: 'Profile', to: '/settings/profile' },
   { label: 'Channel', to: '/settings/channel' },
+  { label: 'Stream', to: '/settings/stream' },
 ] as const;
 
 function RouteComponent() {

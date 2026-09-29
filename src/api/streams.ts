@@ -13,6 +13,7 @@ export type Stream = {
   streamKey: string;
   title: string | null;
   isLive: boolean;
+  categoryId: string | null;
   createdAt: string;
   updatedAt: string;
 };
