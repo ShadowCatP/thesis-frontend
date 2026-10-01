@@ -8,123 +8,132 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
-import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppSettingsRouteRouteImport } from './routes/_app/settings/route'
-import { Route as AuthLoginRouteImport } from './routes/auth/login'
-import { Route as AuthRegisterRouteImport } from './routes/auth/register'
-import { Route as AppStreamIdIndexRouteImport } from './routes/_app/$streamId/index'
-import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
-import { Route as AppCategoriesCategorySlugRouteImport } from './routes/_app/categories/$categorySlug'
-import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
-import { Route as AppSettingsChannelRouteImport } from './routes/_app/settings/channel'
-import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings/profile'
-import { Route as AppSettingsStreamRouteImport } from './routes/_app/settings/stream'
+import { Route as rootRouteImport } from './routes/__root';
+import { Route as AppRouteImport } from './routes/_app';
+import { Route as AppIndexRouteImport } from './routes/_app/index';
+import { Route as AppSettingsRouteRouteImport } from './routes/_app/settings/route';
+import { Route as AuthLoginRouteImport } from './routes/auth/login';
+import { Route as AuthRegisterRouteImport } from './routes/auth/register';
+import { Route as AppStreamIdIndexRouteImport } from './routes/_app/$streamId/index';
+import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index';
+import { Route as AppCategoriesCategorySlugRouteImport } from './routes/_app/categories/$categorySlug';
+import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index';
+import { Route as AppSettingsChannelRouteImport } from './routes/_app/settings/channel';
+import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings/profile';
+import { Route as AppSettingsSettingsRouteImport } from './routes/_app/settings/settings';
+import { Route as AppSettingsStreamRouteImport } from './routes/_app/settings/stream';
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppSettingsRouteRoute = AppSettingsRouteRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/auth/login',
   path: '/auth/login',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
   id: '/auth/register',
   path: '/auth/register',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AppStreamIdIndexRoute = AppStreamIdIndexRouteImport.update({
   id: '/$streamId/',
   path: '/$streamId/',
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppCategoriesCategorySlugRoute =
   AppCategoriesCategorySlugRouteImport.update({
     id: '/categories/$categorySlug',
     path: '/categories/$categorySlug',
     getParentRoute: () => AppRoute,
-  } as any)
+  } as any);
 const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppSettingsRouteRoute,
-} as any)
+} as any);
 const AppSettingsChannelRoute = AppSettingsChannelRouteImport.update({
   id: '/channel',
   path: '/channel',
   getParentRoute: () => AppSettingsRouteRoute,
-} as any)
+} as any);
 const AppSettingsProfileRoute = AppSettingsProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => AppSettingsRouteRoute,
-} as any)
+} as any);
+const AppSettingsSettingsRoute = AppSettingsSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any);
 const AppSettingsStreamRoute = AppSettingsStreamRouteImport.update({
   id: '/stream',
   path: '/stream',
   getParentRoute: () => AppSettingsRouteRoute,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
-  '/settings': typeof AppSettingsRouteRouteWithChildren
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute
-  '/settings/channel': typeof AppSettingsChannelRoute
-  '/settings/profile': typeof AppSettingsProfileRoute
-  '/settings/stream': typeof AppSettingsStreamRoute
-  '/$streamId/': typeof AppStreamIdIndexRoute
-  '/admin/': typeof AppAdminIndexRoute
-  '/settings/': typeof AppSettingsIndexRoute
+  '/': typeof AppIndexRoute;
+  '/settings': typeof AppSettingsRouteRouteWithChildren;
+  '/auth/login': typeof AuthLoginRoute;
+  '/auth/register': typeof AuthRegisterRoute;
+  '/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute;
+  '/settings/channel': typeof AppSettingsChannelRoute;
+  '/settings/profile': typeof AppSettingsProfileRoute;
+  '/settings/settings': typeof AppSettingsSettingsRoute;
+  '/settings/stream': typeof AppSettingsStreamRoute;
+  '/$streamId/': typeof AppStreamIdIndexRoute;
+  '/admin/': typeof AppAdminIndexRoute;
+  '/settings/': typeof AppSettingsIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/': typeof AppIndexRoute
-  '/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute
-  '/settings/channel': typeof AppSettingsChannelRoute
-  '/settings/profile': typeof AppSettingsProfileRoute
-  '/settings/stream': typeof AppSettingsStreamRoute
-  '/$streamId': typeof AppStreamIdIndexRoute
-  '/admin': typeof AppAdminIndexRoute
-  '/settings': typeof AppSettingsIndexRoute
+  '/auth/login': typeof AuthLoginRoute;
+  '/auth/register': typeof AuthRegisterRoute;
+  '/': typeof AppIndexRoute;
+  '/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute;
+  '/settings/channel': typeof AppSettingsChannelRoute;
+  '/settings/profile': typeof AppSettingsProfileRoute;
+  '/settings/settings': typeof AppSettingsSettingsRoute;
+  '/settings/stream': typeof AppSettingsStreamRoute;
+  '/$streamId': typeof AppStreamIdIndexRoute;
+  '/admin': typeof AppAdminIndexRoute;
+  '/settings': typeof AppSettingsIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
-  '/_app/settings': typeof AppSettingsRouteRouteWithChildren
-  '/auth/login': typeof AuthLoginRoute
-  '/auth/register': typeof AuthRegisterRoute
-  '/_app/': typeof AppIndexRoute
-  '/_app/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute
-  '/_app/settings/channel': typeof AppSettingsChannelRoute
-  '/_app/settings/profile': typeof AppSettingsProfileRoute
-  '/_app/settings/stream': typeof AppSettingsStreamRoute
-  '/_app/$streamId/': typeof AppStreamIdIndexRoute
-  '/_app/admin/': typeof AppAdminIndexRoute
-  '/_app/settings/': typeof AppSettingsIndexRoute
+  __root__: typeof rootRouteImport;
+  '/_app': typeof AppRouteWithChildren;
+  '/_app/settings': typeof AppSettingsRouteRouteWithChildren;
+  '/auth/login': typeof AuthLoginRoute;
+  '/auth/register': typeof AuthRegisterRoute;
+  '/_app/': typeof AppIndexRoute;
+  '/_app/categories/$categorySlug': typeof AppCategoriesCategorySlugRoute;
+  '/_app/settings/channel': typeof AppSettingsChannelRoute;
+  '/_app/settings/profile': typeof AppSettingsProfileRoute;
+  '/_app/settings/settings': typeof AppSettingsSettingsRoute;
+  '/_app/settings/stream': typeof AppSettingsStreamRoute;
+  '/_app/$streamId/': typeof AppStreamIdIndexRoute;
+  '/_app/admin/': typeof AppAdminIndexRoute;
+  '/_app/settings/': typeof AppSettingsIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
     | '/settings'
@@ -133,11 +142,12 @@ export interface FileRouteTypes {
     | '/categories/$categorySlug'
     | '/settings/channel'
     | '/settings/profile'
+    | '/settings/settings'
     | '/settings/stream'
     | '/$streamId/'
     | '/admin/'
-    | '/settings/'
-  fileRoutesByTo: FileRoutesByTo
+    | '/settings/';
+  fileRoutesByTo: FileRoutesByTo;
   to:
     | '/auth/login'
     | '/auth/register'
@@ -145,10 +155,11 @@ export interface FileRouteTypes {
     | '/categories/$categorySlug'
     | '/settings/channel'
     | '/settings/profile'
+    | '/settings/settings'
     | '/settings/stream'
     | '/$streamId'
     | '/admin'
-    | '/settings'
+    | '/settings';
   id:
     | '__root__'
     | '/_app'
@@ -159,130 +170,140 @@ export interface FileRouteTypes {
     | '/_app/categories/$categorySlug'
     | '/_app/settings/channel'
     | '/_app/settings/profile'
+    | '/_app/settings/settings'
     | '/_app/settings/stream'
     | '/_app/$streamId/'
     | '/_app/admin/'
-    | '/_app/settings/'
-  fileRoutesById: FileRoutesById
+    | '/_app/settings/';
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
-  AuthLoginRoute: typeof AuthLoginRoute
-  AuthRegisterRoute: typeof AuthRegisterRoute
+  AppRoute: typeof AppRouteWithChildren;
+  AuthLoginRoute: typeof AuthLoginRoute;
+  AuthRegisterRoute: typeof AuthRegisterRoute;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/_app';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof AppRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_app/': {
-      id: '/_app/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: '/_app/';
+      path: '/';
+      fullPath: '/';
+      preLoaderRoute: typeof AppIndexRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     '/_app/settings': {
-      id: '/_app/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AppSettingsRouteRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: '/_app/settings';
+      path: '/settings';
+      fullPath: '/settings';
+      preLoaderRoute: typeof AppSettingsRouteRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     '/auth/login': {
-      id: '/auth/login'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/login';
+      path: '/auth/login';
+      fullPath: '/auth/login';
+      preLoaderRoute: typeof AuthLoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/auth/register': {
-      id: '/auth/register'
-      path: '/auth/register'
-      fullPath: '/auth/register'
-      preLoaderRoute: typeof AuthRegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/auth/register';
+      path: '/auth/register';
+      fullPath: '/auth/register';
+      preLoaderRoute: typeof AuthRegisterRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_app/$streamId/': {
-      id: '/_app/$streamId/'
-      path: '/$streamId'
-      fullPath: '/$streamId/'
-      preLoaderRoute: typeof AppStreamIdIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: '/_app/$streamId/';
+      path: '/$streamId';
+      fullPath: '/$streamId/';
+      preLoaderRoute: typeof AppStreamIdIndexRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     '/_app/admin/': {
-      id: '/_app/admin/'
-      path: '/admin'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AppAdminIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: '/_app/admin/';
+      path: '/admin';
+      fullPath: '/admin/';
+      preLoaderRoute: typeof AppAdminIndexRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     '/_app/categories/$categorySlug': {
-      id: '/_app/categories/$categorySlug'
-      path: '/categories/$categorySlug'
-      fullPath: '/categories/$categorySlug'
-      preLoaderRoute: typeof AppCategoriesCategorySlugRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: '/_app/categories/$categorySlug';
+      path: '/categories/$categorySlug';
+      fullPath: '/categories/$categorySlug';
+      preLoaderRoute: typeof AppCategoriesCategorySlugRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     '/_app/settings/': {
-      id: '/_app/settings/'
-      path: '/'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof AppSettingsIndexRouteImport
-      parentRoute: typeof AppSettingsRouteRoute
-    }
+      id: '/_app/settings/';
+      path: '/';
+      fullPath: '/settings/';
+      preLoaderRoute: typeof AppSettingsIndexRouteImport;
+      parentRoute: typeof AppSettingsRouteRoute;
+    };
     '/_app/settings/channel': {
-      id: '/_app/settings/channel'
-      path: '/channel'
-      fullPath: '/settings/channel'
-      preLoaderRoute: typeof AppSettingsChannelRouteImport
-      parentRoute: typeof AppSettingsRouteRoute
-    }
+      id: '/_app/settings/channel';
+      path: '/channel';
+      fullPath: '/settings/channel';
+      preLoaderRoute: typeof AppSettingsChannelRouteImport;
+      parentRoute: typeof AppSettingsRouteRoute;
+    };
     '/_app/settings/profile': {
-      id: '/_app/settings/profile'
-      path: '/profile'
-      fullPath: '/settings/profile'
-      preLoaderRoute: typeof AppSettingsProfileRouteImport
-      parentRoute: typeof AppSettingsRouteRoute
-    }
+      id: '/_app/settings/profile';
+      path: '/profile';
+      fullPath: '/settings/profile';
+      preLoaderRoute: typeof AppSettingsProfileRouteImport;
+      parentRoute: typeof AppSettingsRouteRoute;
+    };
+    '/_app/settings/settings': {
+      id: '/_app/settings/settings';
+      path: '/settings';
+      fullPath: '/settings/settings';
+      preLoaderRoute: typeof AppSettingsSettingsRouteImport;
+      parentRoute: typeof AppSettingsRouteRoute;
+    };
     '/_app/settings/stream': {
-      id: '/_app/settings/stream'
-      path: '/stream'
-      fullPath: '/settings/stream'
-      preLoaderRoute: typeof AppSettingsStreamRouteImport
-      parentRoute: typeof AppSettingsRouteRoute
-    }
+      id: '/_app/settings/stream';
+      path: '/stream';
+      fullPath: '/settings/stream';
+      preLoaderRoute: typeof AppSettingsStreamRouteImport;
+      parentRoute: typeof AppSettingsRouteRoute;
+    };
   }
 }
 
 interface AppSettingsRouteRouteChildren {
-  AppSettingsChannelRoute: typeof AppSettingsChannelRoute
-  AppSettingsProfileRoute: typeof AppSettingsProfileRoute
-  AppSettingsStreamRoute: typeof AppSettingsStreamRoute
-  AppSettingsIndexRoute: typeof AppSettingsIndexRoute
+  AppSettingsChannelRoute: typeof AppSettingsChannelRoute;
+  AppSettingsProfileRoute: typeof AppSettingsProfileRoute;
+  AppSettingsSettingsRoute: typeof AppSettingsSettingsRoute;
+  AppSettingsStreamRoute: typeof AppSettingsStreamRoute;
+  AppSettingsIndexRoute: typeof AppSettingsIndexRoute;
 }
 
 const AppSettingsRouteRouteChildren: AppSettingsRouteRouteChildren = {
   AppSettingsChannelRoute: AppSettingsChannelRoute,
   AppSettingsProfileRoute: AppSettingsProfileRoute,
+  AppSettingsSettingsRoute: AppSettingsSettingsRoute,
   AppSettingsStreamRoute: AppSettingsStreamRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
-}
+};
 
 const AppSettingsRouteRouteWithChildren =
-  AppSettingsRouteRoute._addFileChildren(AppSettingsRouteRouteChildren)
+  AppSettingsRouteRoute._addFileChildren(AppSettingsRouteRouteChildren);
 
 interface AppRouteChildren {
-  AppSettingsRouteRoute: typeof AppSettingsRouteRouteWithChildren
-  AppIndexRoute: typeof AppIndexRoute
-  AppCategoriesCategorySlugRoute: typeof AppCategoriesCategorySlugRoute
-  AppStreamIdIndexRoute: typeof AppStreamIdIndexRoute
-  AppAdminIndexRoute: typeof AppAdminIndexRoute
+  AppSettingsRouteRoute: typeof AppSettingsRouteRouteWithChildren;
+  AppIndexRoute: typeof AppIndexRoute;
+  AppCategoriesCategorySlugRoute: typeof AppCategoriesCategorySlugRoute;
+  AppStreamIdIndexRoute: typeof AppStreamIdIndexRoute;
+  AppAdminIndexRoute: typeof AppAdminIndexRoute;
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -291,15 +312,15 @@ const AppRouteChildren: AppRouteChildren = {
   AppCategoriesCategorySlugRoute: AppCategoriesCategorySlugRoute,
   AppStreamIdIndexRoute: AppStreamIdIndexRoute,
   AppAdminIndexRoute: AppAdminIndexRoute,
-}
+};
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   AuthLoginRoute: AuthLoginRoute,
   AuthRegisterRoute: AuthRegisterRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
