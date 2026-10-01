@@ -11,6 +11,7 @@ export type CreatedTestUser = {
   email: string;
   username: string;
   password: string;
+  streamId: string;
 };
 
 export type TestUser = {
