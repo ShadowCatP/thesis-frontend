@@ -1,5 +1,5 @@
 import { getCurrentUser } from '#/api/auth';
-import { redirect } from '@tanstack/react-router';
+import { isRedirect, redirect } from '@tanstack/react-router';
 
 const SESSION_KEY = 'viewer-session-id';
 
@@ -20,6 +20,16 @@ export const redirectIfAuthenticated = async () => {
 
 export const requireAuth = async () => {
   if (!(await isAuthenticated())) {
+    throw redirect({ to: '/auth/login' });
+  }
+};
+
+export const requireAdmin = async () => {
+  try {
+    const user = await getCurrentUser();
+    if (!user.isAdmin) throw redirect({ to: '/' });
+  } catch (err) {
+    if (isRedirect(err)) throw err;
     throw redirect({ to: '/auth/login' });
   }
 };

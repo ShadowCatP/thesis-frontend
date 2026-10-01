@@ -13,6 +13,7 @@ export type User = {
   id: string;
   username: string;
   avatarUrl: string | null;
+  isAdmin: boolean;
 };
 
 export const updateUser = (data: UpdateUserDto) =>
