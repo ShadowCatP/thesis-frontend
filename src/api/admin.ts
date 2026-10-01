@@ -6,6 +6,13 @@ import {
 } from '@tanstack/react-query';
 import { apiFetch } from './client';
 
+export type CreatedTestUser = {
+  id: string;
+  email: string;
+  username: string;
+  password: string;
+};
+
 export type TestUser = {
   id: string;
   email: string;
@@ -26,7 +33,7 @@ export const adminKeys = {
 };
 
 export const createTestUsers = (count: number) =>
-  apiFetch<TestUser[]>('/admin/users/bulk', {
+  apiFetch<CreatedTestUser[]>('/admin/users/bulk', {
     method: 'POST',
     body: JSON.stringify({ count }),
   });

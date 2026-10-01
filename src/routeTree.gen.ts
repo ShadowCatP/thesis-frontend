@@ -15,6 +15,7 @@ import { Route as AppSettingsRouteRouteImport } from './routes/_app/settings/rou
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AppStreamIdIndexRouteImport } from './routes/_app/$streamId/index'
+import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
 import { Route as AppCategoriesCategorySlugRouteImport } from './routes/_app/categories/$categorySlug'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as AppSettingsChannelRouteImport } from './routes/_app/settings/channel'
@@ -48,6 +49,11 @@ const AuthRegisterRoute = AuthRegisterRouteImport.update({
 const AppStreamIdIndexRoute = AppStreamIdIndexRouteImport.update({
   id: '/$streamId/',
   path: '/$streamId/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCategoriesCategorySlugRoute =
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/settings/profile': typeof AppSettingsProfileRoute
   '/settings/stream': typeof AppSettingsStreamRoute
   '/$streamId/': typeof AppStreamIdIndexRoute
+  '/admin/': typeof AppAdminIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/settings/profile': typeof AppSettingsProfileRoute
   '/settings/stream': typeof AppSettingsStreamRoute
   '/$streamId': typeof AppStreamIdIndexRoute
+  '/admin': typeof AppAdminIndexRoute
   '/settings': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesById {
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/_app/settings/profile': typeof AppSettingsProfileRoute
   '/_app/settings/stream': typeof AppSettingsStreamRoute
   '/_app/$streamId/': typeof AppStreamIdIndexRoute
+  '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRouteTypes {
@@ -126,6 +135,7 @@ export interface FileRouteTypes {
     | '/settings/profile'
     | '/settings/stream'
     | '/$streamId/'
+    | '/admin/'
     | '/settings/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/settings/profile'
     | '/settings/stream'
     | '/$streamId'
+    | '/admin'
     | '/settings'
   id:
     | '__root__'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/_app/settings/profile'
     | '/_app/settings/stream'
     | '/_app/$streamId/'
+    | '/_app/admin/'
     | '/_app/settings/'
   fileRoutesById: FileRoutesById
 }
@@ -201,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/$streamId'
       fullPath: '/$streamId/'
       preLoaderRoute: typeof AppStreamIdIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/': {
+      id: '/_app/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AppAdminIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/categories/$categorySlug': {
@@ -263,6 +282,7 @@ interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppCategoriesCategorySlugRoute: typeof AppCategoriesCategorySlugRoute
   AppStreamIdIndexRoute: typeof AppStreamIdIndexRoute
+  AppAdminIndexRoute: typeof AppAdminIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -270,6 +290,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppCategoriesCategorySlugRoute: AppCategoriesCategorySlugRoute,
   AppStreamIdIndexRoute: AppStreamIdIndexRoute,
+  AppAdminIndexRoute: AppAdminIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
