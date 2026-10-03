@@ -43,15 +43,17 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
           </SidebarGroupLabel>
           <SidebarGroupContent>
             {!user && (
-              <p className="px-2 text-sm text-gray-500">
+              <p className="px-2 text-sm text-gray-500 group-data-[collapsible=icon]:hidden">
                 Log in to follow streamers
               </p>
             )}
             {user && isPending && (
-              <p className="px-2 text-sm text-gray-500">Loading...</p>
+              <p className="px-2 text-sm text-gray-500 group-data-[collapsible=icon]:hidden">
+                Loading...
+              </p>
             )}
             {user && streams?.length === 0 && (
-              <p className="px-2 text-sm text-gray-500">
+              <p className="px-2 text-sm text-gray-500 group-data-[collapsible=icon]:hidden">
                 Not following anyone yet
               </p>
             )}
