@@ -5,6 +5,7 @@ import {
   useStopDebugStream,
   useUploadDebugVideo,
 } from '#/api/admin';
+import { useCategories } from '#/api/categories';
 import { Button } from '#/components/ui/button';
 import { useState } from 'react';
 
@@ -14,6 +15,7 @@ const inputClass =
 export function VideoLoopSection() {
   const { data: videos } = useDebugVideos();
   const { data: streams } = useAdminStreams();
+  const { data: categories } = useCategories();
   const uploadVideo = useUploadDebugVideo();
   const startLoop = useStartLoopStream();
   const stopStream = useStopDebugStream();
@@ -22,6 +24,7 @@ export function VideoLoopSection() {
   const [videoName, setVideoName] = useState('');
   const [selectedVideoId, setSelectedVideoId] = useState('');
   const [targetStreamId, setTargetStreamId] = useState('');
+  const [categoryId, setCategoryId] = useState('');
 
   return (
     <section className="flex flex-col gap-3">
@@ -86,10 +89,27 @@ export function VideoLoopSection() {
           ))}
         </select>
 
+        <select
+          value={categoryId}
+          onChange={(e) => setCategoryId(e.target.value)}
+          className={inputClass}
+        >
+          <option value="">No category</option>
+          {categories?.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+
         <Button
           disabled={!selectedVideoId || !targetStreamId || startLoop.isPending}
           onClick={() =>
-            startLoop.mutate({ videoId: selectedVideoId, targetStreamId })
+            startLoop.mutate({
+              videoId: selectedVideoId,
+              targetStreamId,
+              categoryId: categoryId || undefined,
+            })
           }
         >
           Start loop
