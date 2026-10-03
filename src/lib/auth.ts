@@ -1,5 +1,6 @@
 import { getCurrentUser } from '#/api/auth';
 import { isRedirect, redirect } from '@tanstack/react-router';
+import type { ParsedLocation } from '@tanstack/react-router';
 
 const SESSION_KEY = 'viewer-session-id';
 
@@ -12,15 +13,23 @@ export const isAuthenticated = async () => {
   }
 };
 
-export const redirectIfAuthenticated = async () => {
+export const redirectIfAuthenticated = async ({
+  search,
+}: {
+  search: { redirect?: string };
+}) => {
   if (await isAuthenticated()) {
-    throw redirect({ to: '/' });
+    throw redirect({ to: search.redirect ?? '/' });
   }
 };
 
-export const requireAuth = async () => {
+export const requireAuth = async ({
+  location,
+}: {
+  location: ParsedLocation;
+}) => {
   if (!(await isAuthenticated())) {
-    throw redirect({ to: '/auth/login' });
+    throw redirect({ to: '/auth/login', search: { redirect: location.href } });
   }
 };
 
@@ -30,7 +39,10 @@ export const requireAdmin = async () => {
     if (!user.isAdmin) throw redirect({ to: '/' });
   } catch (err) {
     if (isRedirect(err)) throw err;
-    throw redirect({ to: '/auth/login' });
+    throw redirect({
+      to: '/auth/login',
+      search: { redirect: location.href },
+    });
   }
 };
 

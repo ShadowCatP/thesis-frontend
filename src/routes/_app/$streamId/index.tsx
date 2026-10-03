@@ -46,7 +46,7 @@ function RouteComponent() {
             <span>{stream.title ?? 'Untitled stream'}</span>
 
             {stream.category && (
-              <Badge>
+              <Badge className="mt-2">
                 <Link
                   to="/categories/$categorySlug"
                   params={{ categorySlug: stream.category.slug }}

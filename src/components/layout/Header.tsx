@@ -1,5 +1,5 @@
 import { useCurrentUser } from '#/api/auth';
-import { Link } from '@tanstack/react-router';
+import { Link, useLocation } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { UserMenu } from '../user/UserMenu';
 import { Button } from '../ui/button';
@@ -9,6 +9,7 @@ interface HeaderProps {
 }
 export const Header = ({ className }: HeaderProps) => {
   const { data: user } = useCurrentUser();
+  const location = useLocation();
 
   return (
     <header
@@ -22,7 +23,12 @@ export const Header = ({ className }: HeaderProps) => {
       {user ? (
         <UserMenu user={user} />
       ) : (
-        <Button nativeButton={false} render={<Link to="/auth/login" />}>
+        <Button
+          nativeButton={false}
+          render={
+            <Link to="/auth/login" search={{ redirect: location.href }} />
+          }
+        >
           Login
         </Button>
       )}

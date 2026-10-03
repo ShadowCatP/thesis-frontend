@@ -19,11 +19,19 @@ const loginSchema = z.object({
 });
 
 export const Route = createFileRoute('/auth/login')({
+  validateSearch: z.object({
+    redirect: z
+      .string()
+      .refine((v) => v.startsWith('/') && !v.startsWith('//'))
+      .optional()
+      .catch(undefined),
+  }),
   beforeLoad: redirectIfAuthenticated,
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const { redirect } = Route.useSearch();
   const navigate = useNavigate();
   const loginMutation = useLogin();
 
@@ -43,7 +51,7 @@ function RouteComponent() {
     onSubmit: async ({ value }) => {
       try {
         await loginMutation.mutateAsync(value);
-        navigate({ to: '/' });
+        navigate({ to: redirect ?? '/', replace: true });
       } catch {}
     },
   });
