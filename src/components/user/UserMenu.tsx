@@ -10,13 +10,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
+import type { User } from '#/api/users';
 
 interface UserMenuProps {
-  username: string;
-  avatarUrl: string | null;
+  user: User;
 }
 
-export const UserMenu = ({ username, avatarUrl }: UserMenuProps) => {
+export const UserMenu = ({ user }: UserMenuProps) => {
   const logout = useLogout();
 
   return (
@@ -25,9 +25,9 @@ export const UserMenu = ({ username, avatarUrl }: UserMenuProps) => {
         render={
           <Button size="icon">
             <Avatar>
-              <AvatarImage src={avatarUrl ?? undefined} />
+              <AvatarImage src={user.avatarUrl ?? undefined} />
               <AvatarFallback>
-                {getUsernameFallbackText(username)}
+                {getUsernameFallbackText(user.username)}
               </AvatarFallback>
             </Avatar>
           </Button>
@@ -42,6 +42,12 @@ export const UserMenu = ({ username, avatarUrl }: UserMenuProps) => {
         <DropdownMenuItem>Language</DropdownMenuItem>
 
         <DropdownMenuItem>Dark Theme</DropdownMenuItem>
+
+        {user.isAdmin && (
+          <DropdownMenuItem render={<Link to="/admin" />}>
+            Admin tools
+          </DropdownMenuItem>
+        )}
 
         <DropdownMenuSeparator />
 
