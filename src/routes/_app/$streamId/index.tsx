@@ -18,17 +18,17 @@ function RouteComponent() {
   if (error || !stream) return <p>Stream not found</p>;
 
   return (
-    <div className="mx-auto w-full py-8 pl-8">
-      <div className="flex gap-6">
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="relative mb-2 aspect-video w-full overflow-hidden bg-black">
-            <VideoPlayer
-              streamId={stream.id}
-              isLive={stream.isLive}
-              isInitialMuted={stream.isOwner}
-            />
-          </div>
+    <div className="mx-auto flex min-h-[calc(100svh-var(--header-height))] w-full">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="relative mb-2 aspect-video w-full overflow-hidden bg-black">
+          <VideoPlayer
+            streamId={stream.id}
+            isLive={stream.isLive}
+            isInitialMuted={stream.isOwner}
+          />
+        </div>
 
+        <div className="px-4">
           <StreamControls stream={stream} />
 
           {stream.category && (
@@ -41,13 +41,12 @@ function RouteComponent() {
             </Link>
           )}
         </div>
-
-        <ChatWindow
-          className="h-auto w-80 shrink-0 border-r-0"
-          canModerate={stream.isOwner || stream.isModerator}
-          streamId={streamId}
-        />
       </div>
+
+      <ChatWindow
+        canModerate={stream.isOwner || stream.isModerator}
+        streamId={streamId}
+      />
     </div>
   );
 }

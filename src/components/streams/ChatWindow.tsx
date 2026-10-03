@@ -1,6 +1,5 @@
 import { useCurrentUser } from '#/api/auth';
 import { useChat } from '#/hooks/useChat';
-import { cn } from '#/lib/utils';
 import { X } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../ui/button';
@@ -8,29 +7,25 @@ import { Button } from '../ui/button';
 interface ChatWindowProps {
   streamId: string;
   canModerate?: boolean;
-  className?: string;
 }
 
 export const ChatWindow = ({
   streamId,
   canModerate = false,
-  className = '',
 }: ChatWindowProps) => {
   const { data: user } = useCurrentUser();
   const { messages, sendMessage, deleteMessage } = useChat(streamId);
   const [draft, setDraft] = useState('');
 
   return (
-    <div
-      className={cn('flex h-96 w-80 flex-col border-2 border-black', className)}
-    >
-      <div className="flex-1 overflow-y-auto p-2">
-        {messages.map((m) => (
-          <div key={m.id} className="group flex items-center gap-2">
+    <div className="flex h-[calc(100svh-var(--header-height))] min-h-0 w-80 min-w-0 shrink-0 flex-col overflow-hidden border">
+      <div className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto p-2">
+        {[...messages].reverse().map((m) => (
+          <div key={m.id} className="group flex min-w-0 items-start gap-2">
             {m.isDeleted ? (
               <em>This message was deleted by {m.deletedBy}.</em>
             ) : (
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1 break-all">
                 <strong>{m.username}: </strong>
                 {m.content}
               </span>
@@ -38,7 +33,7 @@ export const ChatWindow = ({
             {canModerate && !m.isDeleted && (
               <button
                 type="button"
-                className="shrink-0 cursor-pointer opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                className="mt-1 shrink-0 cursor-pointer opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
                 onClick={() => deleteMessage(m.id)}
                 aria-label="Delete message"
                 title="Delete message"
@@ -58,13 +53,13 @@ export const ChatWindow = ({
             sendMessage(draft.trim());
             setDraft('');
           }}
-          className="flex items-center border-t-2 border-black pr-1"
+          className="flex items-center gap-2 border-t pr-2"
         >
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            className="flex-1 p-2"
-            placeholder="Send a message"
+            className="focus:ring-primary flex-1 p-2 outline-none focus:ring-2"
+            placeholder="Send a message..."
           />
           <Button type="submit" className="px-4">
             Send

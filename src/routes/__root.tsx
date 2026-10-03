@@ -21,7 +21,6 @@ function RootComponent() {
       <Outlet />
       <TanStackDevtools
         config={{
-          position: 'bottom-right',
           triggerMode: 'fixed',
         }}
         plugins={[
