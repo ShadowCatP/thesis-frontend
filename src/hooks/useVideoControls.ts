@@ -12,23 +12,17 @@ const getLiveEdgeStatus = (
   lastLevelUpdate: number,
   now: number,
 ): boolean | null => {
-  if (!isLive) return null;
+  if (!isLive || !hls) return null;
 
-  let targetPosition: number | null = null;
-
-  if (hls) {
-    if (
-      lastLevelUpdate === 0 ||
-      now - lastLevelUpdate > PLAYLIST_STALE_THRESHOLD_MS
-    ) {
-      return false;
-    }
-    targetPosition = hls.liveSyncPosition ?? null;
-  } else if (video.seekable.length > 0) {
-    targetPosition = video.seekable.end(video.seekable.length - 1);
+  if (
+    lastLevelUpdate === 0 ||
+    now - lastLevelUpdate > PLAYLIST_STALE_THRESHOLD_MS
+  ) {
+    return false;
   }
 
-  if (targetPosition === null) return null;
+  const targetPosition = hls.liveSyncPosition;
+  if (targetPosition == null) return null;
 
   return targetPosition - video.currentTime <= LIVE_EDGE_THRESHOLD_SECONDS;
 };
@@ -49,6 +43,7 @@ export const useVideoControls = (
   isLive: boolean,
   isInitialMuted = false,
 ) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<Hls | null>(null);
   const lastLevelUpdateRef = useRef(0);
@@ -58,7 +53,19 @@ export const useVideoControls = (
   const [isAtLiveEdge, setIsAtLiveEdge] = useState(true);
   const [isReady, setIsReady] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [isError, setIsError] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -68,7 +75,7 @@ export const useVideoControls = (
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !src) return;
+    if (!video || !src || !Hls.isSupported()) return;
 
     setIsReady(false);
     setIsAtLiveEdge(false);
@@ -127,34 +134,23 @@ export const useVideoControls = (
       once: true,
     });
 
+    const hls = new Hls();
+    hlsRef.current = hls;
+
+    hls.loadSource(src);
+    hls.attachMedia(video);
+
+    const handleLevelUpdated = () => {
+      lastLevelUpdateRef.current = Date.now();
+      checkLiveEdge();
+    };
+
+    hls.on(Hls.Events.LEVEL_UPDATED, handleLevelUpdated);
+    hls.on(Hls.Events.ERROR, handleHlsError);
+
     let edgeCheckInterval: number | undefined;
-
-    if (Hls.isSupported()) {
-      const hls = new Hls({ enableWorker: true });
-      hlsRef.current = hls;
-
-      hls.loadSource(src);
-      hls.attachMedia(video);
-
-      const handleLevelUpdated = () => {
-        lastLevelUpdateRef.current = Date.now();
-        checkLiveEdge();
-      };
-
-      hls.on(Hls.Events.LEVEL_UPDATED, handleLevelUpdated);
-      hls.on(Hls.Events.ERROR, handleHlsError);
-
-      if (isLive) {
-        edgeCheckInterval = window.setInterval(checkLiveEdge, 1_000);
-      }
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = src;
-      video.addEventListener('error', handleFatalFailure);
-      video.addEventListener('durationchange', checkLiveEdge);
-
-      if (isLive) {
-        edgeCheckInterval = window.setInterval(checkLiveEdge, 1_000);
-      }
+    if (isLive) {
+      edgeCheckInterval = window.setInterval(checkLiveEdge, 1_000);
     }
 
     return () => {
@@ -173,8 +169,6 @@ export const useVideoControls = (
       video.removeEventListener('waiting', handleStall);
       video.removeEventListener('stalled', handleStall);
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
-      video.removeEventListener('error', handleFatalFailure);
-      video.removeEventListener('durationchange', checkLiveEdge);
     };
   }, [src, isLive]);
 
@@ -198,23 +192,57 @@ export const useVideoControls = (
 
   const goToLiveEdge = () => {
     const video = videoRef.current;
-    if (!video) return;
+    const target = hlsRef.current?.liveSyncPosition;
 
-    let target: number | null = null;
-
-    if (hlsRef.current?.liveSyncPosition) {
-      target = hlsRef.current.liveSyncPosition;
-    } else if (video.seekable.length > 0) {
-      target = video.seekable.end(video.seekable.length - 1);
-    }
-
-    if (target == null) return;
+    if (!video || target == null) return;
 
     video.currentTime = target;
     video.play().catch(() => {});
   };
 
+  const toggleFullscreen = async () => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await container.requestFullscreen();
+      }
+    } catch (err) {
+      console.warn('Error toggling fullscreen:', err);
+    }
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isEditable =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.isContentEditable;
+
+      if (
+        isEditable ||
+        event.key.toLowerCase() !== 'f' ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      void toggleFullscreen();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [toggleFullscreen]);
+
   return {
+    containerRef,
     videoRef,
     isPlaying,
     isMuted,
@@ -222,8 +250,10 @@ export const useVideoControls = (
     isReady,
     isBuffering,
     isError,
+    isFullscreen,
     togglePlay,
     toggleMute,
     goToLiveEdge,
+    toggleFullscreen,
   };
 };
