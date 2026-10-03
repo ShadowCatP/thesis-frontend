@@ -1,4 +1,6 @@
 import { useLogout } from '#/api/auth';
+import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
+import { getUsernameFallbackText } from '#/lib/utils';
 import { Link } from '@tanstack/react-router';
 import { Button } from '../ui/button';
 import {
@@ -11,14 +13,26 @@ import {
 
 interface UserMenuProps {
   username: string;
+  avatarUrl: string | null;
 }
 
-export const UserMenu = ({ username }: UserMenuProps) => {
+export const UserMenu = ({ username, avatarUrl }: UserMenuProps) => {
   const logout = useLogout();
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button />}>{username}</DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={
+          <Button size="icon">
+            <Avatar>
+              <AvatarImage src={avatarUrl ?? undefined} />
+              <AvatarFallback>
+                {getUsernameFallbackText(username)}
+              </AvatarFallback>
+            </Avatar>
+          </Button>
+        }
+      />
 
       <DropdownMenuContent align="end">
         <DropdownMenuItem render={<Link to="/settings" />}>

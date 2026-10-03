@@ -19,7 +19,7 @@ export const Header = ({ className }: HeaderProps) => {
       <Link to="/">Home</Link>
 
       {user ? (
-        <UserMenu username={user.username} />
+        <UserMenu username={user.username} avatarUrl={user.avatarUrl} />
       ) : (
         <Link to="/auth/login">Login</Link>
       )}
