@@ -22,7 +22,9 @@ export const Header = ({ className }: HeaderProps) => {
       {user ? (
         <UserMenu user={user} />
       ) : (
-        <Button render={<Link to="/auth/login" />}>Login</Button>
+        <Button nativeButton={false} render={<Link to="/auth/login" />}>
+          Login
+        </Button>
       )}
     </header>
   );

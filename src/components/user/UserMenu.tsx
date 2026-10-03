@@ -2,7 +2,7 @@ import { useLogout } from '#/api/auth';
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
 import { getUsernameFallbackText } from '#/lib/utils';
 import { Link } from '@tanstack/react-router';
-import { Button } from '../ui/button';
+import { buttonVariants } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,14 +23,17 @@ export const UserMenu = ({ user }: UserMenuProps) => {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button size="icon">
+          <button
+            type="button"
+            className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+          >
             <Avatar>
               <AvatarImage src={user.avatarUrl ?? undefined} />
               <AvatarFallback>
                 {getUsernameFallbackText(user.username)}
               </AvatarFallback>
             </Avatar>
-          </Button>
+          </button>
         }
       />
 

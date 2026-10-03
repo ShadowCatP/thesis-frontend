@@ -17,8 +17,8 @@ function Home() {
   const { data: categories, isLoading: isLoadingCategories } = useCategories();
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <section className="mt-8">
+    <div className="mx-auto w-full max-w-5xl py-8">
+      <section>
         <RecommendedStreamCard />
       </section>
 
