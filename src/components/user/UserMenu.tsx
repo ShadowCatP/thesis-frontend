@@ -1,7 +1,9 @@
 import { useLogout } from '#/api/auth';
+import type { User } from '#/api/users';
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
 import { getUsernameFallbackText } from '#/lib/utils';
 import { Link } from '@tanstack/react-router';
+import { useTheme } from '../providers/ThemeProvider';
 import { buttonVariants } from '../ui/button';
 import {
   DropdownMenu,
@@ -10,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import type { User } from '#/api/users';
+import { Switch } from '../ui/switch';
 
 interface UserMenuProps {
   user: User;
@@ -18,6 +20,7 @@ interface UserMenuProps {
 
 export const UserMenu = ({ user }: UserMenuProps) => {
   const logout = useLogout();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <DropdownMenu>
@@ -37,14 +40,24 @@ export const UserMenu = ({ user }: UserMenuProps) => {
         }
       />
 
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem render={<Link to="/settings" />}>
           Settings
         </DropdownMenuItem>
 
         <DropdownMenuItem>Language</DropdownMenuItem>
 
-        <DropdownMenuItem>Dark Theme</DropdownMenuItem>
+        <DropdownMenuItem
+          closeOnClick={false}
+          onClick={(e) => {
+            e.preventDefault();
+            toggleTheme();
+          }}
+          className="flex items-center justify-between gap-4"
+        >
+          <span>Dark Theme</span>
+          <Switch checked={theme === 'dark'} />
+        </DropdownMenuItem>
 
         {user.isAdmin && (
           <DropdownMenuItem render={<Link to="/admin" />}>

@@ -13,7 +13,7 @@ export const Header = ({ className }: HeaderProps) => {
   return (
     <header
       className={cn(
-        'bg-primary-foreground flex items-center justify-between p-4 shadow',
+        'bg-secondary flex items-center justify-between p-4 shadow',
         className,
       )}
     >

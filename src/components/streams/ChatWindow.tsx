@@ -18,7 +18,7 @@ export const ChatWindow = ({
   const [draft, setDraft] = useState('');
 
   return (
-    <div className="flex h-[calc(100svh-var(--header-height))] min-h-0 w-80 min-w-0 shrink-0 flex-col overflow-hidden border">
+    <div className="bg-sidebar flex h-[calc(100svh-var(--header-height))] min-h-0 w-80 min-w-0 shrink-0 flex-col overflow-hidden border">
       <div className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto p-2">
         {[...messages].reverse().map((m) => (
           <div key={m.id} className="group flex min-w-0 items-start gap-2">
