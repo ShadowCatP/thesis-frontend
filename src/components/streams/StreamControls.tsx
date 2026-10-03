@@ -19,9 +19,7 @@ export const StreamControls = ({ stream }: StreamControlsProps) => {
   return (
     <div className="flex items-center justify-between gap-4">
       <div className="flex items-center gap-2">
-        <h1 className="text-xl font-bold">
-          {stream.title ?? 'Untitled stream'}
-        </h1>
+        <h1 className="text-lg">{stream.user.username}</h1>
         {stream.isOwner && (
           <Link to={'/settings/stream'} className="hover:underline">
             Edit

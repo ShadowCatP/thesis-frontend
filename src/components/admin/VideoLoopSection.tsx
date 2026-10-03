@@ -84,7 +84,7 @@ export function VideoLoopSection() {
           <option value="">Target stream...</option>
           {streams?.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.user.username}
+              {s.user.username} {s.isLive ? '(live)' : '(offline)'}
             </option>
           ))}
         </select>
