@@ -1,5 +1,8 @@
-import { useSimulateChat, useSimulateViewers } from '#/api/admin';
-import { useStreams } from '#/api/streams';
+import {
+  useAdminStreams,
+  useSimulateChat,
+  useSimulateViewers,
+} from '#/api/admin';
 import { Button } from '#/components/ui/button';
 import { useState } from 'react';
 
@@ -7,7 +10,7 @@ const inputClass =
   'border-input h-9 rounded-md border bg-transparent px-2 text-sm';
 
 export function StreamPickerSection() {
-  const { data: streams } = useStreams();
+  const { data: streams } = useAdminStreams();
   const [streamId, setStreamId] = useState('');
   const simulateViewers = useSimulateViewers();
   const simulateChat = useSimulateChat();

@@ -6,6 +6,30 @@ import {
 } from '@tanstack/react-query';
 import { apiFetch } from './client';
 
+export type AdminStream = {
+  id: string;
+  createdAt: Date;
+  streamKey: string;
+  userId: string;
+  title: string | null;
+  isLive: boolean;
+  thumbnailUrl: string | null;
+  categoryId: string | null;
+  updatedAt: Date;
+  user: {
+    id: string;
+    createdAt: Date;
+    updatedAt: Date;
+    email: string;
+    username: string;
+    avatarUrl: string | null;
+    password: string;
+    refreshTokenHash: string | null;
+    isAdmin: boolean;
+    isTestUser: boolean;
+  };
+};
+
 export type CreatedTestUser = {
   id: string;
   email: string;
@@ -31,7 +55,10 @@ export type DebugVideo = {
 export const adminKeys = {
   testUsers: () => ['admin', 'test-users'] as const,
   videos: () => ['admin', 'videos'] as const,
+  streams: () => ['admin', 'streams'] as const,
 };
+
+export const getAdminStreams = () => apiFetch<AdminStream[]>('admin/streams');
 
 export const createTestUsers = (count: number) =>
   apiFetch<CreatedTestUser[]>('/admin/users/bulk', {
@@ -51,6 +78,11 @@ export const getTestUsersOptions = () =>
   queryOptions({ queryKey: adminKeys.testUsers(), queryFn: getTestUsers });
 
 export const useTestUsers = () => useQuery(getTestUsersOptions());
+
+export const getAdminStreamsOptions = () =>
+  queryOptions({ queryKey: adminKeys.streams(), queryFn: getAdminStreams });
+
+export const useAdminStreams = () => useQuery(getAdminStreamsOptions());
 
 export const useCreateTestUsers = () => {
   const queryClient = useQueryClient();

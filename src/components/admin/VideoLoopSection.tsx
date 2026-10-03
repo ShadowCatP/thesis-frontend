@@ -1,10 +1,10 @@
 import {
+  useAdminStreams,
   useDebugVideos,
   useStartLoopStream,
   useStopDebugStream,
   useUploadDebugVideo,
 } from '#/api/admin';
-import { useStreams } from '#/api/streams';
 import { Button } from '#/components/ui/button';
 import { useState } from 'react';
 
@@ -13,7 +13,7 @@ const inputClass =
 
 export function VideoLoopSection() {
   const { data: videos } = useDebugVideos();
-  const { data: streams } = useStreams();
+  const { data: streams } = useAdminStreams();
   const uploadVideo = useUploadDebugVideo();
   const startLoop = useStartLoopStream();
   const stopStream = useStopDebugStream();
