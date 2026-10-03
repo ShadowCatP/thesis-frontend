@@ -2,6 +2,7 @@ import { useCurrentUser } from '#/api/auth';
 import { Link } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { UserMenu } from '../user/UserMenu';
+import { Button } from '../ui/button';
 
 interface HeaderProps {
   className?: string;
@@ -18,7 +19,11 @@ export const Header = ({ className }: HeaderProps) => {
     >
       <Link to="/">Home</Link>
 
-      {user ? <UserMenu user={user} /> : <Link to="/auth/login">Login</Link>}
+      {user ? (
+        <UserMenu user={user} />
+      ) : (
+        <Button render={<Link to="/auth/login" />}>Login</Button>
+      )}
     </header>
   );
 };
