@@ -17,7 +17,9 @@ function AppLayout() {
 
       <SidebarProvider className="min-h-[calc(100svh-var(--header-height))]! pt-(--header-height)">
         <AppSidebar className="top-(--header-height) h-[calc(100svh-var(--header-height))]" />
-        <Outlet />
+        <main className="min-w-0 flex-1">
+          <Outlet />
+        </main>
       </SidebarProvider>
     </div>
   );
