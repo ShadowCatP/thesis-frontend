@@ -1,7 +1,6 @@
 import { useLogout } from '#/api/auth';
 import type { User } from '#/api/users';
-import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
-import { getUsernameFallbackText } from '#/lib/utils';
+import { UserAvatar } from './UserAvatar';
 import { Link } from '@tanstack/react-router';
 import { useTheme } from '../providers/ThemeProvider';
 import { buttonVariants } from '../ui/button';
@@ -30,12 +29,11 @@ export const UserMenu = ({ user }: UserMenuProps) => {
             type="button"
             className={buttonVariants({ variant: 'ghost', size: 'icon' })}
           >
-            <Avatar>
-              <AvatarImage src={user.avatarUrl ?? undefined} />
-              <AvatarFallback>
-                {getUsernameFallbackText(user.username)}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar
+              avatarUrl={user.avatarUrl}
+              username={user.username}
+              color={user.color}
+            />
           </button>
         }
       />

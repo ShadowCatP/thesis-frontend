@@ -78,6 +78,7 @@ function RouteComponent() {
               field={field}
               username={user.username}
               currentAvatarUrl={user.avatarUrl}
+              color={user.color}
             />
           )}
         </form.Field>

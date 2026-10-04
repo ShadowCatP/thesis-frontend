@@ -2,10 +2,9 @@ import { useCurrentUser } from '#/api/auth';
 import { useFollowedStreams } from '#/api/streams';
 import { Link } from '@tanstack/react-router';
 
-import { getUsernameFallbackText } from '#/lib/utils';
 import { cn } from 'cn';
 import { Heart } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { UserAvatar } from '../user/UserAvatar';
 import {
   Sidebar,
   SidebarContent,
@@ -71,12 +70,12 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
                         className="flex items-center justify-between gap-2"
                       >
                         <div className="flex items-center gap-2">
-                          <Avatar className={cn(!s.isLive && 'grayscale')}>
-                            <AvatarImage src={s.user.avatarUrl ?? undefined} />
-                            <AvatarFallback>
-                              {getUsernameFallbackText(s.user.username)}
-                            </AvatarFallback>
-                          </Avatar>
+                          <UserAvatar
+                            avatarUrl={s.user.avatarUrl}
+                            username={s.user.username}
+                            color={s.user.color}
+                            className={cn(!s.isLive && 'grayscale')}
+                          />
                           <span>{s.user.username}</span>
                         </div>
                         {s.isLive && (

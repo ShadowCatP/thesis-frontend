@@ -1,7 +1,6 @@
 import type { PublicStream } from '#/api/streams';
+import { UserAvatar } from '../user/UserAvatar';
 import { Link } from '@tanstack/react-router';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { getUsernameFallbackText } from '#/lib/utils';
 
 interface StreamPreviewCardProps {
   stream: PublicStream;
@@ -31,12 +30,12 @@ export const StreamPreviewCard = ({ stream }: StreamPreviewCardProps) => {
       </div>
 
       <div className="mt-2 flex items-center gap-2">
-        <Avatar size="sm">
-          <AvatarImage src={stream.user.avatarUrl ?? undefined} />
-          <AvatarFallback>
-            {getUsernameFallbackText(stream.user.username)}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar
+          size="sm"
+          avatarUrl={stream.user.avatarUrl}
+          username={stream.user.username}
+          color={stream.user.color}
+        />
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">
             {stream.title ?? 'Untitled stream'}

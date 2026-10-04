@@ -2,10 +2,9 @@ import { useStream } from '#/api/streams';
 import { ChatWindow } from '#/components/streams/ChatWindow';
 import { StreamControls } from '#/components/streams/StreamControls';
 import { VideoPlayer } from '#/components/streams/VideoPlayer';
-import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
+import { UserAvatar } from '#/components/user/UserAvatar';
 import { Badge } from '#/components/ui/badge';
 import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
-import { getUsernameFallbackText } from '#/lib/utils';
 
 import { createFileRoute, Link } from '@tanstack/react-router';
 
@@ -33,12 +32,12 @@ function RouteComponent() {
         </div>
 
         <div className="flex items-center gap-4 px-4">
-          <Avatar size="2xl">
-            <AvatarImage src={stream.user.avatarUrl ?? undefined} />
-            <AvatarFallback>
-              {getUsernameFallbackText(stream.user.username)}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar
+            size="2xl"
+            avatarUrl={stream.user.avatarUrl}
+            username={stream.user.username}
+            color={stream.user.color}
+          />
 
           <div className="flex w-full flex-col text-sm">
             <StreamControls stream={stream} />

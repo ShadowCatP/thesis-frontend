@@ -22,6 +22,7 @@ export type StreamUser = {
   id: string;
   username: string;
   avatarUrl: string | null;
+  color: string;
 };
 
 export type PublicStream = {

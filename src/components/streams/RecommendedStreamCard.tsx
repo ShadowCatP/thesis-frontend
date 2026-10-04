@@ -1,8 +1,7 @@
 import { useRecommendedStream } from '#/api/streams';
+import { UserAvatar } from '../user/UserAvatar';
 import { Link } from '@tanstack/react-router';
 import { Card, CardContent } from '../ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { getUsernameFallbackText } from '#/lib/utils';
 import { VideoPlayer } from './VideoPlayer';
 import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
 import { Badge } from '../ui/badge';
@@ -30,12 +29,12 @@ export const RecommendedStreamCard = () => {
             params={{ streamId: stream.id }}
             className="grid shrink-0 grid-cols-[auto_1fr] items-center gap-2 self-start"
           >
-            <Avatar size="lg">
-              <AvatarImage src={stream.user.avatarUrl ?? undefined} />
-              <AvatarFallback>
-                {getUsernameFallbackText(stream.user.username)}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar
+              size="lg"
+              avatarUrl={stream.user.avatarUrl}
+              username={stream.user.username}
+              color={stream.user.color}
+            />
             <div className="flex flex-col">
               <span>{stream.user.username}</span>
               <span>{stream.viewerCount}</span>
