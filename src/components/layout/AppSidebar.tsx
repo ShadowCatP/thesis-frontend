@@ -57,7 +57,7 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
               </p>
             )}
 
-            <SidebarMenu>
+            <SidebarMenu className="gap-2">
               {streams?.map((s) => (
                 <SidebarMenuItem key={s.id}>
                   <SidebarMenuButton
