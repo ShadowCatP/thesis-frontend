@@ -5,6 +5,7 @@ export type ChatMessage = {
   id: string;
   userId: string;
   username: string;
+  color: string;
   role: 'viewer' | 'moderator' | 'owner';
   content: string;
   sentAt: string;

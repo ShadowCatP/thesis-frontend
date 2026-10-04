@@ -26,7 +26,7 @@ export const ChatWindow = ({
               <em>This message was deleted by {m.deletedBy}.</em>
             ) : (
               <span className="min-w-0 flex-1 break-all">
-                <strong>{m.username}: </strong>
+                <strong style={{ color: m.color }}>{m.username}: </strong>
                 {m.content}
               </span>
             )}
