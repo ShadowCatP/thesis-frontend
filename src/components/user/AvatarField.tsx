@@ -1,7 +1,6 @@
 // src/components/AvatarField.tsx
-import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar';
 import { Input } from '#/components/ui/input';
-import { getUsernameFallbackText } from '#/lib/utils';
+import { UserAvatar } from './UserAvatar';
 import type { AnyFieldApi } from '@tanstack/react-form';
 import { useEffect, useRef, useState } from 'react';
 
@@ -9,12 +8,14 @@ type AvatarFieldProps = {
   field: AnyFieldApi;
   username: string;
   currentAvatarUrl: string | null;
+  color: string;
 };
 
 export function AvatarField({
   field,
   username,
   currentAvatarUrl,
+  color,
 }: AvatarFieldProps) {
   const file: File | undefined = field.state.value;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -35,10 +36,12 @@ export function AvatarField({
 
   return (
     <div className="flex items-center gap-4">
-      <Avatar className="h-16 w-16">
-        <AvatarImage src={previewUrl ?? currentAvatarUrl ?? undefined} />
-        <AvatarFallback>{getUsernameFallbackText(username)}</AvatarFallback>
-      </Avatar>
+      <UserAvatar
+        avatarUrl={previewUrl ?? currentAvatarUrl}
+        username={username}
+        color={color}
+        className="h-16 w-16"
+      />
 
       <div className="flex flex-col gap-1">
         <Input

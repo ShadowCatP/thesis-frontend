@@ -1,6 +1,13 @@
 import { useLogin } from '#/api/auth';
 import { TextField } from '#/components/forms/TextField';
 import { Button } from '#/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '#/components/ui/card';
 import { redirectIfAuthenticated } from '#/lib/auth';
 import { useForm } from '@tanstack/react-form';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
@@ -12,11 +19,19 @@ const loginSchema = z.object({
 });
 
 export const Route = createFileRoute('/auth/login')({
+  validateSearch: z.object({
+    redirect: z
+      .string()
+      .refine((v) => v.startsWith('/') && !v.startsWith('//'))
+      .optional()
+      .catch(undefined),
+  }),
   beforeLoad: redirectIfAuthenticated,
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const { redirect } = Route.useSearch();
   const navigate = useNavigate();
   const loginMutation = useLogin();
 
@@ -36,58 +51,64 @@ function RouteComponent() {
     onSubmit: async ({ value }) => {
       try {
         await loginMutation.mutateAsync(value);
-        navigate({ to: '/' });
+        navigate({ to: redirect ?? '/', replace: true });
       } catch {}
     },
   });
 
   return (
     <main className="flex min-h-screen items-center justify-center">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          form.handleSubmit();
-        }}
-        className="flex w-full max-w-sm flex-col gap-4 border-2 border-black p-6"
-      >
-        <div>
-          <form.Field name="email">
-            {(field) => <TextField field={field} type="email" label="Email" />}
-          </form.Field>
-        </div>
-
-        <div>
-          <form.Field name="password">
-            {(field) => (
-              <TextField field={field} type="password" label="Password" />
-            )}
-          </form.Field>
-        </div>
-
-        {loginMutation.isError && (
-          <p className="text-sm text-red-400">{loginMutation.error.message}</p>
-        )}
-
-        <form.Subscribe
-          selector={(state) => [state.canSubmit, state.isSubmitting]}
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle>Log in</CardTitle>
+        </CardHeader>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            form.handleSubmit();
+          }}
+          className="flex flex-col gap-4"
         >
-          {([canSubmit, isSubmitting]) => (
-            <Button
-              type="submit"
-              disabled={!canSubmit}
-              className="cursor-pointer border-2 border-black disabled:bg-gray-600 disabled:text-white"
-            >
-              {isSubmitting ? 'Submitting...' : 'Login'}
-            </Button>
-          )}
-        </form.Subscribe>
+          <CardContent className="flex flex-col gap-4">
+            <form.Field name="email">
+              {(field) => (
+                <TextField field={field} type="email" label="Email" />
+              )}
+            </form.Field>
 
-        <span>
-          <p>
-            Don't have an account? <Link to="/auth/register">Create one</Link>
-          </p>
-        </span>
-      </form>
+            <form.Field name="password">
+              {(field) => (
+                <TextField field={field} type="password" label="Password" />
+              )}
+            </form.Field>
+
+            {loginMutation.isError && (
+              <p className="text-sm text-red-400">
+                {loginMutation.error.message}
+              </p>
+            )}
+          </CardContent>
+
+          <CardFooter className="flex-col gap-4">
+            <form.Subscribe
+              selector={(state) => [state.canSubmit, state.isSubmitting]}
+            >
+              {([canSubmit, isSubmitting]) => (
+                <Button type="submit" disabled={!canSubmit} className="w-full">
+                  {isSubmitting ? 'Submitting...' : 'Login'}
+                </Button>
+              )}
+            </form.Subscribe>
+
+            <span>
+              Don't have an account?{' '}
+              <Link to="/auth/register" className="hover:underline">
+                Create one
+              </Link>
+            </span>
+          </CardFooter>
+        </form>
+      </Card>
     </main>
   );
 }

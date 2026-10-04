@@ -138,10 +138,14 @@ export const uploadDebugVideo = (name: string, file: File) => {
 
 export const getDebugVideos = () => apiFetch<DebugVideo[]>('/admin/videos');
 
-export const startLoopStream = (videoId: string, targetStreamId: string) =>
+export const startLoopStream = (
+  videoId: string,
+  targetStreamId: string,
+  categoryId?: string,
+) =>
   apiFetch<void>(`/admin/videos/${videoId}/start-stream`, {
     method: 'POST',
-    body: JSON.stringify({ targetStreamId }),
+    body: JSON.stringify({ targetStreamId, categoryId }),
   });
 
 export const stopDebugStream = (streamId: string) =>
@@ -169,10 +173,12 @@ export const useStartLoopStream = () =>
     mutationFn: ({
       videoId,
       targetStreamId,
+      categoryId,
     }: {
       videoId: string;
       targetStreamId: string;
-    }) => startLoopStream(videoId, targetStreamId),
+      categoryId?: string;
+    }) => startLoopStream(videoId, targetStreamId, categoryId),
   });
 
 export const useStopDebugStream = () =>

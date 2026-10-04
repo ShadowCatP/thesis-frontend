@@ -40,11 +40,7 @@ export const CopyButton = ({
       aria-label="Copy to clipboard"
       {...props}
     >
-      {hasCopied ? (
-        <Check className="h-4 w-4 text-green-600" />
-      ) : (
-        <Copy className="h-4 w-4" />
-      )}
+      {hasCopied ? <Check className="text-green-600" /> : <Copy />}
     </Button>
   );
 };

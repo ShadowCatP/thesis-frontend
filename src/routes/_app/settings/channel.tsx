@@ -1,5 +1,17 @@
-import { getMyStreamOptions } from '#/api/streams';
+import { getMyStreamOptions, useRotateStreamKey } from '#/api/streams';
 import { CopyButton } from '#/components/common/CopyButton';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '#/components/ui/alert-dialog';
+import { Button } from '#/components/ui/button';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_app/settings/channel')({
@@ -10,35 +22,53 @@ export const Route = createFileRoute('/_app/settings/channel')({
 
 function RouteComponent() {
   const myStream = Route.useLoaderData();
+  const rotateKey = useRotateStreamKey();
   const fullStreamKey = `${myStream.id}?token=${myStream.streamKey}`;
 
   return (
     <main className="flex">
-      <section className="w-full max-w-xl border border-black p-4">
-        <dl>
-          <div>
-            <dt>Server</dt>
-            <dd className="flex h-8 items-center gap-1">
-              <span className="h-full w-full px-2 font-mono text-sm">
-                rtmp://localhost:1935
-              </span>
-              <CopyButton value="rtmp://localhost:1935" size="icon-lg" />
-            </dd>
-          </div>
-          <div>
-            <dt>Stream key</dt>
-            <dd className="flex h-8 items-center gap-1">
-              <input
-                type="password"
-                readOnly
-                value={fullStreamKey}
-                className="h-full w-full bg-transparent px-2 font-mono text-sm outline-none"
+      <dl className="w-120">
+        <div>
+          <dt>Stream key</dt>
+          <dd className="flex h-8 items-center gap-1">
+            <input
+              type="password"
+              readOnly
+              value={fullStreamKey}
+              className="h-full w-full bg-transparent px-2 font-mono text-sm outline-none"
+            />
+            <CopyButton value={fullStreamKey} />
+
+            <AlertDialog>
+              <AlertDialogTrigger
+                render={<Button variant="outline">Rotate</Button>}
               />
-              <CopyButton value={fullStreamKey} size="icon-lg" />
-            </dd>
-          </div>
-        </dl>
-      </section>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Rotate stream key?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This immediately invalidates your current key. If you're
+                    live right now, your broadcasting software will disconnect
+                    and you'll need to update it with the new key before you can
+                    go live again.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel render={<Button variant="outline" />}>
+                    Cancel
+                  </AlertDialogCancel>
+                  <AlertDialogAction
+                    render={<Button disabled={rotateKey.isPending} />}
+                    onClick={() => rotateKey.mutate()}
+                  >
+                    {rotateKey.isPending ? 'Rotating...' : 'Rotate key'}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </dd>
+        </div>
+      </dl>
     </main>
   );
 }

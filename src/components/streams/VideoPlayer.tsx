@@ -1,5 +1,13 @@
 import { useVideoControls } from '#/hooks/useVideoControls';
-import { LoaderCircle, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import {
+  LoaderCircle,
+  Maximize,
+  Minimize,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../ui/button';
 
@@ -21,20 +29,24 @@ export const VideoPlayer = ({
   const hlsUrl = `${HLS_URL}/${streamId}/index.m3u8`;
 
   const {
+    containerRef,
     videoRef,
     isPlaying,
     isMuted,
     isAtLiveEdge,
     isReady,
     isBuffering,
+    isFullscreen,
     isError,
     togglePlay,
     toggleMute,
     goToLiveEdge,
+    toggleFullscreen,
   } = useVideoControls(hlsUrl, isLive, isInitialMuted);
 
   return (
     <div
+      ref={containerRef}
       className="relative h-full w-full bg-black"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
@@ -69,7 +81,9 @@ export const VideoPlayer = ({
       )}
 
       <div
-        className={`absolute right-0 bottom-0 left-0 flex items-center gap-1 bg-black/60 p-2 text-white transition-opacity ${isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`absolute right-0 bottom-0 left-0 flex items-center gap-1 bg-black/60 p-2 text-white transition-opacity ${
+          isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
         onClick={(event) => event.stopPropagation()}
       >
         <Button
@@ -97,9 +111,21 @@ export const VideoPlayer = ({
           className="ml-auto flex items-center gap-1 px-2 py-1 text-white hover:bg-white/20 hover:text-white"
         >
           <span
-            className={`inline-block h-2 w-2 rounded-full ${isAtLiveEdge ? 'bg-red-500' : 'bg-gray-400'}`}
+            className={`inline-block h-2 w-2 rounded-full ${
+              isAtLiveEdge ? 'bg-red-500' : 'bg-gray-400'
+            }`}
           />
           LIVE
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+          className="text-white hover:bg-white/20 hover:text-white"
+        >
+          {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
         </Button>
       </div>
     </div>

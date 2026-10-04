@@ -1,13 +1,14 @@
 import { getCurrentUserOptions } from '#/api/auth';
 import { useUpdateUser } from '#/api/users';
 import { AvatarField } from '#/components/user/AvatarField';
-
+import { ColorPicker } from '#/components/forms/ColorPicker';
 import { Button } from '#/components/ui/button';
 import { getErrorMessage } from '#/lib/utils';
 import { useForm } from '@tanstack/react-form';
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
 import { TextField } from '#/components/forms/TextField';
+import { useQuery } from '@tanstack/react-query';
 
 const profileSchema = z.object({
   username: z
@@ -21,6 +22,7 @@ const profileSchema = z.object({
     .max(5 * 1024 * 1024, 'Max size is 5MB')
     .mime(['image/jpeg', 'image/png', 'image/webp'], 'Invalid file format')
     .or(z.undefined()),
+  color: z.string(),
 });
 
 export const Route = createFileRoute('/_app/settings/profile')({
@@ -30,13 +32,15 @@ export const Route = createFileRoute('/_app/settings/profile')({
 });
 
 function RouteComponent() {
-  const user = Route.useLoaderData();
+  const { data: user } = useQuery(getCurrentUserOptions());
+  if (!user) return null;
   const updateUser = useUpdateUser();
 
   const form = useForm({
     defaultValues: {
       username: user.username,
       avatar: undefined as File | undefined,
+      color: user.color,
     },
     validators: {
       onSubmit: profileSchema,
@@ -44,7 +48,7 @@ function RouteComponent() {
     onSubmit: async ({ value, formApi }) => {
       try {
         await updateUser.mutateAsync(value);
-        formApi.reset();
+        formApi.reset({ ...value, avatar: undefined });
       } catch (err) {
         formApi.setErrorMap({
           onSubmit: {
@@ -74,6 +78,7 @@ function RouteComponent() {
               field={field}
               username={user.username}
               currentAvatarUrl={user.avatarUrl}
+              color={user.color}
             />
           )}
         </form.Field>
@@ -85,6 +90,20 @@ function RouteComponent() {
             )}
           </form.Field>
         </div>
+
+        <form.Field name="color">
+          {(colorField) => (
+            <form.Subscribe selector={(state) => state.values.username}>
+              {(username) => (
+                <ColorPicker
+                  value={colorField.state.value}
+                  onChange={(color) => colorField.handleChange(color)}
+                  username={username || user.username}
+                />
+              )}
+            </form.Subscribe>
+          )}
+        </form.Field>
 
         <form.Subscribe selector={(state) => state.errorMap}>
           {(errorMap) =>

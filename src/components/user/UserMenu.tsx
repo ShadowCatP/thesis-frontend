@@ -1,6 +1,9 @@
 import { useLogout } from '#/api/auth';
+import type { User } from '#/api/users';
+import { UserAvatar } from './UserAvatar';
 import { Link } from '@tanstack/react-router';
-import { Button } from '../ui/button';
+import { useTheme } from '../providers/ThemeProvider';
+import { buttonVariants } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,26 +11,57 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
+import { Switch } from '../ui/switch';
 
 interface UserMenuProps {
-  username: string;
+  user: User;
 }
 
-export const UserMenu = ({ username }: UserMenuProps) => {
+export const UserMenu = ({ user }: UserMenuProps) => {
   const logout = useLogout();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button />}>{username}</DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={
+          <button
+            type="button"
+            className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+          >
+            <UserAvatar
+              avatarUrl={user.avatarUrl}
+              username={user.username}
+              color={user.color}
+            />
+          </button>
+        }
+      />
 
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuItem render={<Link to="/settings" />}>
           Settings
         </DropdownMenuItem>
 
         <DropdownMenuItem>Language</DropdownMenuItem>
 
-        <DropdownMenuItem>Dark Theme</DropdownMenuItem>
+        <DropdownMenuItem
+          closeOnClick={false}
+          onClick={(e) => {
+            e.preventDefault();
+            toggleTheme();
+          }}
+          className="flex items-center justify-between gap-4"
+        >
+          <span>Dark Theme</span>
+          <Switch checked={theme === 'dark'} />
+        </DropdownMenuItem>
+
+        {user.isAdmin && (
+          <DropdownMenuItem render={<Link to="/admin" />}>
+            Admin tools
+          </DropdownMenuItem>
+        )}
 
         <DropdownMenuSeparator />
 

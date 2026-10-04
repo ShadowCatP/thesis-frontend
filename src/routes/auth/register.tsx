@@ -1,6 +1,13 @@
 import { useRegister } from '#/api/auth';
 import { TextField } from '#/components/forms/TextField';
 import { Button } from '#/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '#/components/ui/card';
 import { redirectIfAuthenticated } from '#/lib/auth';
 import { useForm } from '@tanstack/react-form';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
@@ -50,61 +57,63 @@ function RouteComponent() {
 
   return (
     <main className="flex min-h-screen items-center justify-center">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          form.handleSubmit();
-        }}
-        className="flex w-full max-w-sm flex-col gap-4 border-2 border-black p-6"
-      >
-        <div>
-          <form.Field name="username">
-            {(field) => (
-              <TextField field={field} type="text" label="Username" />
-            )}
-          </form.Field>
-        </div>
-
-        <div>
-          <form.Field name="email">
-            {(field) => <TextField field={field} type="email" label="Email" />}
-          </form.Field>
-        </div>
-
-        <div>
-          <form.Field name="password">
-            {(field) => (
-              <TextField field={field} type="password" label="Password" />
-            )}
-          </form.Field>
-        </div>
-
-        {registerMutation.isError && (
-          <p className="text-sm text-red-400">
-            {registerMutation.error.message}
-          </p>
-        )}
-
-        <form.Subscribe
-          selector={(state) => [state.canSubmit, state.isSubmitting]}
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle>Create account</CardTitle>
+        </CardHeader>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            form.handleSubmit();
+          }}
+          className="flex flex-col gap-4"
         >
-          {([canSubmit, isSubmitting]) => (
-            <Button
-              type="submit"
-              disabled={!canSubmit}
-              className="cursor-pointer border-2 border-black disabled:cursor-default disabled:bg-gray-600 disabled:text-white"
-            >
-              {isSubmitting ? 'Submitting...' : 'Register'}
-            </Button>
-          )}
-        </form.Subscribe>
+          <CardContent className="flex flex-col gap-4">
+            <form.Field name="username">
+              {(field) => (
+                <TextField field={field} type="text" label="Username" />
+              )}
+            </form.Field>
 
-        <span>
-          <p>
-            Already have an account? <Link to="/auth/login">Login</Link>
-          </p>
-        </span>
-      </form>
+            <form.Field name="email">
+              {(field) => (
+                <TextField field={field} type="email" label="Email" />
+              )}
+            </form.Field>
+
+            <form.Field name="password">
+              {(field) => (
+                <TextField field={field} type="password" label="Password" />
+              )}
+            </form.Field>
+
+            {registerMutation.isError && (
+              <p className="text-sm text-red-400">
+                {registerMutation.error.message}
+              </p>
+            )}
+          </CardContent>
+
+          <CardFooter className="flex-col gap-4">
+            <form.Subscribe
+              selector={(state) => [state.canSubmit, state.isSubmitting]}
+            >
+              {([canSubmit, isSubmitting]) => (
+                <Button type="submit" disabled={!canSubmit} className="w-full">
+                  {isSubmitting ? 'Submitting...' : 'Register'}
+                </Button>
+              )}
+            </form.Subscribe>
+
+            <span>
+              Already have an account?{' '}
+              <Link to="/auth/login" className="hover:underline">
+                Login
+              </Link>
+            </span>
+          </CardFooter>
+        </form>
+      </Card>
     </main>
   );
 }

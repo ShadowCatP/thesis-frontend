@@ -12,7 +12,7 @@ const navItems = [
 
 function RouteComponent() {
   return (
-    <div className="p-8">
+    <div className="mx-auto w-full max-w-5xl p-8">
       <nav className="border-border mb-6 flex gap-2 border-b pb-2">
         {navItems.map((item) => (
           <Link

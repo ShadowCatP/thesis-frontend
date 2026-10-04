@@ -2,10 +2,9 @@ import { useCurrentUser } from '#/api/auth';
 import { useFollowedStreams } from '#/api/streams';
 import { Link } from '@tanstack/react-router';
 
-import { getUsernameFallbackText } from '#/lib/utils';
 import { cn } from 'cn';
 import { Heart } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { UserAvatar } from '../user/UserAvatar';
 import {
   Sidebar,
   SidebarContent,
@@ -43,20 +42,22 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
           </SidebarGroupLabel>
           <SidebarGroupContent>
             {!user && (
-              <p className="px-2 text-sm text-gray-500">
+              <p className="px-2 text-sm text-gray-500 group-data-[collapsible=icon]:hidden">
                 Log in to follow streamers
               </p>
             )}
             {user && isPending && (
-              <p className="px-2 text-sm text-gray-500">Loading...</p>
+              <p className="px-2 text-sm text-gray-500 group-data-[collapsible=icon]:hidden">
+                Loading...
+              </p>
             )}
             {user && streams?.length === 0 && (
-              <p className="px-2 text-sm text-gray-500">
+              <p className="px-2 text-sm text-gray-500 group-data-[collapsible=icon]:hidden">
                 Not following anyone yet
               </p>
             )}
 
-            <SidebarMenu>
+            <SidebarMenu className="gap-2">
               {streams?.map((s) => (
                 <SidebarMenuItem key={s.id}>
                   <SidebarMenuButton
@@ -69,12 +70,12 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
                         className="flex items-center justify-between gap-2"
                       >
                         <div className="flex items-center gap-2">
-                          <Avatar className={cn(!s.isLive && 'grayscale')}>
-                            <AvatarImage src={s.user.avatarUrl ?? undefined} />
-                            <AvatarFallback>
-                              {getUsernameFallbackText(s.user.username)}
-                            </AvatarFallback>
-                          </Avatar>
+                          <UserAvatar
+                            avatarUrl={s.user.avatarUrl}
+                            username={s.user.username}
+                            color={s.user.color}
+                            className={cn(!s.isLive && 'grayscale')}
+                          />
                           <span>{s.user.username}</span>
                         </div>
                         {s.isLive && (
