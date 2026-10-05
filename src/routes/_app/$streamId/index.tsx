@@ -18,7 +18,8 @@ function RouteComponent() {
   useViewerHeartbeat(streamId);
 
   if (isLoading) return <p>Loading...</p>;
-  if (error || !stream) return <p>Stream not found</p>;
+  if (error) throw error;
+  if (!stream) return <p>Stream not found</p>;
 
   return (
     <div className="mx-auto flex min-h-[calc(100svh-var(--header-height))] w-full">

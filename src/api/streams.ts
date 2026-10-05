@@ -13,6 +13,7 @@ export type Stream = {
   streamKey: string;
   title: string | null;
   isLive: boolean;
+  isAgeRestricted: boolean;
   categoryId: string | null;
   createdAt: string;
   updatedAt: string;
@@ -81,8 +82,11 @@ export const getPublicStreams = (categorySlug?: string) => {
   });
 };
 
-export const getPublicStreamById = (id: string) =>
-  apiFetch<PublicStream>(`/streams/${id}`);
+export const getPublicStreamById = (id: string) => {
+  const stream = apiFetch<PublicStream>(`/streams/${id}`);
+  console.log(stream);
+  return stream;
+};
 
 export const updateStream = ({
   id,
