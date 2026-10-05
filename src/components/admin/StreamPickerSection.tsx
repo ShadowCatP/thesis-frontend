@@ -14,8 +14,8 @@ export function StreamPickerSection() {
   const [streamId, setStreamId] = useState('');
   const simulateViewers = useSimulateViewers();
   const simulateChat = useSimulateChat();
-  const [viewerCount, setViewerCount] = useState(10);
-  const [chatCount, setChatCount] = useState(20);
+  const [viewerCount, setViewerCount] = useState('10');
+  const [chatCount, setChatCount] = useState('20');
 
   return (
     <section className="flex flex-col gap-3">
@@ -39,13 +39,15 @@ export function StreamPickerSection() {
           type="number"
           min={0}
           value={viewerCount}
-          onChange={(e) => setViewerCount(Number(e.target.value))}
+          onChange={(e) => setViewerCount(e.target.value)}
           className={`${inputClass} w-24`}
         />
         <Button
-          disabled={!streamId || simulateViewers.isPending}
+          disabled={
+            !streamId || viewerCount === '' || simulateViewers.isPending
+          }
           onClick={() =>
-            simulateViewers.mutate({ streamId, count: viewerCount })
+            simulateViewers.mutate({ streamId, count: Number(viewerCount) })
           }
         >
           Set simulated viewers
@@ -57,12 +59,14 @@ export function StreamPickerSection() {
           type="number"
           min={1}
           value={chatCount}
-          onChange={(e) => setChatCount(Number(e.target.value))}
+          onChange={(e) => setChatCount(e.target.value)}
           className={`${inputClass} w-24`}
         />
         <Button
-          disabled={!streamId || simulateChat.isPending}
-          onClick={() => simulateChat.mutate({ streamId, count: chatCount })}
+          disabled={!streamId || chatCount === '' || simulateChat.isPending}
+          onClick={() =>
+            simulateChat.mutate({ streamId, count: Number(chatCount) })
+          }
         >
           {simulateChat.isPending ? 'Sending...' : 'Generate chat messages'}
         </Button>

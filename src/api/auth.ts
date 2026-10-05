@@ -22,12 +22,14 @@ export const login = (payload: LoginPayload) =>
   apiFetch('/auth/login', {
     method: 'POST',
     body: JSON.stringify(payload),
+    skipAuthRefresh: true,
   });
 
 export const register = (payload: RegisterPayload) =>
   apiFetch('/auth/register', {
     method: 'POST',
     body: JSON.stringify(payload),
+    skipAuthRefresh: true,
   });
 
 export const logout = () =>

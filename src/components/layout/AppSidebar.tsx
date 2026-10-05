@@ -58,38 +58,41 @@ export const AppSidebar = ({ className }: AppSidebarProps) => {
             )}
 
             <SidebarMenu className="gap-2">
-              {streams?.map((s) => (
-                <SidebarMenuItem key={s.id}>
-                  <SidebarMenuButton
-                    size="default"
-                    className="group-data-[collapsible=icon]:p-0!"
-                    render={
-                      <Link
-                        to="/$streamId"
-                        params={{ streamId: s.id }}
-                        className="flex items-center justify-between gap-2"
-                      >
-                        <div className="flex items-center gap-2">
-                          <UserAvatar
-                            avatarUrl={s.user.avatarUrl}
-                            username={s.user.username}
-                            color={s.user.color}
-                            className={cn(!s.isLive && 'grayscale')}
-                          />
-                          <span>{s.user.username}</span>
-                        </div>
-                        {s.isLive && (
+              {streams
+                ?.slice()
+                .sort((a, b) => Number(b.isLive) - Number(a.isLive))
+                .map((s) => (
+                  <SidebarMenuItem key={s.id}>
+                    <SidebarMenuButton
+                      size="default"
+                      className="group-data-[collapsible=icon]:p-0!"
+                      render={
+                        <Link
+                          to="/$streamId"
+                          params={{ streamId: s.id }}
+                          className="flex items-center justify-between gap-2"
+                        >
                           <div className="flex items-center gap-2">
-                            <div className="aspect-square w-2 rounded-full bg-red-500" />
-                            <span>{s.viewerCount}</span>
+                            <UserAvatar
+                              avatarUrl={s.user.avatarUrl}
+                              username={s.user.username}
+                              color={s.user.color}
+                              className={cn(!s.isLive && 'grayscale')}
+                            />
+                            <span>{s.user.username}</span>
                           </div>
-                        )}
-                      </Link>
-                    }
-                    tooltip={s.user.username}
-                  />
-                </SidebarMenuItem>
-              ))}
+                          {s.isLive && (
+                            <div className="flex items-center gap-2">
+                              <div className="aspect-square w-2 rounded-full bg-red-500" />
+                              <span>{s.viewerCount}</span>
+                            </div>
+                          )}
+                        </Link>
+                      }
+                      tooltip={s.user.username}
+                    />
+                  </SidebarMenuItem>
+                ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

@@ -2,7 +2,10 @@ const API_BASE_URL = import.meta.env.VITE_API_URL;
 
 type QueryParams = Record<string, string | number | boolean | null | undefined>;
 
-type ApiFetchOptions = RequestInit & { params?: QueryParams };
+type ApiFetchOptions = RequestInit & {
+  params?: QueryParams;
+  skipAuthRefresh?: boolean;
+};
 
 export class ApiError extends Error {
   constructor(
@@ -68,12 +71,13 @@ export async function apiFetch<T = void>(
   path: string,
   options?: ApiFetchOptions,
 ): Promise<T> {
-  let res = await rawFetch(path, options, options?.params);
+  const { params, skipAuthRefresh, ...requestOptions } = options ?? {};
+  let res = await rawFetch(path, requestOptions, params);
 
-  if (res.status === 401 && path !== '/auth/refresh') {
+  if (res.status === 401 && !skipAuthRefresh) {
     try {
       await refreshAccessToken();
-      res = await rawFetch(path, options, options?.params);
+      res = await rawFetch(path, requestOptions, params);
     } catch {
       throw new Error('Session Expired');
     }
