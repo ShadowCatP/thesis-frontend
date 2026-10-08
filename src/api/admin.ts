@@ -16,6 +16,9 @@ export type AdminStream = {
   thumbnailUrl: string | null;
   categoryId: string | null;
   updatedAt: Date;
+  isBanned: boolean;
+  bannedAt: string | null;
+  banReason: string | null;
   user: {
     id: string;
     createdAt: Date;
@@ -72,6 +75,17 @@ export const deleteTestUsers = (ids: string[]) =>
   apiFetch<void>('/admin/users', {
     method: 'DELETE',
     body: JSON.stringify({ ids }),
+  });
+
+export const banStream = (streamId: string, reason?: string) =>
+  apiFetch<unknown>(`/admin/streams/${streamId}/ban`, {
+    method: 'POST',
+    body: JSON.stringify({ reason }),
+  });
+
+export const unbanStream = (streamId: string) =>
+  apiFetch<unknown>(`/admin/streams/${streamId}/ban`, {
+    method: 'DELETE',
   });
 
 export const getTestUsersOptions = () =>
@@ -183,3 +197,22 @@ export const useStartLoopStream = () =>
 
 export const useStopDebugStream = () =>
   useMutation({ mutationFn: stopDebugStream });
+
+export const useBanStream = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ streamId, reason }: { streamId: string; reason?: string }) =>
+      banStream(streamId, reason),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: adminKeys.streams() }),
+  });
+};
+
+export const useUnbanStream = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: unbanStream,
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: adminKeys.streams() }),
+  });
+};

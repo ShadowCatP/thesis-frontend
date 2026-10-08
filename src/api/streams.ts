@@ -84,7 +84,6 @@ export const getPublicStreams = (categorySlug?: string) => {
 
 export const getPublicStreamById = (id: string) => {
   const stream = apiFetch<PublicStream>(`/streams/${id}`);
-  console.log(stream);
   return stream;
 };
 
