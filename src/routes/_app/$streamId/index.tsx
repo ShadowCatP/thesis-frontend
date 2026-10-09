@@ -2,12 +2,12 @@ import { useStream } from '#/api/streams';
 import { ChatWindow } from '#/components/streams/ChatWindow';
 import { StreamControls } from '#/components/streams/StreamControls';
 import { VideoPlayer } from '#/components/streams/VideoPlayer';
-import { UserAvatar } from '#/components/user/UserAvatar';
 import { Badge } from '#/components/ui/badge';
+import { UserAvatar } from '#/components/user/UserAvatar';
 import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
 
+import { OfflineView } from '#/components/streams/OfflineView';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { RecordingDownloadLink } from '#/components/streams/RecordingsDownloadLink';
 
 export const Route = createFileRoute('/_app/$streamId/')({
   component: RouteComponent,
@@ -34,16 +34,7 @@ function RouteComponent() {
             />
           </div>
         ) : (
-          <div className="bg-muted/40 mb-3 flex flex-col items-center gap-6 border-b px-4 py-12 text-center">
-            <p className="text-lg font-medium">
-              {stream.user.username} is offline
-            </p>
-            {stream.isOwner && (
-              <div className="w-full max-w-md">
-                <RecordingDownloadLink />
-              </div>
-            )}
-          </div>
+          <OfflineView streamId={stream.id} username={stream.user.username} />
         )}
 
         <div className="flex items-center gap-4 px-4">

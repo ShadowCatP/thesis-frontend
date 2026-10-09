@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 import { Switch } from '../ui/switch';
+import { useMyStream } from '#/api/streams';
 
 interface UserMenuProps {
   user: User;
@@ -20,6 +21,7 @@ interface UserMenuProps {
 export const UserMenu = ({ user }: UserMenuProps) => {
   const logout = useLogout();
   const { theme, toggleTheme } = useTheme();
+  const { data: stream } = useMyStream();
 
   return (
     <DropdownMenu>
@@ -42,6 +44,14 @@ export const UserMenu = ({ user }: UserMenuProps) => {
         <DropdownMenuItem render={<Link to="/settings" />}>
           Settings
         </DropdownMenuItem>
+
+        {stream && (
+          <DropdownMenuItem
+            render={<Link to="/$streamId" params={{ streamId: stream.id }} />}
+          >
+            My Channel
+          </DropdownMenuItem>
+        )}
 
         <DropdownMenuItem>Language</DropdownMenuItem>
 

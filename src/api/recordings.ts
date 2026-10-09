@@ -3,7 +3,12 @@ import { apiFetch, API_BASE_URL } from './client';
 
 export type RecordingStatus =
   | { available: false }
-  | { available: true; startedAt: string; endedAt: string; expiresAt: string };
+  | {
+      available: true;
+      startedAt: string;
+      endedAt: string;
+      durationSec: number;
+    };
 
 export const recordingKeys = {
   mine: () => ['recordings', 'me'] as const,
@@ -11,13 +16,15 @@ export const recordingKeys = {
 
 export const getMyRecording = () => apiFetch<RecordingStatus>('/recordings/me');
 
-export const getMyRecordingOptions = () =>
+export const getRecordingOptions = (streamId: string) =>
   queryOptions({
-    queryKey: recordingKeys.mine(),
-    queryFn: getMyRecording,
-    refetchInterval: 30_000,
+    queryKey: ['recordings', streamId] as const,
+    queryFn: () => apiFetch<RecordingStatus>(`/recordings/${streamId}`),
+    refetchInterval: (q) => (q.state.data?.available ? false : 30_000),
   });
 
-export const useMyRecording = () => useQuery(getMyRecordingOptions());
+export const useRecording = (streamId: string) =>
+  useQuery(getRecordingOptions(streamId));
 
-export const recordingDownloadUrl = `${API_BASE_URL}/recordings/me/download`;
+export const recordingVideoUrl = (streamId: string, download = false) =>
+  `${API_BASE_URL}/recordings/${streamId}/video${download ? '?download=1' : ''}`;

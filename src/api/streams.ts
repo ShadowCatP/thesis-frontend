@@ -129,6 +129,7 @@ export const getRecommendedStreamOptions = () =>
   queryOptions({
     queryKey: streamKeys.recommended(),
     queryFn: getRecommendedStream,
+    staleTime: Infinity,
   });
 
 export const getPublicStreamByIdOptions = (id: string) =>
