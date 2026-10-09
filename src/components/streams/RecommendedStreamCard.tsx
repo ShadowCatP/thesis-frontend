@@ -6,6 +6,8 @@ import { VideoPlayer } from './VideoPlayer';
 import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
 import { Badge } from '../ui/badge';
 
+const HLS_URL = import.meta.env.VITE_HLS_URL;
+
 export const RecommendedStreamCard = () => {
   const { data: stream, isPending, isError } = useRecommendedStream();
   useViewerHeartbeat(isError ? undefined : stream?.id);
@@ -17,8 +19,8 @@ export const RecommendedStreamCard = () => {
       <CardContent className="flex p-0">
         <div className="relative aspect-video flex-1 overflow-hidden bg-black">
           <VideoPlayer
+            src={stream.isLive ? `${HLS_URL}/${stream.id}/index.m3u8` : ''}
             isLive={stream.isLive}
-            streamId={stream.id}
             isInitialMuted
           />
         </div>

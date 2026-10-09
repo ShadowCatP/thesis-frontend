@@ -10,23 +10,22 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../ui/button';
-
-const HLS_URL = import.meta.env.VITE_HLS_URL;
+import { Slider } from '../ui/slider';
 
 interface VideoPlayerProps {
-  streamId: string;
+  src: string;
   isLive: boolean;
   isInitialMuted?: boolean;
 }
 
 export const VideoPlayer = ({
-  streamId,
+  src,
   isLive,
   isInitialMuted,
 }: VideoPlayerProps) => {
   const [isHovering, setIsHovering] = useState(false);
 
-  const hlsUrl = `${HLS_URL}/${streamId}/index.m3u8`;
+  const hasVideo = Boolean(src);
 
   const {
     containerRef,
@@ -38,11 +37,14 @@ export const VideoPlayer = ({
     isBuffering,
     isFullscreen,
     isError,
+    currentTime,
+    duration,
     togglePlay,
     toggleMute,
+    seek,
     goToLiveEdge,
     toggleFullscreen,
-  } = useVideoControls(hlsUrl, isLive, isInitialMuted);
+  } = useVideoControls(src, isLive, isInitialMuted, isLive);
 
   return (
     <div
@@ -53,25 +55,25 @@ export const VideoPlayer = ({
     >
       <video
         ref={videoRef}
-        autoPlay
+        autoPlay={isLive}
         muted={isMuted}
         onClick={togglePlay}
         className="h-full w-full object-cover"
       />
 
-      {!isLive && (
+      {!hasVideo && (
         <div className="absolute inset-0 flex items-center justify-center bg-black text-white">
           <p>Stream is offline</p>
         </div>
       )}
 
-      {isLive && isError && (
+      {hasVideo && isError && (
         <div className="absolute inset-0 flex items-center justify-center bg-black text-white">
           <p>Video player error</p>
         </div>
       )}
 
-      {isLive && !isError && (!isReady || isBuffering) && (
+      {hasVideo && !isError && (!isReady || isBuffering) && (
         <div className="absolute inset-0 flex items-center justify-center bg-black">
           <LoaderCircle
             className="animate-spin text-white"
@@ -81,52 +83,77 @@ export const VideoPlayer = ({
       )}
 
       <div
-        className={`absolute right-0 bottom-0 left-0 flex items-center gap-1 bg-black/60 p-2 text-white transition-opacity ${
-          isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
+        className={`absolute right-0 bottom-0 left-0 flex gap-1 bg-black/60 p-2 text-white transition-opacity ${
+          !isLive ? 'flex-col items-stretch' : 'items-center'
+        } ${isHovering ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         onClick={(event) => event.stopPropagation()}
       >
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={togglePlay}
-          aria-label={isPlaying ? 'Pause' : 'Play'}
-          className="text-white hover:bg-white/20 hover:text-white"
-        >
-          {isPlaying ? <Pause size={20} /> : <Play size={20} />}
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleMute}
-          aria-label={isMuted ? 'Unmute' : 'Mute'}
-          className="text-white hover:bg-white/20 hover:text-white"
-        >
-          {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-        </Button>
-
-        <Button
-          variant="ghost"
-          onClick={goToLiveEdge}
-          className="ml-auto flex items-center gap-1 px-2 py-1 text-white hover:bg-white/20 hover:text-white"
-        >
-          <span
-            className={`inline-block h-2 w-2 rounded-full ${
-              isAtLiveEdge ? 'bg-red-500' : 'bg-gray-400'
-            }`}
+        {!isLive && (
+          <Slider
+            min={0}
+            max={duration || 1}
+            step={0.1}
+            value={[Math.min(currentTime, duration || 0)]}
+            onValueChange={(value) => {
+              const nextValue = Array.isArray(value) ? value[0] : value;
+              seek(nextValue ?? 0);
+            }}
+            disabled={!duration}
+            aria-label="Seek video"
+            className="w-full cursor-pointer **:data-[slot=slider-thumb]:size-3 **:data-[slot=slider-track]:bg-white/30"
           />
-          LIVE
-        </Button>
+        )}
 
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleFullscreen}
-          aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-          className="text-white hover:bg-white/20 hover:text-white"
-        >
-          {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
-        </Button>
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex items-center">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={togglePlay}
+              aria-label={isPlaying ? 'Pause' : 'Play'}
+              className="text-white hover:bg-white/20 hover:text-white"
+            >
+              {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+            </Button>
+          </div>
+
+          <div className="flex items-center">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleMute}
+              aria-label={isMuted ? 'Unmute' : 'Mute'}
+              className="text-white hover:bg-white/20 hover:text-white"
+            >
+              {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+            </Button>
+
+            {isLive && (
+              <Button
+                variant="ghost"
+                onClick={goToLiveEdge}
+                className="ml-auto flex items-center gap-1 px-2 py-1 text-white hover:bg-white/20 hover:text-white"
+              >
+                <span
+                  className={`inline-block h-2 w-2 rounded-full ${
+                    isAtLiveEdge ? 'bg-red-500' : 'bg-gray-400'
+                  }`}
+                />
+                LIVE
+              </Button>
+            )}
+
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleFullscreen}
+              aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+              className="hover:text -white text-white hover:bg-white/20"
+            >
+              {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   );

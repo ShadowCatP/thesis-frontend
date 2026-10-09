@@ -42,6 +42,7 @@ export const useVideoControls = (
   src: string,
   isLive: boolean,
   isInitialMuted = false,
+  isHls = true,
 ) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -55,6 +56,8 @@ export const useVideoControls = (
   const [isBuffering, setIsBuffering] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isError, setIsError] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -75,12 +78,14 @@ export const useVideoControls = (
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !src || !Hls.isSupported()) return;
+    if (!video || !src) return;
 
     setIsReady(false);
     setIsAtLiveEdge(false);
     setIsBuffering(false);
     setIsError(false);
+    setCurrentTime(0);
+    setDuration(0);
     lastLevelUpdateRef.current = 0;
 
     const checkLiveEdge = () => {
@@ -105,8 +110,10 @@ export const useVideoControls = (
     const handleStall = () => setIsBuffering(true);
     const handlePlaying = () => setIsBuffering(false);
     const handleLoadedMetadata = () => {
-      attemptAutoplay(video);
+      setDuration(video.duration);
+      if (isLive) void attemptAutoplay(video);
     };
+    const handleTimeUpdate = () => setCurrentTime(video.currentTime);
 
     const handleFatalFailure = () => {
       hlsRef.current?.destroy();
@@ -119,10 +126,6 @@ export const useVideoControls = (
       setIsError(true);
     };
 
-    const handleHlsError = (_event: string, data: ErrorData) => {
-      if (data.fatal) handleFatalFailure();
-    };
-
     video.addEventListener('play', handlePlay);
     video.addEventListener('pause', handlePause);
     video.addEventListener('volumechange', handleVolumeChange);
@@ -133,20 +136,31 @@ export const useVideoControls = (
     video.addEventListener('loadedmetadata', handleLoadedMetadata, {
       once: true,
     });
+    video.addEventListener('timeupdate', handleTimeUpdate);
 
-    const hls = new Hls();
-    hlsRef.current = hls;
+    let hls: Hls | null = null;
+    let handleLevelUpdated: (() => void) | undefined;
+    let handleHlsError: ((_event: string, data: ErrorData) => void) | undefined;
 
-    hls.loadSource(src);
-    hls.attachMedia(video);
+    if (isHls && Hls.isSupported()) {
+      hls = new Hls();
+      hlsRef.current = hls;
+      hls.loadSource(src);
+      hls.attachMedia(video);
 
-    const handleLevelUpdated = () => {
-      lastLevelUpdateRef.current = Date.now();
-      checkLiveEdge();
-    };
-
-    hls.on(Hls.Events.LEVEL_UPDATED, handleLevelUpdated);
-    hls.on(Hls.Events.ERROR, handleHlsError);
+      handleLevelUpdated = () => {
+        lastLevelUpdateRef.current = Date.now();
+        checkLiveEdge();
+      };
+      handleHlsError = (_event, data) => {
+        if (data.fatal) handleFatalFailure();
+      };
+      hls.on(Hls.Events.LEVEL_UPDATED, handleLevelUpdated);
+      hls.on(Hls.Events.ERROR, handleHlsError);
+    } else {
+      video.src = src;
+      video.load();
+    }
 
     let edgeCheckInterval: number | undefined;
     if (isLive) {
@@ -156,10 +170,10 @@ export const useVideoControls = (
     return () => {
       if (edgeCheckInterval) window.clearInterval(edgeCheckInterval);
 
-      if (hlsRef.current) {
-        hlsRef.current.destroy();
-        hlsRef.current = null;
-      }
+      hls?.destroy();
+      hlsRef.current = null;
+      video.removeAttribute('src');
+      video.load();
 
       video.removeEventListener('play', handlePlay);
       video.removeEventListener('pause', handlePause);
@@ -169,8 +183,9 @@ export const useVideoControls = (
       video.removeEventListener('waiting', handleStall);
       video.removeEventListener('stalled', handleStall);
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      video.removeEventListener('timeupdate', handleTimeUpdate);
     };
-  }, [src, isLive]);
+  }, [src, isLive, isHls]);
 
   const togglePlay = async () => {
     const video = videoRef.current;
@@ -188,6 +203,14 @@ export const useVideoControls = (
     if (!video) return;
 
     video.muted = !video.muted;
+  };
+
+  const seek = (time: number) => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.currentTime = time;
+    setCurrentTime(time);
   };
 
   const goToLiveEdge = () => {
@@ -251,8 +274,11 @@ export const useVideoControls = (
     isBuffering,
     isError,
     isFullscreen,
+    currentTime,
+    duration,
     togglePlay,
     toggleMute,
+    seek,
     goToLiveEdge,
     toggleFullscreen,
   };

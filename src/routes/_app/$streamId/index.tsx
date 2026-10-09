@@ -9,6 +9,8 @@ import { useViewerHeartbeat } from '#/hooks/useHeartbeat';
 import { OfflineView } from '#/components/streams/OfflineView';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
+const HLS_URL = import.meta.env.VITE_HLS_URL;
+
 export const Route = createFileRoute('/_app/$streamId/')({
   component: RouteComponent,
 });
@@ -28,7 +30,7 @@ function RouteComponent() {
         {stream.isLive ? (
           <div className="relative mb-3 aspect-video w-full overflow-hidden bg-black">
             <VideoPlayer
-              streamId={stream.id}
+              src={`${HLS_URL}/${stream.id}/index.m3u8`}
               isLive={stream.isLive}
               isInitialMuted={stream.isOwner}
             />

@@ -1,5 +1,6 @@
 import { recordingVideoUrl, useRecording } from '#/api/recordings';
 import { Button } from '#/components/ui/button';
+import { VideoPlayer } from './VideoPlayer';
 
 const formatDuration = (s: number) =>
   `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
@@ -25,13 +26,13 @@ export function OfflineView({
 
   return (
     <div className="mb-3 flex flex-col gap-2">
-      <video
-        key={data.endedAt}
-        src={recordingVideoUrl(streamId)}
-        controls
-        preload="metadata"
-        className="aspect-video w-full bg-black"
-      />
+      <div className="aspect-video w-full bg-black">
+        <VideoPlayer
+          key={data.endedAt}
+          src={recordingVideoUrl(streamId)}
+          isLive={false}
+        />
+      </div>
       <div className="flex items-center justify-between gap-4 px-4 text-sm">
         <div>
           <p className="font-medium">
