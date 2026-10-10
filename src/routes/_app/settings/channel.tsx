@@ -34,6 +34,7 @@ function RouteComponent() {
             <input
               type="password"
               readOnly
+              aria-label="Stream key"
               value={fullStreamKey}
               className="h-full w-full bg-transparent px-2 font-mono text-sm outline-none"
             />
