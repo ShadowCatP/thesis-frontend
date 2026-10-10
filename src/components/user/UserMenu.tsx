@@ -29,6 +29,7 @@ export const UserMenu = ({ user }: UserMenuProps) => {
         render={
           <button
             type="button"
+            aria-label="Open user menu"
             className={buttonVariants({ variant: 'ghost', size: 'icon' })}
           >
             <UserAvatar
