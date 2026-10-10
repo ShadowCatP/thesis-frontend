@@ -1,4 +1,5 @@
 export const API_BASE_URL = import.meta.env.VITE_API_URL;
+const DEBUG_API_DELAY_MS = Number(import.meta.env.VITE_DEBUG_API_DELAY_MS ?? 0);
 
 type QueryParams = Record<string, string | number | boolean | null | undefined>;
 
@@ -34,6 +35,9 @@ const buildUrl = (path: string, params?: QueryParams) => {
 
   return url.toString();
 };
+
+const delay = (milliseconds: number) =>
+  new Promise((resolve) => setTimeout(resolve, milliseconds));
 
 let refreshPromise: Promise<void> | null = null;
 
@@ -72,6 +76,15 @@ export async function apiFetch<T = void>(
   options?: ApiFetchOptions,
 ): Promise<T> {
   const { params, skipAuthRefresh, ...requestOptions } = options ?? {};
+
+  if (
+    import.meta.env.DEV &&
+    Number.isFinite(DEBUG_API_DELAY_MS) &&
+    DEBUG_API_DELAY_MS > 0
+  ) {
+    await delay(DEBUG_API_DELAY_MS);
+  }
+
   let res = await rawFetch(path, requestOptions, params);
 
   if (res.status === 401 && !skipAuthRefresh) {
