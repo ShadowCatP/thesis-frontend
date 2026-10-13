@@ -8,9 +8,11 @@ const formatDuration = (s: number) =>
 export function OfflineView({
   streamId,
   username,
+  isOwner,
 }: {
   streamId: string;
   username: string;
+  isOwner: boolean;
 }) {
   const { data } = useRecording(streamId);
 
@@ -45,14 +47,16 @@ export function OfflineView({
             </p>
           )}
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          render={<a href={recordingVideoUrl(streamId, true)} />}
-          nativeButton={false}
-        >
-          Download
-        </Button>
+        {isOwner && (
+          <Button
+            variant="outline"
+            size="sm"
+            render={<a href={recordingVideoUrl(streamId, true)} />}
+            nativeButton={false}
+          >
+            Download
+          </Button>
+        )}
       </div>
     </div>
   );

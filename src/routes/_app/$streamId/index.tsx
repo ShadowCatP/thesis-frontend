@@ -36,7 +36,11 @@ function RouteComponent() {
             />
           </div>
         ) : (
-          <OfflineView streamId={stream.id} username={stream.user.username} />
+          <OfflineView
+            streamId={stream.id}
+            username={stream.user.username}
+            isOwner={stream.isOwner}
+          />
         )}
 
         <div className="flex items-center gap-4 px-4">
