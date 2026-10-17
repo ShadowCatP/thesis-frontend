@@ -60,6 +60,7 @@ export type RecommendedStream = {
 export type UpdateStreamDto = {
   title?: string | null;
   categoryId?: string | null;
+  isAgeRestricted?: boolean | null;
 };
 
 export const streamKeys = {

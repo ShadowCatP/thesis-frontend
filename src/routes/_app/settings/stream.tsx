@@ -12,6 +12,7 @@ import { z } from 'zod';
 const streamSchema = z.object({
   title: z.string().max(100, 'Title is too long'),
   categoryId: z.string().nullable(),
+  isAgeRestricted: z.boolean(),
 });
 
 export const Route = createFileRoute('/_app/settings/stream')({
@@ -32,6 +33,7 @@ function RouteComponent() {
     defaultValues: {
       title: myStream.title ?? '',
       categoryId: myStream.categoryId ?? null,
+      isAgeRestricted: myStream.isAgeRestricted,
     },
     validators: { onSubmit: streamSchema },
     onSubmit: async ({ value, formApi }) => {
@@ -41,6 +43,7 @@ function RouteComponent() {
           data: {
             title: value.title,
             categoryId: value.categoryId || null,
+            isAgeRestricted: value.isAgeRestricted,
           },
         });
       } catch (err) {
@@ -85,6 +88,19 @@ function RouteComponent() {
                 ))}
               </select>
             </div>
+          )}
+        </form.Field>
+
+        <form.Field name="isAgeRestricted">
+          {(field) => (
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={field.state.value}
+                onChange={(e) => field.handleChange(e.target.checked)}
+              />
+              Age-restricted stream
+            </label>
           )}
         </form.Field>
 
