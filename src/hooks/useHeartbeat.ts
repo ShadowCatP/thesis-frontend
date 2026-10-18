@@ -1,22 +1,28 @@
-import { apiFetch } from '#/api/client';
 import { viewerSessionId } from '#/lib/auth';
+import { streamsSocket } from '#/lib/socket';
 import { useEffect } from 'react';
 
-const HEARTBEAT_INTERVAL_MS = 20_000;
+const HEARTBEAT_INTERVAL_MS = 15_000;
 
 export const useViewerHeartbeat = (streamId?: string) => {
   useEffect(() => {
     if (!streamId) return;
 
+    const heartbeat = { streamId, sessionId: viewerSessionId };
     const sendHeartbeat = () => {
-      apiFetch(`/streams/${streamId}/heartbeat`, {
-        method: 'POST',
-        body: JSON.stringify({ sessionId: viewerSessionId }),
-      }).catch(() => {});
+      if (streamsSocket.connected) streamsSocket.emit('heartbeat', heartbeat);
     };
 
-    sendHeartbeat();
+    if (!streamsSocket.connected) streamsSocket.connect();
+    if (streamsSocket.connected) sendHeartbeat();
+    streamsSocket.on('connect', sendHeartbeat);
     const interval = setInterval(sendHeartbeat, HEARTBEAT_INTERVAL_MS);
-    return () => clearInterval(interval);
+    return () => {
+      if (streamsSocket.connected) {
+        streamsSocket.emit('viewerDisconnect', heartbeat);
+      }
+      streamsSocket.off('connect', sendHeartbeat);
+      clearInterval(interval);
+    };
   }, [streamId]);
 };
