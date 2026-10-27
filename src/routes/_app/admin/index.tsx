@@ -13,7 +13,7 @@ export const Route = createFileRoute('/_app/admin/')({
 function AdminPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-10 p-8">
-      <h1 className="text-2xl font-bold">Debug panel</h1>
+      <h1 className="text-2xl font-bold">Admin panel</h1>
       <ChannelBansSection />
       <TestUsersSection />
       <StreamPickerSection />
