@@ -66,6 +66,7 @@ function RouteComponent() {
             e.preventDefault();
             form.handleSubmit();
           }}
+          noValidate
           className="flex flex-col gap-4"
         >
           <CardContent className="flex flex-col gap-4">

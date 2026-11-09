@@ -42,3 +42,31 @@ test('user can register', async ({ page }) => {
     }
   }
 });
+
+test('registration validates email format', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await page.getByRole('link', { name: 'Create one' }).click();
+
+  await page.getByLabel('Username').fill('valid_username');
+  await page.getByLabel('Email').fill('invalid-email');
+  await page.getByLabel('Password').fill('12345678');
+  await page.getByRole('button', { name: 'Register' }).click();
+
+  await expect(page.getByTestId('email-error')).toHaveText(/valid email/i);
+});
+
+test('registration validates password length', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await page.getByRole('link', { name: 'Create one' }).click();
+
+  await page.getByLabel('Username').fill('valid_username');
+  await page.getByLabel('Email').fill('valid@example.com');
+  await page.getByLabel('Password').fill('short');
+  await page.getByRole('button', { name: 'Register' }).click();
+
+  await expect(page.getByTestId('password-error')).toHaveText(
+    /at least 8 characters/i,
+  );
+});

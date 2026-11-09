@@ -23,7 +23,11 @@ export const TextField = ({ field, label, type = 'text' }: TextFieldProps) => {
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
       />
-      {errorMessage && <p className="text-sm text-red-600">{errorMessage}</p>}
+      {errorMessage && (
+        <p data-testid={`${field.name}-error`} className="text-sm text-red-600">
+          {errorMessage}
+        </p>
+      )}
     </div>
   );
 };

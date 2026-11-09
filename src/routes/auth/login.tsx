@@ -83,7 +83,10 @@ function RouteComponent() {
             </form.Field>
 
             {loginMutation.isError && (
-              <p className="text-sm text-red-400">
+              <p
+                data-testid="login-invalid-credentials"
+                className="text-sm text-red-400"
+              >
                 {loginMutation.error.message}
               </p>
             )}
