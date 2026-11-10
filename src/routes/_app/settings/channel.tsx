@@ -13,6 +13,7 @@ import {
 } from '#/components/ui/alert-dialog';
 import { Button } from '#/components/ui/button';
 import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
 
 export const Route = createFileRoute('/_app/settings/channel')({
   loader: ({ context: { queryClient } }) =>
@@ -22,6 +23,8 @@ export const Route = createFileRoute('/_app/settings/channel')({
 
 function RouteComponent() {
   const myStream = Route.useLoaderData();
+  const [isRotateDialogOpen, setIsRotateDialogOpen] = useState(false);
+  const [isKeyRotated, setIsKeyRotated] = useState(false);
   const rotateKey = useRotateStreamKey();
   const fullStreamKey = `${myStream.id}?token=${myStream.streamKey}`;
 
@@ -40,7 +43,10 @@ function RouteComponent() {
             />
             <CopyButton value={fullStreamKey} />
 
-            <AlertDialog>
+            <AlertDialog
+              open={isRotateDialogOpen}
+              onOpenChange={setIsRotateDialogOpen}
+            >
               <AlertDialogTrigger
                 render={<Button variant="outline">Rotate</Button>}
               />
@@ -60,7 +66,15 @@ function RouteComponent() {
                   </AlertDialogCancel>
                   <AlertDialogAction
                     render={<Button disabled={rotateKey.isPending} />}
-                    onClick={() => rotateKey.mutate()}
+                    onClick={() => {
+                      setIsKeyRotated(false);
+                      rotateKey.mutate(undefined, {
+                        onSuccess: () => {
+                          setIsRotateDialogOpen(false);
+                          setIsKeyRotated(true);
+                        },
+                      });
+                    }}
                   >
                     {rotateKey.isPending ? 'Rotating...' : 'Rotate key'}
                   </AlertDialogAction>
@@ -68,6 +82,11 @@ function RouteComponent() {
               </AlertDialogContent>
             </AlertDialog>
           </dd>
+          {isKeyRotated ? (
+            <p role="status" className="text-sm text-green-600">
+              Stream key rotated successfully.
+            </p>
+          ) : null}
         </div>
       </dl>
     </main>
