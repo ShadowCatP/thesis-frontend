@@ -1,5 +1,8 @@
+import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+
+const apiBaseUrl = process.env.API_URL ?? 'http://localhost:3000/api';
 
 async function login(page: Page) {
   await page.goto('/');
@@ -16,7 +19,44 @@ async function openUserMenu(page: Page) {
   await page.getByRole('button', { name: 'Open user menu' }).click();
 }
 
-test.describe('authenticated user', () => {
+test('user can update stream title', async ({ page }) => {
+  const uniqueId = randomUUID().replaceAll('-', '');
+  const credentials = {
+    username: `stream_${uniqueId}`,
+    email: `stream_${uniqueId}@example.com`,
+    password: '12345678',
+  };
+
+  const registrationResponse = await page.request.post(
+    `${apiBaseUrl}/auth/register`,
+    { data: credentials },
+  );
+  expect(registrationResponse.status()).toBe(204);
+
+  try {
+    await page.goto('/settings/stream');
+    await expect(page.getByLabel('Title')).toBeVisible();
+
+    const title = `E2E stream ${uniqueId}`;
+    await page.getByLabel('Title').fill(title);
+
+    const updateResponse = page.waitForResponse(
+      (response) =>
+        response.url().includes('/streams/') &&
+        response.request().method() === 'PATCH',
+    );
+    await page.getByRole('button', { name: 'Save' }).click();
+    expect((await updateResponse).ok()).toBe(true);
+
+    await page.reload();
+    await expect(page.getByLabel('Title')).toHaveValue(title);
+  } finally {
+    const deleteResponse = await page.request.delete(`${apiBaseUrl}/users/me`);
+    expect(deleteResponse.status()).toBe(200);
+  }
+});
+
+test.describe('user settings navigation', () => {
   test.beforeEach(async ({ page }) => {
     await login(page);
   });
