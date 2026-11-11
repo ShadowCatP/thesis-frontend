@@ -30,6 +30,9 @@ export type User = {
 export const updateUser = (data: UpdateUserDto) =>
   apiFetch<User>('/users/me', { method: 'PATCH', body: toFormData(data) });
 
+export const deleteUser = () =>
+  apiFetch<void>('/users/me', { method: 'DELETE' });
+
 export const followUser = (userId: string) =>
   apiFetch<void>(`/users/${userId}/follow`, { method: 'POST' });
 
@@ -47,6 +50,17 @@ export const useUpdateUser = () => {
     mutationFn: updateUser,
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: userKeys.current() }),
+  });
+};
+
+export const useDeleteUser = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deleteUser,
+    onSuccess: () => {
+      queryClient.clear();
+      window.location.assign('/login');
+    },
   });
 };
 

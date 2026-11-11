@@ -1,8 +1,19 @@
 import { getCurrentUserOptions } from '#/api/auth';
-import { useUpdateUser } from '#/api/users';
+import { useDeleteUser, useUpdateUser } from '#/api/users';
 import { AvatarField } from '#/components/user/AvatarField';
 import { ColorPicker } from '#/components/forms/ColorPicker';
 import { Button } from '#/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '#/components/ui/alert-dialog';
 import { getErrorMessage } from '#/lib/utils';
 import { useForm } from '@tanstack/react-form';
 import { createFileRoute } from '@tanstack/react-router';
@@ -35,6 +46,7 @@ function RouteComponent() {
   const { data: user } = useQuery(getCurrentUserOptions());
   if (!user) return null;
   const updateUser = useUpdateUser();
+  const deleteUser = useDeleteUser();
 
   const form = useForm({
     defaultValues: {
@@ -61,7 +73,7 @@ function RouteComponent() {
   });
 
   return (
-    <main className="flex">
+    <main className="flex flex-col gap-8">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -132,6 +144,59 @@ function RouteComponent() {
           )}
         </form.Subscribe>
       </form>
+
+      <section className="flex w-full max-w-xl flex-col gap-2 border-t pt-6">
+        <h2 className="font-medium">Delete account</h2>
+        <p className="text-muted-foreground text-sm">
+          Permanently delete your account, profile, stream, and follows. This
+          action cannot be undone.
+        </p>
+
+        <AlertDialog>
+          <AlertDialogTrigger
+            render={<Button variant="destructive" className="self-start" />}
+          >
+            Delete my account
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This permanently deletes your account and all associated data.
+                This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            {deleteUser.error ? (
+              <p role="alert" className="text-sm text-red-600">
+                {getErrorMessage(deleteUser.error, 'Failed to delete account')}
+              </p>
+            ) : null}
+            <AlertDialogFooter>
+              <AlertDialogCancel
+                render={
+                  <Button variant="outline" disabled={deleteUser.isPending} />
+                }
+              >
+                Cancel
+              </AlertDialogCancel>
+              <AlertDialogAction
+                render={
+                  <Button
+                    variant="destructive"
+                    disabled={deleteUser.isPending}
+                  />
+                }
+                onClick={(event) => {
+                  event.preventDefault();
+                  deleteUser.mutate();
+                }}
+              >
+                {deleteUser.isPending ? 'Deleting...' : 'Delete account'}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </section>
     </main>
   );
 }
