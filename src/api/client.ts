@@ -20,10 +20,11 @@ export class ApiError extends Error {
 }
 
 const buildUrl = (path: string, params?: QueryParams) => {
-  const url = new URL(
-    path.replace(/^\/+/, ''),
+  const apiBaseUrl = new URL(
     `${API_BASE_URL.replace(/\/+$/, '')}/`,
+    window.location.origin,
   );
+  const url = new URL(path.replace(/^\/+/, ''), apiBaseUrl);
 
   if (params) {
     Object.entries(params).forEach(([key, value]) => {

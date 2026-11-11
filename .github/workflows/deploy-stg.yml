@@ -1,0 +1,75 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
+      - name: Build
+        run: pnpm build
+        env:
+          VITE_API_URL: /api
+          VITE_HLS_URL: /hls
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: dist
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/dev'
+    needs: build
+    runs-on: [self-hosted, Linux, ARM64]
+
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: dist
+
+      - name: Publish to nginx
+        run: rsync -a --delay-updates --delete-delay dist/ /home/pi/nginx/html/
+
+      - name: Smoke test
+        run: |
+          html=$(curl -fsSk https://localhost/)
+          asset=$(echo "$html" | grep -oE '/assets/[^"]+\.js' | head -n1 || true)
+          test -n "$asset"
+          curl -fsSkI "https://localhost$asset" | grep -i 'content-type:.*javascript'
