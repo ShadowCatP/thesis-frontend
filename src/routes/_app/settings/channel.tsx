@@ -21,6 +21,9 @@ export const Route = createFileRoute('/_app/settings/channel')({
   component: RouteComponent,
 });
 
+const rtmpServerUrl =
+  import.meta.env.VITE_RTMP_URL || `rtmp://${window.location.hostname}:1935`;
+
 function RouteComponent() {
   const myStream = Route.useLoaderData();
   const [isRotateDialogOpen, setIsRotateDialogOpen] = useState(false);
@@ -31,6 +34,19 @@ function RouteComponent() {
   return (
     <main className="flex">
       <dl className="w-120">
+        <div>
+          <dt>Server address</dt>
+          <dd className="flex h-8 items-center gap-1">
+            <input
+              type="text"
+              readOnly
+              aria-label="Server address"
+              value={rtmpServerUrl}
+              className="h-full w-full bg-transparent px-2 font-mono text-sm outline-none"
+            />
+            <CopyButton value={rtmpServerUrl} />
+          </dd>
+        </div>
         <div>
           <dt>Stream key</dt>
           <dd className="flex h-8 items-center gap-1">
